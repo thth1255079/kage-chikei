@@ -167,6 +167,7 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 .god-voice-text{font-family:var(--serif);font-size:1rem;line-height:3;letter-spacing:.1em}
 .iwato{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold2);border-radius:8px;padding:1.8rem 1.6rem;margin-bottom:1.2rem;text-align:center}
 .iwato-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.4em;color:var(--gold)}
+.fm-num{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--dim)}
 .iwato-song{font-family:var(--serif);font-weight:800;font-size:1.9rem;letter-spacing:.3em;color:var(--gold);margin:.5rem 0 .2rem;padding-left:.3em}
 .iwato-theme{font-size:.78rem;color:var(--dim);margin-bottom:.8rem}
 .iwato-open{font-family:var(--serif);font-size:1.05rem;letter-spacing:.1em}
@@ -851,13 +852,28 @@ function adviceHTML(d) {
     ['五行の行い', gg[0]], ['', gg[1]],
     ['名前の音の行い', ADVICE_LAYER[d.an.domLayer]],
     ['方位の行い', sp ? 'あなたの' + d.mainDir + '方位の聖地「' + sp.name + '」（' + sp.place + '）を、2027年のうちに一度訪ねる。遠ければ、その方角に向かって手を合わせるだけでも構いません。' : 'あなたの' + d.mainDir + '方位に向かって、手を合わせる。'],
-    ['岩戸の行い', '今開く岩戸「' + d.iwato[0] + '」：' + d.iwato[2]]
+    ['フトマニの行い', d.iwato.known ? '第' + d.iwato.num + '首「' + d.iwato.title + '」：' + d.iwato.open : '第' + d.iwato.num + '首「' + d.iwato.title + '」の歌を、原文で一度声に出して読んでみる。（解釈は研究中）']
   ];
   var h = '<div class="r-sec advice"><p class="r-sec-label">ADVICE · 2027</p><p class="r-sec-title">今年の運命を開くための行い<span class="basis l3">L3 独自解釈</span></p><div class="r-sec-body">';
   h += '<p class="adv-lead">' + d.guardian.name + 'の導きは、ひとことで言うと――<b>' + { "木":"始めて、分け与える","火":"灯す理由を決める","土":"引き受けて、整える","金":"手放して、磨く","水":"余白をつくり、流す" }[d.gogyo] + '</b>こと。</p><ol class="adv-list">';
   items.forEach(function(it) { h += '<li>' + (it[0] ? '<em>' + it[0] + '</em>' : '') + it[1] + '</li>'; });
   h += '</ol><p class="r-note">未来を言い当てるものではなく、神話と五行から導いた「今年やってみる行い」の提案です。</p></div></div>';
   return h;
+}
+
+// フトマニ128首：天並神8音 × 三十二神16組（歌名は構造から決まる／歌の読み解きは研究中）
+function drawFutomani(sum, year) {
+  var ni = sum % 8, pi = (sum + year) % 16;
+  var nami = NAMI[ni], pair = SAN_PAIRS[pi];
+  var known = ni === 0 ? IWATO16[pi] : null;
+  var m = function(x) { return SOUND_MEANINGS[x] || ''; };
+  return {
+    num: ni * 16 + pi + 1, title: nami + pair[0] + pair[1], nami: nami, pair: pair,
+    known: !!known,
+    theme: known ? known[1] : '',
+    open: known ? known[2] : '',
+    compose: '天並神「' + nami + '」（' + m(nami) + '）に、三十二神「' + pair[0] + '・' + pair[1] + '」（' + m(pair[0]) + '／' + m(pair[1]) + '）が重なる首です。'
+  };
 }
 
 // ━━ 結果HTML組み立て ━━
@@ -890,10 +906,6 @@ function buildResultHTML(d) {
   d.related.forEach(function(r, i) {
     kamiRows += '<div class="kami-row"><span class="kami-role">' + (i === 0 ? '関係の深い神様' : '補助的に現れる神様') + '</span><span class="kami-name">' + r.k.name + '<small>名前の音「' + r.sounds.join('・') + '」が指す方位の神</small></span><span class="kami-dir">' + r.dir + '・' + layerName.replace(/（.*/, '') + '</span></div>';
   });
-
-  var voice1 = GOGYO_VOICE[d.gogyo] || '';
-  var voice2 = (KAMI_VOICE[d.mainDir] && KAMI_VOICE[d.mainDir][d.mainLayer]) || '';
-  var voice = voice1 + (voice1 && voice2 ? '<br>' : '') + voice2.replace(/\n/g, '<br>');
 
   var rel = REL_2027[d.gogyo];
   var y27 = '<div class="year2027"><div class="year2027-header"><span class="year2027-label">2027</span><span class="year2027-title">神々の動きと、あなたの五行</span></div>' +
@@ -949,14 +961,15 @@ function buildResultHTML(d) {
   else h += '<div class="r-sec-body">土地の入力がないため、名前の入口の音の方位（' + d.entryDir + '）を使っています。</div>';
   h += '</div>';
 
-  h += '<div class="god-voice"><p class="god-voice-label">神 か ら の こ と ば</p><p class="god-voice-text">' + voice + '</p></div>';
-
-  h += adviceHTML(d);
-
-  // 岩戸
   var iw = d.iwato;
-  h += '<div class="iwato"><p class="iwato-label">NOW · 今、開くべき岩戸</p><p class="iwato-song">' + iw[0] + '</p><p class="iwato-theme">フトマニ — ' + iw[1] + '</p><p class="iwato-open">' + iw[2] + '</p>';
-  h += '<p class="r-note">フトマニ128首のうち「ア」の系列16首のみの試作です（研究中 16/128）。解釈は独自のもので、確定した伝統的占断ではありません。</p></div>';
+  h += '<div class="god-voice"><p class="god-voice-label">神 か ら の こ と ば — FUTOMANI</p>';
+  h += '<p class="fm-num">フトマニ　第' + iw.num + '首 / 128</p><p class="iwato-song">' + iw.title + '</p>';
+  if (iw.known) {
+    h += '<p class="iwato-theme">主題：' + iw.theme + '</p><p class="god-voice-text">' + iw.open + '</p>';
+  } else {
+    h += '<p class="god-voice-text" style="font-size:.95rem;line-height:2.2">' + iw.compose + '</p><p class="iwato-theme" style="margin-top:.8rem">この首の歌の読み解きは研究中です。</p>';
+  }
+  h += '<p class="r-note">あなたの名前の音と生まれ年から、128首の中の一首を決めています（同じ入力なら同じ首）。歌の本文は<a href="https://ja.wikisource.org/wiki/%E3%83%95%E3%83%88%E3%83%9E%E3%83%8B" target="_blank" rel="noopener" style="color:var(--gold)">Wikisource「フトマニ」</a>で読めます。解釈は独自で、確定した占断ではありません。</p></div>';
 
   h += y27 + sacred;
 
@@ -983,7 +996,7 @@ function computeReading(sounds, year, geo) {
     guardian: KAMI_DATA[mainDir][mainLayer], related: related,
     related2027: calc2027(mainDir, mainLayer),
     sacredList: (SACRED_PLACES[mainDir] && SACRED_PLACES[mainDir][mainLayer]) || [],
-    iwato: IWATO16[(an.sum + year) % 16]
+    iwato: drawFutomani(an.sum, year)
   };
 }
 
@@ -1023,6 +1036,6 @@ async function startReading() {
 document.getElementById('invokeBtn').addEventListener('click', startReading);
 
 </script>
-<p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-09c</p>
+<p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-09d</p>
 </body>
 </html>
