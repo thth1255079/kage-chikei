@@ -35,6 +35,8 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-heigh
 .topnav a{color:rgba(42,49,64,.6);text-decoration:none;letter-spacing:.08em;transition:color .2s}
 .topnav a:hover{color:var(--ink)}
 .header{position:relative;z-index:1;text-align:center;max-width:720px;margin:0 auto;padding:1.4rem 1.4rem 3.2rem}
+.hero-img{display:block;width:min(560px,100%);height:auto;margin:0 auto .8rem;border-radius:10px;box-shadow:0 6px 28px rgba(168,122,18,.25)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .header-en{font-family:var(--mono);font-size:.6rem;letter-spacing:.5em;color:rgba(42,49,64,.5);margin-bottom:.4rem}
 .hero-ring{width:min(330px,78vw);margin:0 auto;display:block;filter:drop-shadow(0 0 18px rgba(255,226,140,.8))}
 .hero-ring .spin{transform-origin:160px 160px;animation:turn 120s linear infinite}
@@ -211,8 +213,8 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 </nav>
 <div class="header">
   <p class="header-en">AMAGI · KAMI NO EN</p>
-  <div id="heroRing"></div>
-  <h1>岩戸開き占い</h1>
+  <img class="hero-img" src="iwato-hiraki-hero.jpg" alt="岩戸開き占い" width="1000" height="1000">
+  <h1 class="sr-only">岩戸開き占い</h1>
   <p class="header-sub">あなたの名前に隠された、神々との縁をひらく。<small>天城を原点に、音霊・生まれ年・土地を重ねて四十八神を読み解きます</small></p>
   <span class="year-badge">2027年対応版</span>
 </div>
@@ -948,7 +950,6 @@ async function startReading() {
   resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-document.getElementById('heroRing').innerHTML = ringSVG([], [], true).replace('<svg ', '<svg class="hero-ring" ');
 document.getElementById('invokeBtn').addEventListener('click', startReading);
 
 </script>
