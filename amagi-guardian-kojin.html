@@ -3,29 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>天城守護神鑑定｜影の地形学</title>
-<meta name="description" content="名前・生年月日・土地から、天城16方位×48神の中のあなたの守護神を特定する無料鑑定ツール。2027年の神々の動向もあわせて読みます。">
+<title>岩戸開き占い｜天城四十八神・音霊鑑定</title>
+<meta name="description" content="あなたの名前に隠された、神々との縁をひらく。名前の音霊・生まれ年の五行・いま住む土地を天城から読み、四十八神の中のご縁の神様と2027年の動きを読み解く無料占い。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#EEF1F5;
-  --ink:#1D2433;
-  --ink2:#3D4A5C;
-  --rock:#0D1424;
-  --rock2:#16203A;
+  --paper:#FBF9F3; --cream:#F6F0E0; --card:#FFFFFF; --card2:#FAF6EA;
+  --ink:#2A3140; --ink2:#4A5568; --dim:#7A8190;
+  --gold:#A87A12; --gold2:#C99A2E; --gold3:#E7CB80; --gold-soft:#F6E9C0;
+  --sky:#CFE0F5; --aqua:#5FB3BF; --mint:#E6F4F2;
+  --navy:#1B2540; --navy2:#26335A;
+  --line:#E8E0CB; --line2:#D5CAAA;
   --vermilion:#C43D4B;
-  --vermilion2:#9B2D38;
-  --indigo:#2B5FD9;
-  --indigo2:#4A7FE8;
-  --line:#D8DDE6;
-  --line2:#BFC6D2;
-  --card:#FFFFFF;
-  --card2:#F4F6F9;
-  --dim:#68707E;
-  --gold:#8B6914;
-  --gold2:#B8891A;
   --serif:'Shippori Mincho','Hiragino Mincho ProN',serif;
   --sans:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif;
   --mono:'IBM Plex Mono',monospace;
@@ -35,160 +26,179 @@ html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.9;font-size:15.5px;min-height:100vh}
 
 /* ── ヒーロー ── */
-.hero{background:var(--rock);color:#EEF1F5;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;
-  background:radial-gradient(ellipse 60% 50% at 50% -10%,rgba(43,95,217,.18) 0%,transparent 60%),
-             radial-gradient(ellipse at 80% 100%,rgba(196,61,75,.10) 0%,transparent 50%);
-  pointer-events:none}
-.topnav{max-width:720px;margin:0 auto;padding:1.1rem 1.4rem 0;display:flex;gap:1.4rem;font-size:.74rem}
-.topnav a{color:rgba(238,241,245,.5);text-decoration:none;letter-spacing:.08em;transition:color .2s}
-.topnav a:hover{color:#EEF1F5}
-.header{text-align:center;max-width:720px;margin:0 auto;padding:2.4rem 1.4rem 3rem;position:relative;z-index:1}
-.header-en{font-family:var(--mono);font-size:.62rem;letter-spacing:.5em;color:rgba(238,241,245,.4);margin-bottom:1rem}
-.header-torii{text-align:center;margin-bottom:1rem}
-.header-ornament{display:flex;align-items:center;justify-content:center;gap:1.2rem;margin-bottom:1rem}
-.header-ornament::before,.header-ornament::after{content:'';flex:1;max-width:80px;height:1px;background:linear-gradient(to right,transparent,rgba(238,241,245,.25))}
-.header-ornament::after{background:linear-gradient(to left,transparent,rgba(238,241,245,.25))}
-.header-ornament span{color:rgba(238,241,245,.4);font-size:.8rem}
-h1{font-family:var(--serif);font-weight:800;font-size:clamp(2rem,6vw,2.8rem);letter-spacing:.28em;color:#EEF1F5;margin-bottom:.7rem;line-height:1.35}
-.header-sub{font-size:.88rem;color:rgba(238,241,245,.55);max-width:32em;margin:0 auto;line-height:2.2;letter-spacing:.04em}
-.year-badge{display:inline-block;margin-top:1rem;padding:.35rem 1.2rem;background:rgba(196,61,75,.15);border:1px solid rgba(196,61,75,.4);border-radius:2px;font-family:var(--mono);font-size:.66rem;letter-spacing:.3em;color:#E87A85}
+.hero{position:relative;overflow:hidden;color:var(--ink);
+  background:linear-gradient(180deg,#BFD5F2 0%,#DCE8F7 34%,#F4EEDB 78%,var(--paper) 100%)}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 58%,rgba(255,238,176,.95) 0%,rgba(255,238,176,.35) 28%,rgba(255,238,176,0) 56%),
+             radial-gradient(ellipse 70% 40% at 20% 0%,rgba(255,255,255,.7),transparent 70%)}
+.topnav{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:1.1rem 1.4rem 0;display:flex;gap:1.4rem;font-size:.74rem;flex-wrap:wrap}
+.topnav a{color:rgba(42,49,64,.6);text-decoration:none;letter-spacing:.08em;transition:color .2s}
+.topnav a:hover{color:var(--ink)}
+.header{position:relative;z-index:1;text-align:center;max-width:720px;margin:0 auto;padding:1.4rem 1.4rem 3.2rem}
+.header-en{font-family:var(--mono);font-size:.6rem;letter-spacing:.5em;color:rgba(42,49,64,.5);margin-bottom:.4rem}
+.hero-ring{width:min(330px,78vw);margin:0 auto;display:block;filter:drop-shadow(0 0 18px rgba(255,226,140,.8))}
+.hero-ring .spin{transform-origin:160px 160px;animation:turn 120s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hero-ring .spin{animation:none}}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.2rem,8vw,3.2rem);letter-spacing:.3em;margin:.2rem 0 .7rem;line-height:1.35;color:#8A6410;text-shadow:0 0 18px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9);padding-left:.3em}
+.header-sub{font-family:var(--serif);font-size:.95rem;color:var(--ink2);max-width:30em;margin:0 auto;line-height:2.1;letter-spacing:.06em}
+.header-sub small{display:block;font-family:var(--sans);font-size:.76rem;color:var(--dim);margin-top:.3rem;letter-spacing:.04em}
+.year-badge{display:inline-block;margin-top:1rem;padding:.3rem 1.2rem;background:rgba(255,255,255,.65);border:1px solid var(--gold2);border-radius:20px;font-family:var(--mono);font-size:.64rem;letter-spacing:.3em;color:var(--gold)}
 
-/* ── フォームエリア ── */
-.form-wrap{max-width:720px;margin:0 auto 50px;padding:2.4rem 1.4rem 0}
-.form-intro{border:1px solid var(--line);border-left:3px solid var(--indigo);border-radius:4px;padding:1rem 1.3rem;margin-bottom:1.4rem;font-size:.84rem;color:var(--ink2);background:#EDF1FA}
-.form-intro b{font-family:var(--serif);color:var(--indigo);letter-spacing:.04em}
-.form-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.8rem 1.6rem;box-shadow:0 2px 8px rgba(29,36,51,.06)}
+/* ── フォーム ── */
+.form-wrap{max-width:720px;margin:0 auto 40px;padding:.4rem 1.4rem 0}
+.form-intro{border:1px solid var(--line);border-left:3px solid var(--gold2);border-radius:4px;padding:1rem 1.3rem;margin-bottom:1.4rem;font-size:.84rem;color:var(--ink2);background:var(--card2)}
+.form-intro b{font-family:var(--serif);color:var(--gold);letter-spacing:.04em}
+.form-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold3);border-radius:8px;padding:1.8rem 1.6rem;box-shadow:0 4px 18px rgba(168,122,18,.08)}
 .field{margin-bottom:1.8rem}
-.field-label{display:block;font-family:var(--serif);font-weight:600;font-size:.95rem;letter-spacing:.1em;margin-bottom:.3rem;color:var(--ink)}
+.field-label{display:block;font-family:var(--serif);font-weight:600;font-size:.95rem;letter-spacing:.1em;margin-bottom:.3rem}
 .field-desc{font-size:.78rem;color:var(--dim);margin-bottom:.6rem;line-height:1.7}
-.field input[type=text]{width:100%;background:#F7F9FC;border:1px solid var(--line);border-radius:4px;padding:.75rem .9rem;font-family:var(--sans);font-size:.95rem;color:var(--ink);transition:border-color .2s,box-shadow .2s}
-.field input[type=text]:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px rgba(43,95,217,.1)}
-.field input::placeholder{color:#A8B0BC;font-size:.85rem}
+.field input[type=text]{width:100%;background:#FDFBF6;border:1px solid var(--line);border-radius:4px;padding:.75rem .9rem;font-family:var(--sans);font-size:.95rem;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.field input:focus,.date-row input:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(201,154,46,.15)}
+.field input::placeholder{color:#B0B5BF;font-size:.85rem}
 .date-row{display:flex;gap:.5rem;align-items:center}
-.date-row input{background:#F7F9FC;border:1px solid var(--line);border-radius:4px;padding:.75rem .5rem;font-family:var(--mono);font-size:.95rem;color:var(--ink);text-align:center;transition:border-color .2s,box-shadow .2s}
-.date-row input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px rgba(43,95,217,.1)}
+.date-row input{background:#FDFBF6;border:1px solid var(--line);border-radius:4px;padding:.75rem .5rem;font-family:var(--mono);font-size:.95rem;color:var(--ink);text-align:center}
 .date-sep{color:var(--dim);font-size:.88rem}
-.place-group{border:1px solid var(--line);border-radius:4px;padding:.9rem 1rem;background:#F7F9FC}
-.place-group-title{font-size:.74rem;font-weight:700;letter-spacing:.08em;color:var(--indigo);margin-bottom:.4rem}
-.place-group-title .p-sub{font-weight:400;color:var(--dim);margin-left:.6em;letter-spacing:.02em}
-.place-group input{width:100%;border:none;background:transparent;padding:.3rem 0;border-bottom:1px solid var(--line);border-radius:0;font-family:var(--sans);font-size:.95rem;color:var(--ink)}
-.place-group input:focus{outline:none;border-bottom:2px solid var(--indigo)}
-.invoke-btn{width:100%;padding:1.1rem;margin-top:1.8rem;background:var(--rock);color:#EEF1F5;border:none;border-radius:4px;font-family:var(--serif);font-size:1rem;letter-spacing:.45em;cursor:pointer;transition:all .2s;box-shadow:0 2px 8px rgba(13,20,36,.18)}
-.invoke-btn:hover{background:var(--rock2);box-shadow:0 4px 16px rgba(13,20,36,.24)}
+.place-group{border:1px solid var(--line);border-radius:4px;padding:.9rem 1rem;background:#FDFBF6}
+.place-group-title{font-size:.74rem;font-weight:700;letter-spacing:.08em;color:var(--gold);margin-bottom:.4rem}
+.place-group-title .p-sub{font-weight:400;color:var(--dim);margin-left:.6em}
+.place-group input{width:100%;border:none;background:transparent;padding:.3rem 0;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:.95rem;color:var(--ink)}
+.place-group input:focus{outline:none;border-bottom:2px solid var(--gold2)}
+.invoke-btn{width:100%;padding:1.1rem;margin-top:1.4rem;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#F6E6B4;border:none;border-radius:4px;font-family:var(--serif);font-size:1rem;letter-spacing:.4em;cursor:pointer;transition:all .2s;box-shadow:0 3px 12px rgba(27,37,64,.25)}
+.invoke-btn:hover{box-shadow:0 5px 20px rgba(27,37,64,.35);transform:translateY(-1px)}
 .err{display:none;color:var(--vermilion);font-size:.82rem;margin-top:.9rem;text-align:center}
 .err.on{display:block}
 
 /* ── ローディング ── */
-.loading{display:none;text-align:center;padding:80px 20px}
+.loading{display:none;text-align:center;padding:70px 20px}
 .loading.on{display:block}
-.load-ring{width:64px;height:64px;margin:0 auto 28px;position:relative}
-.load-ring::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--line);border-top-color:var(--indigo);animation:spin 1.2s linear infinite}
-.load-ring::after{content:'天城';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:.62rem;letter-spacing:.1em;color:var(--dim)}
-@keyframes spin{to{transform:rotate(360deg)}}
+.load-ring{width:64px;height:64px;margin:0 auto 26px;position:relative}
+.load-ring::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold2);animation:turn 1.2s linear infinite}
+.load-ring::after{content:'音霊';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:.66rem;letter-spacing:.1em;color:var(--gold)}
 .load-text{font-family:var(--serif);font-size:.85rem;letter-spacing:.18em;color:var(--dim);line-height:3}
 
-/* ── 結果エリア ── */
+/* ── 結果 ── */
 .result{display:none;max-width:720px;margin:0 auto;padding:0 1.4rem 4rem}
 .result.on{display:block}
-.r-sec{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:1.2rem;overflow:hidden;box-shadow:0 1px 4px rgba(29,36,51,.06)}
-.r-sec-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.35em;color:var(--dim);padding:.9rem 1.4rem 0}
-.r-sec-title{font-family:var(--serif);font-weight:600;font-size:1.05rem;letter-spacing:.08em;color:var(--ink);padding:.2rem 1.4rem .7rem;border-bottom:1px solid var(--line)}
+.r-sec{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:1.2rem;overflow:hidden;box-shadow:0 1px 6px rgba(168,122,18,.06)}
+.r-sec-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.35em;color:var(--gold);padding:.9rem 1.4rem 0}
+.r-sec-title{font-family:var(--serif);font-weight:600;font-size:1.05rem;letter-spacing:.08em;padding:.2rem 1.4rem .7rem;border-bottom:1px solid var(--line)}
 .r-sec-body{padding:1.1rem 1.4rem 1.3rem;font-size:.88rem;color:var(--ink2);line-height:1.95}
+.r-note{font-size:.74rem;color:var(--dim);line-height:1.8;margin-top:.8rem}
+.basis{display:inline-block;font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;border:1px solid var(--line2);border-radius:2px;padding:0 .4em;margin-left:.5em;color:var(--dim);vertical-align:middle}
+.basis.l1{border-color:var(--aqua);color:#2F8591}
+.basis.l3{border-color:var(--gold2);color:var(--gold)}
 
-/* ── 方位盤 ── */
-.land-dial{display:flex;justify-content:center;padding:1.4rem 0 .5rem;background:var(--card2)}
-.land-dial svg{width:min(260px,72vw);height:auto}
-.land-rows{border-top:1px solid var(--line)}
-.land-row{display:flex;align-items:baseline;gap:.9rem;padding:.7rem 1.4rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.land-row:last-child{border-bottom:none}
-.land-kind{font-size:.72rem;color:var(--dim);min-width:6em;letter-spacing:.05em}
-.land-name{font-family:var(--serif);font-weight:600;font-size:.93rem;flex:1;min-width:8em;color:var(--ink)}
-.land-deg{font-family:var(--mono);color:var(--gold2);font-weight:500;font-size:.88rem}
-.land-dir{font-family:var(--mono);background:rgba(139,105,20,.08);color:var(--gold);border:1px solid rgba(139,105,20,.25);border-radius:2px;padding:0 .5em;font-size:.76rem}
-.land-miss{color:var(--vermilion);font-size:.78rem}
+/* 音霊の円環 */
+.ring-stage{display:flex;justify-content:center;padding:1.2rem 0 .4rem;background:radial-gradient(circle at 50% 50%,#FFF6D6 0%,#FFFDF6 60%)}
+.ring-stage svg{width:min(340px,86vw);height:auto}
+.rs{font-family:var(--serif);text-anchor:middle;fill:#B8B09A}
+.rs.lit{fill:#7A5509;font-weight:800}
+.rs-main{fill:#6B8BB0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:.6rem 1.2rem 1.2rem}
+.chip{border:1px solid var(--gold3);background:var(--card2);border-radius:6px;padding:.35rem .7rem;text-align:center;min-width:3.6em}
+.chip b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--gold);line-height:1.3}
+.chip span{font-size:.64rem;color:var(--dim)}
+.chip.first{border-color:var(--gold2);background:var(--gold-soft)}
 
-/* ── 属性テーブル ── */
+/* 表 */
 table.attr{width:100%;border-collapse:collapse;font-size:.87rem}
-table.attr th{width:9em;text-align:left;font-weight:500;color:var(--dim);padding:.6rem 1.4rem;background:var(--card2);border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top;font-size:.8rem;letter-spacing:.05em}
-table.attr td{padding:.6rem 1rem .6rem 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+table.attr th{width:8.5em;text-align:left;font-weight:500;color:var(--dim);padding:.65rem 1.2rem;background:var(--card2);border-bottom:1px solid var(--line);vertical-align:top;font-size:.8rem;letter-spacing:.05em}
+table.attr td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
 table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
-.v-mono{font-family:var(--mono);font-size:.9em;color:var(--gold2)}
+.v-mono{font-family:var(--mono);font-size:.9em;color:var(--gold)}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:.4rem 0 .3rem;background:var(--line)}
+.bar i{display:block}
+.bar .b-moto{background:var(--gold2)} .bar .b-nami{background:var(--aqua)} .bar .b-san{background:#8FA8D6}
+.legend{font-size:.72rem;color:var(--dim)}
+.legend em{font-style:normal;margin-right:.9em}
 
-/* ── 軸の重なり ── */
-.match-items{display:flex;flex-direction:column;gap:.6rem;padding:.3rem 0 .2rem}
-.match-item{display:flex;align-items:center;gap:.8rem;font-size:.85rem;color:var(--ink2)}
-.match-dot{width:.55rem;height:.55rem;border-radius:50%;flex-shrink:0;border:1.5px solid var(--line2);background:transparent}
-.match-dot.hit{background:var(--indigo);border-color:var(--indigo)}
-.match-msg{font-family:var(--serif);font-size:.93rem;margin-bottom:.8rem;color:var(--ink);letter-spacing:.04em}
+/* 守護神 */
+.reveal-lead{text-align:center;font-family:var(--serif);font-size:.85rem;letter-spacing:.2em;color:var(--gold);margin:2.4rem 0 1.1rem}
+.guardian{position:relative;overflow:hidden;text-align:center;border-radius:8px;margin-bottom:1.2rem;padding:3.2rem 1.6rem 2.8rem;color:#F6EFD8;
+  background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(240,205,110,.38),transparent 65%),linear-gradient(180deg,var(--navy2),var(--navy));
+  box-shadow:0 6px 26px rgba(27,37,64,.25)}
+.guardian-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.6em;color:rgba(246,239,216,.5);margin-bottom:1.5rem}
+.guardian-name{font-family:var(--serif);font-weight:800;font-size:clamp(2.2rem,8vw,3.2rem);letter-spacing:.22em;line-height:1.3;margin-bottom:.6rem;color:#F3DFA0;text-shadow:0 0 22px rgba(243,223,160,.45)}
+.guardian-reading{font-size:.82rem;letter-spacing:.35em;color:rgba(246,239,216,.65);margin-bottom:.5rem}
+.guardian-source{font-family:var(--mono);font-size:.62rem;color:rgba(246,239,216,.4);letter-spacing:.12em;margin-bottom:1.4rem}
+.guardian-tagline{font-family:var(--serif);font-size:.95rem;line-height:2.3;color:rgba(246,239,216,.85);max-width:28em;margin:0 auto;letter-spacing:.04em}
+.guardian-meta{margin-top:1.6rem;display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap}
+.g-chip{font-family:var(--mono);font-size:.64rem;border:1px solid rgba(243,223,160,.35);border-radius:2px;padding:.08rem .8rem;color:rgba(243,223,160,.8)}
 
-/* ── 守護神開示 ── */
-.reveal-lead{text-align:center;font-family:var(--serif);font-size:.85rem;letter-spacing:.2em;color:var(--dim);margin:2.5rem 0 1.2rem;position:relative}
-.reveal-lead::before,.reveal-lead::after{content:'——';opacity:.4;margin:0 .8em}
-.guardian{background:var(--rock);color:#EEF1F5;border-radius:8px;text-align:center;padding:3.2rem 1.6rem 2.8rem;margin-bottom:1.2rem;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(13,20,36,.18)}
-.guardian::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse 70% 60% at 50% -10%,rgba(43,95,217,.2) 0%,transparent 60%);pointer-events:none}
-.guardian-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.6em;color:rgba(238,241,245,.35);margin-bottom:1.6rem;position:relative;z-index:1}
-.guardian-name{font-family:var(--serif);font-weight:800;font-size:clamp(2.2rem,8vw,3.2rem);letter-spacing:.25em;line-height:1.3;margin-bottom:.6rem;color:#EEF1F5;position:relative;z-index:1}
-.guardian-reading{font-size:.82rem;letter-spacing:.35em;color:rgba(238,241,245,.5);margin-bottom:.5rem;position:relative;z-index:1}
-.guardian-source{font-family:var(--mono);font-size:.62rem;color:rgba(238,241,245,.3);letter-spacing:.12em;margin-bottom:1.4rem;position:relative;z-index:1}
-.guardian-tagline{font-family:var(--serif);font-size:.95rem;line-height:2.3;color:rgba(238,241,245,.75);max-width:28em;margin:0 auto;position:relative;z-index:1;letter-spacing:.04em}
-.guardian-meta{margin-top:1.6rem;display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;position:relative;z-index:1}
-.g-chip{font-family:var(--mono);font-size:.64rem;border:1px solid rgba(238,241,245,.2);border-radius:2px;padding:.08rem .8rem;color:rgba(238,241,245,.5)}
+/* つながる神々 */
+.kami-list{display:flex;flex-direction:column}
+.kami-row{display:flex;gap:1rem;align-items:baseline;padding:.85rem 1.4rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.kami-row:last-child{border-bottom:none}
+.kami-role{font-size:.7rem;color:var(--gold);min-width:7em;letter-spacing:.05em}
+.kami-name{font-family:var(--serif);font-weight:600;font-size:1rem;flex:1;min-width:8em}
+.kami-name small{display:block;font-family:var(--sans);font-weight:400;font-size:.74rem;color:var(--dim)}
+.kami-dir{font-family:var(--mono);font-size:.72rem;color:var(--dim);border:1px solid var(--line2);border-radius:2px;padding:0 .5em}
 
-/* ── 神の声 ── */
-.god-voice{background:var(--card2);border:1px solid var(--line);border-top:3px solid var(--vermilion);border-radius:8px;padding:2.4rem 1.6rem;text-align:center;margin-bottom:1.2rem}
+/* 土地 */
+.land-dial{display:flex;justify-content:center;padding:1.2rem 0 .3rem;background:var(--card2)}
+.land-dial svg{width:min(250px,70vw);height:auto}
+.land-rows{border-top:1px solid var(--line)}
+.land-row{display:flex;align-items:baseline;gap:.9rem;padding:.7rem 1.4rem;flex-wrap:wrap}
+.land-kind{font-size:.72rem;color:var(--dim);min-width:6em}
+.land-name{font-family:var(--serif);font-weight:600;flex:1;min-width:8em}
+.land-deg{font-family:var(--mono);color:var(--gold);font-size:.88rem}
+.land-dir{font-family:var(--mono);background:var(--gold-soft);color:var(--gold);border-radius:2px;padding:0 .5em;font-size:.76rem}
+.land-miss{color:var(--vermilion);font-size:.78rem}
+.sector16{fill:#F6F1E2;stroke:#E2D8BC;stroke-width:1}
+.sector16.main{fill:var(--navy)} .sector16.now{fill:var(--gold-soft)}
+.dial-lab{font-family:var(--mono);font-size:9.5px;fill:#A9A07F;text-anchor:middle}
+.dial-lab.main{fill:#F3DFA0} .dial-lab.now{fill:var(--gold)}
+.bear-lab{font-size:10px;text-anchor:middle;font-family:var(--sans)}
+
+/* 神の声・岩戸・2027 */
+.god-voice{background:linear-gradient(180deg,#FFFDF5,var(--mint));border:1px solid var(--line);border-top:3px solid var(--aqua);border-radius:8px;padding:2.4rem 1.6rem;text-align:center;margin-bottom:1.2rem}
 .god-voice-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.55em;color:var(--dim);margin-bottom:1.4rem}
-.god-voice-text{font-family:var(--serif);font-size:1rem;line-height:3;letter-spacing:.1em;color:var(--ink)}
-
-/* ── 2027年セクション ── */
-.year2027{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--indigo);border-radius:8px;padding:1.8rem 1.6rem;margin-bottom:1.2rem;box-shadow:0 1px 4px rgba(29,36,51,.06)}
-.year2027-header{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem}
-.year2027-label{font-family:var(--mono);font-size:.62rem;letter-spacing:.4em;color:var(--indigo)}
-.year2027-title{font-family:var(--serif);font-weight:600;font-size:1.05rem;letter-spacing:.06em;color:var(--ink)}
+.god-voice-text{font-family:var(--serif);font-size:1rem;line-height:3;letter-spacing:.1em}
+.iwato{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold2);border-radius:8px;padding:1.8rem 1.6rem;margin-bottom:1.2rem;text-align:center}
+.iwato-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.4em;color:var(--gold)}
+.iwato-song{font-family:var(--serif);font-weight:800;font-size:1.9rem;letter-spacing:.3em;color:var(--gold);margin:.5rem 0 .2rem;padding-left:.3em}
+.iwato-theme{font-size:.78rem;color:var(--dim);margin-bottom:.8rem}
+.iwato-open{font-family:var(--serif);font-size:1.05rem;letter-spacing:.1em}
+.year2027{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--aqua);border-radius:8px;padding:1.8rem 1.6rem;margin-bottom:1.2rem}
+.year2027-header{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.year2027-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.4em;color:#2F8591}
+.year2027-title{font-family:var(--serif);font-weight:600;font-size:1.05rem;letter-spacing:.06em}
 .year2027-body{font-size:.87rem;color:var(--ink2);line-height:2}
+.y-rel{margin-top:1rem;background:var(--mint);border-radius:4px;padding:.8rem 1rem;font-family:var(--serif);font-size:.93rem}
 .year2027-kami{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
-.year2027-kami-label{font-size:.72rem;color:var(--indigo);font-family:var(--mono);letter-spacing:.1em;margin-bottom:.5rem}
-.year2027-match{background:#EDF1FA;border:1px solid rgba(43,95,217,.2);border-radius:4px;padding:.7rem 1rem;font-family:var(--serif);font-size:.93rem;color:var(--ink)}
+.year2027-kami-label{font-size:.72rem;color:#2F8591;font-family:var(--mono);letter-spacing:.1em;margin-bottom:.5rem}
+.year2027-match{background:var(--card2);border:1px solid var(--line);border-radius:4px;padding:.7rem 1rem;font-size:.87rem}
+.year2027-match b{font-family:var(--serif)}
 
-/* ── 聖地セクション ── */
-.sacred-sec{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:1.2rem;overflow:hidden;box-shadow:0 1px 4px rgba(29,36,51,.06)}
+/* 聖地 */
+.sacred-sec{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:1.2rem;overflow:hidden}
 .sacred-title-bar{padding:1rem 1.4rem;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.8rem;background:var(--card2)}
-.sacred-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.35em;color:var(--dim)}
-.sacred-title{font-family:var(--serif);font-weight:600;font-size:1rem;letter-spacing:.06em;color:var(--ink)}
-.sacred-list{padding:.4rem 0}
+.sacred-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.35em;color:var(--gold)}
+.sacred-title{font-family:var(--serif);font-weight:600;font-size:1rem;letter-spacing:.06em}
 .sacred-item{padding:.85rem 1.4rem;border-bottom:1px solid var(--line);display:flex;gap:1rem;align-items:flex-start}
 .sacred-item:last-child{border-bottom:none}
-.sacred-tag{flex-shrink:0;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;border:1px solid var(--line2);border-radius:2px;padding:.1rem .5rem;color:var(--dim);margin-top:.18rem;min-width:3.8em;text-align:center}
-.sacred-tag.shrine{border-color:#8B6914;color:#8B6914}
+.sacred-tag{flex-shrink:0;font-family:var(--mono);font-size:.62rem;border:1px solid var(--line2);border-radius:2px;padding:.1rem .5rem;color:var(--dim);margin-top:.18rem;min-width:3.8em;text-align:center}
+.sacred-tag.shrine{border-color:var(--gold2);color:var(--gold)}
 .sacred-tag.nature{border-color:#2A7A4A;color:#2A7A4A}
 .sacred-tag.ruin{border-color:#8A7040;color:#8A7040}
-.sacred-tag.power{border-color:var(--indigo);color:var(--indigo)}
+.sacred-tag.power{border-color:var(--aqua);color:#2F8591}
 .sacred-info{flex:1}
-.sacred-name{font-family:var(--serif);font-weight:600;font-size:.95rem;color:var(--ink);margin-bottom:.18rem}
-.sacred-place{font-size:.78rem;color:var(--dim);margin-bottom:.2rem;font-family:var(--mono)}
+.sacred-name{font-family:var(--serif);font-weight:600;font-size:.95rem;margin-bottom:.18rem}
+.sacred-place{font-size:.76rem;color:var(--dim);margin-bottom:.2rem;font-family:var(--mono)}
 .sacred-desc{font-size:.82rem;color:var(--ink2);line-height:1.75}
 
-/* ── CTA ── */
-.cta{background:var(--rock);color:#EEF1F5;border-radius:8px;text-align:center;padding:2.2rem 1.6rem;margin-bottom:1.2rem;box-shadow:0 4px 16px rgba(13,20,36,.16)}
-.cta-title{font-family:var(--serif);font-weight:600;font-size:1.05rem;letter-spacing:.08em;color:#EEF1F5;margin-bottom:.6rem}
-.cta-desc{font-size:.84rem;color:rgba(238,241,245,.65);max-width:32em;margin:0 auto 1.4rem;line-height:1.9}
-.btn-cta{display:inline-block;padding:.85rem 2.4rem;background:var(--vermilion);color:#fff;text-decoration:none;font-family:var(--serif);font-size:.93rem;letter-spacing:.25em;border-radius:4px;transition:all .2s;box-shadow:0 2px 8px rgba(196,61,75,.3)}
-.btn-cta:hover{background:var(--vermilion2);box-shadow:0 4px 16px rgba(196,61,75,.4)}
+/* CTA */
+.cta{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#F6EFD8;border-radius:8px;text-align:center;padding:2.2rem 1.6rem;margin-bottom:1.2rem}
+.cta-title{font-family:var(--serif);font-weight:600;font-size:1.05rem;letter-spacing:.08em;color:#F3DFA0;margin-bottom:.6rem}
+.cta-desc{font-size:.84rem;color:rgba(246,239,216,.75);max-width:32em;margin:0 auto 1.4rem;line-height:1.9}
+.btn-cta{display:inline-block;padding:.85rem 2.4rem;background:linear-gradient(135deg,#C99A2E,#E3C066);color:var(--navy);font-weight:700;text-decoration:none;font-family:var(--serif);font-size:.93rem;letter-spacing:.25em;border-radius:4px;transition:all .2s}
+.btn-cta:hover{filter:brightness(1.07);box-shadow:0 4px 16px rgba(227,192,102,.45)}
 .cta-sub{margin-top:1rem;font-size:.78rem}
-.cta-sub a{color:rgba(238,241,245,.5);text-decoration:none}
-.cta-sub a:hover{color:#EEF1F5}
-.reset-btn{display:block;width:fit-content;margin:1.8rem auto 0;padding:.65rem 2.4rem;background:transparent;border:1px solid var(--line);border-radius:4px;color:var(--dim);font-family:var(--serif);font-size:.85rem;letter-spacing:.35em;cursor:pointer;transition:all .2s}
-.reset-btn:hover{border-color:var(--indigo);color:var(--indigo)}
-
-/* ── 方位盤SVGスタイル ── */
-.sector16{fill:#F0F3F7;stroke:#D8DDE6;stroke-width:1}
-.sector16.main{fill:#1D2433}
-.sector16.now{fill:#EDF1FA}
-.dial-lab{font-family:var(--mono);font-size:9.5px;fill:#A8B0BC;text-anchor:middle}
-.dial-lab.main{fill:#EEF1F5}
-.dial-lab.now{fill:var(--indigo)}
-.bear-line{stroke-width:2;stroke-linecap:round}
-.bear-lab{font-size:10px;text-anchor:middle;font-family:var(--sans)}
+.cta-sub a{color:rgba(246,239,216,.6);text-decoration:none}
+.cta-sub a:hover{color:#F6EFD8}
+.reset-btn{display:block;width:fit-content;margin:1.8rem auto 0;padding:.65rem 2.4rem;background:transparent;border:1px solid var(--line2);border-radius:4px;color:var(--dim);font-family:var(--serif);font-size:.85rem;letter-spacing:.35em;cursor:pointer;transition:all .2s}
+.reset-btn:hover{border-color:var(--gold2);color:var(--gold)}
 </style>
 </head>
 <body>
@@ -200,33 +210,24 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
   <a href="https://thth1255079.github.io/tokko/">陽光文明研究会</a>
 </nav>
 <div class="header">
-  <p class="header-en">AMAGI 48 GUARDIAN KAMI READING</p>
-  <div class="header-torii">
-    <svg width="52" height="38" viewBox="0 0 52 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="0" y="6" width="52" height="3" rx="1.5" fill="#C8A060" opacity=".7"/>
-      <rect x="4" y="10" width="44" height="2" rx="1" fill="#C8A060" opacity=".5"/>
-      <rect x="10" y="12" width="4" height="26" rx="2" fill="#C8A060" opacity=".6"/>
-      <rect x="38" y="12" width="4" height="26" rx="2" fill="#C8A060" opacity=".6"/>
-      <path d="M0 7 Q26 2 52 7" stroke="#E0C070" stroke-width="1.5" fill="none" opacity=".5"/>
-    </svg>
-  </div>
-  <div class="header-ornament"><span>◈</span></div>
-  <h1>天城守護神鑑定</h1>
-  <p class="header-sub">名前・生年月日・土地。<br>天城山を原点とする48神の中から、あなたの守護神を特定します。</p>
+  <p class="header-en">AMAGI · KAMI NO EN</p>
+  <div id="heroRing"></div>
+  <h1>岩戸開き占い</h1>
+  <p class="header-sub">あなたの名前に隠された、神々との縁をひらく。<small>天城を原点に、音霊・生まれ年・土地を重ねて四十八神を読み解きます</small></p>
   <span class="year-badge">2027年対応版</span>
 </div>
-</div><!-- /hero -->
+</div>
 
 <div class="form-wrap">
   <div class="form-intro">
     <b>入力はこれだけです。</b><br>
-    むずかしい知識は不要です。名前の最初の一音（カタカムナ音霊）と生まれ年の五行、そして土地——天城山からの大円方位と重ねて、守護神を特定します。
+    名前に宿る<b>音の連なり</b>、生まれ年の五行、いま住んでいる土地。この三つを天城から重ねて、四十八神の中のご縁の神様を読みます。同じ入力なら、結果は毎回同じです。
   </div>
 
   <div class="form-card" id="formCard">
     <div class="field">
-      <label class="field-label" for="nameInput">お名前</label>
-      <p class="field-desc">姓名どちらでも。ひらがなで入力してください（最初の一音を使います）。</p>
+      <label class="field-label" for="nameInput">お名前（ひらがな）</label>
+      <p class="field-desc">姓名どちらでも、名前全体の音を読みます。濁音・半濁音は清音と同じ音、小さい「ゃゅょ」は ヤ・ユ・ヨ として数え、「っ」「ー」は読みません。</p>
       <input type="text" id="nameInput" placeholder="例：やまだ　みほ" autocomplete="off">
     </div>
 
@@ -244,24 +245,20 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 
     <div class="field">
       <label class="field-label">土地</label>
-      <p class="field-desc">いま住んでいる地（都道府県＋市区町村）を入力すると、現在地の守護神が特定されます。省略可。</p>
+      <p class="field-desc">いま住んでいる地（都道府県＋市区町村）。省略可。入れると、その土地の天城からの方位で守護神が決まります。</p>
       <div class="place-group">
         <div class="place-group-title">いま住んでいる地<span class="p-sub">今ともに動く神</span></div>
         <input type="text" id="placeInput" placeholder="例：千葉県習志野市" autocomplete="off">
       </div>
     </div>
 
-    <button class="invoke-btn" id="invokeBtn">守 護 神 を 特 定 す る</button>
+    <button class="invoke-btn" id="invokeBtn">岩 戸 を ひ ら く</button>
     <p class="err" id="errMsg"></p>
   </div>
 
   <div class="loading" id="loading">
     <div class="load-ring"></div>
-    <p class="load-text">
-      天城山からの方位を計算しています…<br>
-      音霊と五行を照合しています…<br>
-      守護神を特定しています…
-    </p>
+    <p class="load-text">名前の音を読んでいます…<br>天城からの方位を計算しています…<br>四十八神を照合しています…</p>
   </div>
 </div>
 
@@ -571,405 +568,389 @@ const KAMI_DATA = {
 
 // ━━ 計算関数 ━━
 
-function yearToGogyo(year) {
-  var idx = ((year - 4) % 10 + 10) % 10;
-  var kans  = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
-  var gogs  = ["木","木","火","火","土","土","金","金","水","水"];
-  return { kan: kans[idx], gogyo: gogs[idx] };
+// 四十八音の構造（ホツマツタヱ・フトマニ図の記述に基づく分類）
+var MOTO = ['ト','ホ','カ','ミ','ヱ','ヒ','タ','メ'];           // 天元神（魂）
+var NAMI = ['ア','イ','フ','ヘ','モ','ヲ','ス','シ'];           // 天並神（言葉・方位）
+var SAN_PAIRS = [['ヤ','マ'],['ハ','ラ'],['キ','ニ'],['チ','リ'],['ヌ','ウ'],['ム','ク'],['エ','テ'],['ネ','セ'],
+                 ['コ','ケ'],['オ','レ'],['ヨ','ロ'],['ソ','ノ'],['ユ','ン'],['ツ','ル'],['ヰ','サ'],['ナ','ワ']];
+var SAN = [].concat.apply([], SAN_PAIRS);                      // 三十二神（容姿・生命）
+var LAYER3 = {
+  moto:{ name:'天元神', role:'魂' },
+  nami:{ name:'天並神', role:'言葉・方位' },
+  san: { name:'三十二神', role:'容姿・生命' }
+};
+var SOUND_ORDER = Object.keys(SOUND_DIR); // ア〜ンの通し番号（1〜48）
+
+function soundLayer(s) {
+  if (MOTO.indexOf(s) >= 0) return 'moto';
+  if (NAMI.indexOf(s) >= 0) return 'nami';
+  return 'san';
 }
 
-var AMAGI = { lat: 34.920, lon: 139.018 };
+// 名前→音の列
+var SMALL_MAP = { 'ゃ':'ヤ','ゅ':'ユ','ょ':'ヨ','ぁ':'ア','ぃ':'イ','ぅ':'ウ','ぇ':'エ','ぉ':'オ','ゎ':'ワ','ゔ':'ウ' };
+function parseSounds(raw) {
+  var sounds = [], invalid = [];
+  var s = raw.replace(/[ァ-ヶ]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0x60); }); // カタカナ→ひらがな
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charAt(i);
+    if (/[\s　・･]/.test(c)) continue;
+    if (c === 'っ' || c === 'ー') continue;
+    if (KANA_MAP[c]) sounds.push(KANA_MAP[c]);
+    else if (SMALL_MAP[c]) sounds.push(SMALL_MAP[c]);
+    else invalid.push(c);
+  }
+  return { sounds: sounds, invalid: invalid };
+}
 
+// 音の列の分析
+function analyzeSounds(sounds) {
+  var layerCount = { moto:0, nami:0, san:0 };
+  var dirCount = {}, dirFirst = {}, soundCount = {};
+  var sum = 0;
+  sounds.forEach(function(s, i) {
+    layerCount[soundLayer(s)]++;
+    var d = SOUND_DIR[s];
+    dirCount[d] = (dirCount[d] || 0) + 1;
+    if (dirFirst[d] === undefined) dirFirst[d] = i;
+    soundCount[s] = (soundCount[s] || 0) + 1;
+    sum += SOUND_ORDER.indexOf(s) + 1;
+  });
+  var dirs = Object.keys(dirCount).sort(function(a, b) {
+    return dirCount[b] - dirCount[a] || dirFirst[a] - dirFirst[b];
+  });
+  var domLayer = ['moto','nami','san'].sort(function(a, b) { return layerCount[b] - layerCount[a]; })[0];
+  var repeats = Object.keys(soundCount).filter(function(k){ return soundCount[k] >= 2; });
+  return { layerCount: layerCount, dirCount: dirCount, dirs: dirs, domLayer: domLayer, repeats: repeats, soundCount: soundCount, sum: sum };
+}
+
+var LAYER_TEXT = {
+  moto:'魂の根源に近い音が多い名前です。理屈よりも、内側から湧く感覚を信じて動くほど縁が開きます。',
+  nami:'言葉と方位に関わる音が多い名前です。話すこと、伝えること、向かう先を決めることが縁を呼びます。',
+  san:'容姿や生命の働きを担う音が多い名前です。暮らしの中の具体的なもの、人、土地との関わりが縁を運びます。'
+};
+
+// 干支・五行
+var KANS = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+var GOGS = ["木","木","火","火","土","土","金","金","水","水"];
+var ETO = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+function yearToGogyo(year) {
+  var i = ((year - 4) % 10 + 10) % 10;
+  var j = ((year - 4) % 12 + 12) % 12;
+  return { kan: KANS[i], gogyo: GOGS[i], eto: ETO[j] };
+}
+
+// 2027年（丁未・火）との五行関係（独自解釈）
+var REL_2027 = {
+  "木":{ t:"木生火", d:"あなたの木が、2027年の火を育てる側にまわる年。誰かの灯を支える役割が、そのままあなたの力になります。" },
+  "火":{ t:"比和（同じ火）", d:"2027年の灯と同じ火を持つ年。流れに逆らわず、自分の灯を何のために使うかを決めると進みます。" },
+  "土":{ t:"火生土", d:"2027年の火があなたの土を育てる年。受け取ること、任されることを素直に引き受けると実ります。" },
+  "金":{ t:"火剋金", d:"火に鍛えられて金が磨かれる年。見直し・精錬の年です。手放すほど輪郭がはっきりします。" },
+  "水":{ t:"水剋火", d:"あなたの水が、火を鎮め整える側にまわる年。余白と調整が、周囲の灯を守ります。" }
+};
+
+// フトマニ「ア」の系列16首（研究中・試作）
+var IWATO16 = [
+  ["アヤマ","山・中心","自分の原点に帰り、閉じていた扉を内側から確かめる。"],
+  ["アハラ","神々の集い・社会","ひとりで抱えず、仲間と集うことで岩戸が開く。"],
+  ["アキニ","東風・春","もう一度はじめ直す。再出発の扉が開く。"],
+  ["アチリ","花・移ろい","変わっていくことを受け入れると、扉が開く。"],
+  ["アヌウ","三輪・鹿・恵み","すでにある恵みを受け取ることで扉が開く。"],
+  ["アムク","高い望み","理想と現実の間に橋をかけると扉が開く。"],
+  ["アエテ","冬・務め","寒い時期の地道な努力が、扉の鍵になる。"],
+  ["アネセ","事代主・釣り・禊","静けさの中で心身を整えると、答えが見える。"],
+  ["アコケ","車の巡り","停滞を、巡りの一部として転換する。"],
+  ["アオレ","言葉・戒め","自分の言葉を省みることで扉が開く。"],
+  ["アヨロ","星・喜び","足りているものに気づくと、安定の扉が開く。"],
+  ["アソノ","男女・楽しみ","人との結びつきと、楽しむことが扉を開く。"],
+  ["アユン","柊・山","境界を決め、守るものを定めると扉が開く。"],
+  ["アツル","位・技の継承","手渡し、譲ることで次の扉が開く。"],
+  ["アヰサ","君臣・親子・宝","受け継がれてきたものを、あらためて見つめる。"],
+  ["アナワ","男女の仲・強弱","強さと柔らかさの調和が扉を開く。"]
+];
+
+// 天城からの方位
+var AMAGI = { lat: 34.920, lon: 139.018 };
 function bearing(lat2, lon2) {
-  var lat1 = AMAGI.lat * Math.PI / 180;
-  var lon1 = AMAGI.lon * Math.PI / 180;
-  var lat2r = lat2 * Math.PI / 180;
-  var lon2r = lon2 * Math.PI / 180;
-  var dlon = lon2r - lon1;
-  var x = Math.sin(dlon) * Math.cos(lat2r);
-  var y = Math.cos(lat1) * Math.sin(lat2r) - Math.sin(lat1) * Math.cos(lat2r) * Math.cos(dlon);
+  var lat1 = AMAGI.lat * Math.PI / 180, lon1 = AMAGI.lon * Math.PI / 180;
+  var la2 = lat2 * Math.PI / 180, lo2 = lon2 * Math.PI / 180;
+  var dl = lo2 - lon1;
+  var x = Math.sin(dl) * Math.cos(la2);
+  var y = Math.cos(lat1) * Math.sin(la2) - Math.sin(lat1) * Math.cos(la2) * Math.cos(dl);
   return (Math.atan2(x, y) * 180 / Math.PI + 360) % 360;
 }
-
 var DIRS16 = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
-
-function degToDir(deg) {
-  return DIRS16[Math.round(deg / 22.5) % 16];
-}
+function degToDir(deg) { return DIRS16[Math.round(deg / 22.5) % 16]; }
 
 async function geocode(place) {
   if (!place || !place.trim()) return null;
   var q = place.trim();
-  var queries = [
-    q,
-    q + ', Japan',
-    q + ' Japan'
-  ];
-  // 都道府県分割も試みる
+  var queries = [q, q + ', Japan', q + ' Japan'];
   var m = q.match(/^(東京都|大阪府|京都府|北海道|.{2,3}[都道府県])(.+)$/);
-  if (m) {
-    queries.push(m[1] + ' ' + m[2]);
-    queries.push(m[2] + ', Japan');
-  }
-
+  if (m) { queries.push(m[1] + ' ' + m[2]); queries.push(m[2] + ', Japan'); }
   for (var i = 0; i < queries.length; i++) {
     try {
       var url = 'https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(queries[i]) + '&format=json&limit=1&accept-language=ja';
-      var res = await fetch(url, { headers: { 'User-Agent': 'AmagiGuardianApp/2.0' } });
+      var res = await fetch(url);
       var data = await res.json();
-      if (data && data.length > 0) {
-        return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
-      }
-    } catch(e) {
-      // 次のクエリへ
-    }
+      if (data && data.length > 0) return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
+    } catch (e) { /* 次のクエリへ */ }
   }
-  return null; // 特定できなかった場合はnull（エラーではなく省略扱い）
+  return null;
 }
 
 function calc2027(mainDir, mainLayer) {
   var related = [];
-  var names = Object.keys(KAMI_2027);
-  for (var i = 0; i < names.length; i++) {
-    var n = names[i];
+  Object.keys(KAMI_2027).forEach(function(n) {
     var info = KAMI_2027[n];
-    if (info.dir === mainDir || info.layer === mainLayer) {
-      related.push({ name: n, reason: info.dir === mainDir ? "同じ方位軸" : "同じ層", desc: info.desc });
-    }
-  }
+    if (info.dir === mainDir) related.push({ name: n, reason: "同じ方位軸", desc: info.desc });
+    else if (info.layer === mainLayer) related.push({ name: n, reason: "同じ層", desc: info.desc });
+  });
   return related.slice(0, 3);
 }
 
-// ━━ メイン処理 ━━
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+}
 
-document.getElementById('invokeBtn').addEventListener('click', function() {
-  startReading();
-});
-
-async function startReading() {
-  var nameVal = document.getElementById('nameInput').value.trim();
-  var yearVal = parseInt(document.getElementById('byear').value, 10);
-  var placeVal = document.getElementById('placeInput').value.trim();
-  var errEl = document.getElementById('errMsg');
-
-  // バリデーション
-  if (!nameVal) {
-    errEl.textContent = "お名前を入力してください。";
-    errEl.classList.add('on');
-    return;
-  }
-  if (!yearVal || yearVal < 1900 || yearVal > 2020) {
-    errEl.textContent = "生まれ年を入力してください（1900〜2020）。";
-    errEl.classList.add('on');
-    return;
-  }
-  errEl.classList.remove('on');
-
-  // フォームを隠してローディング表示
-  document.getElementById('formCard').style.display = 'none';
-  document.getElementById('loading').classList.add('on');
-  document.getElementById('result').classList.remove('on');
-  document.getElementById('result').innerHTML = '';
-
-  // ジオコード
-  var geoResult = placeVal ? await geocode(placeVal) : null;
-
-  // 名前→カタカナ→音霊方位
-  var cleaned = nameVal.replace(/[\s　]/g, '');
-  var firstChar = cleaned.charAt(0);
-  var katakana = KANA_MAP[firstChar] || firstChar.toUpperCase();
-  if (!SOUND_DIR[katakana]) katakana = "ア";
-  var soundDir = SOUND_DIR[katakana] || "N";
-
-  // 生年→五行
-  var gogyoResult = yearToGogyo(yearVal);
-  var gogyo = gogyoResult.gogyo;
-  var kan = gogyoResult.kan;
-  var gogyoLayer = GOGYO_LAYER[gogyo] || "ten";
-
-  // 守護神決定
-  var mainDir, placeDir, placeDeg;
-  if (geoResult) {
-    placeDeg = bearing(geoResult.lat, geoResult.lon);
-    placeDir = degToDir(placeDeg);
-    mainDir = placeDir;
-  } else {
-    mainDir = soundDir;
-  }
-  var mainLayer = gogyoLayer;
-
-  // 守護神取得
-  var guardian = KAMI_DATA[mainDir] && KAMI_DATA[mainDir][mainLayer];
-  if (!guardian) {
-    // フォールバック
-    guardian = KAMI_DATA["N"]["ten"];
-  }
-
-  // 2027年関連
-  var related2027 = calc2027(mainDir, mainLayer);
-
-  // 聖地リスト
-  var sacredList = [];
-  if (SACRED_PLACES[mainDir] && SACRED_PLACES[mainDir][mainLayer]) {
-    sacredList = SACRED_PLACES[mainDir][mainLayer];
-  }
-
-  // ローディング解除
-  document.getElementById('loading').classList.remove('on');
-
-  // 結果描画
-  renderResult({
-    nameVal: nameVal,
-    katakana: katakana,
-    kan: kan,
-    gogyo: gogyo,
-    gogyoLayer: gogyoLayer,
-    soundDir: soundDir,
-    placeVal: placeVal,
-    geoResult: geoResult,
-    placeDir: placeDir,
-    placeDeg: placeDeg,
-    mainDir: mainDir,
-    mainLayer: mainLayer,
-    guardian: guardian,
-    related2027: related2027,
-    sacredList: sacredList
+// ━━ 音霊の円環SVG ━━
+function ringSVG(lit, order, spin) {
+  var cx = 160, cy = 160;
+  var rings = [
+    { list: MOTO, r: 52,  fs: 15, cls: 'rs rs-main' },
+    { list: NAMI, r: 88,  fs: 15, cls: 'rs rs-main' },
+    { list: SAN,  r: 126, fs: 13, cls: 'rs' }
+  ];
+  var pos = {};
+  rings.forEach(function(rg) {
+    var n = rg.list.length;
+    rg.list.forEach(function(s, i) {
+      var a = (-90 + i * 360 / n) * Math.PI / 180;
+      pos[s] = { x: cx + rg.r * Math.cos(a), y: cy + rg.r * Math.sin(a), rg: rg };
+    });
   });
+  var g = '';
+  [34, 70, 107, 146].forEach(function(r, i) {
+    g += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#D9C98F" stroke-width="'+(i === 3 ? 1.2 : .8)+'" opacity="'+(i === 3 ? .9 : .6)+'"/>';
+  });
+  for (var k = 0; k < 16; k++) {
+    var a = (-90 + k * 22.5) * Math.PI / 180;
+    g += '<line x1="'+(cx + 34*Math.cos(a))+'" y1="'+(cy + 34*Math.sin(a))+'" x2="'+(cx + 146*Math.cos(a))+'" y2="'+(cy + 146*Math.sin(a))+'" stroke="#E4D8AE" stroke-width=".5" opacity=".7"/>';
+  }
+  var pts = [];
+  (order || []).forEach(function(s) {
+    var p = pos[s]; if (!p) return;
+    var last = pts[pts.length - 1];
+    if (!last || last.s !== s) pts.push({ s: s, x: p.x, y: p.y });
+  });
+  if (pts.length > 1) {
+    g += '<polyline points="' + pts.map(function(p){ return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ') + '" fill="none" stroke="#C99A2E" stroke-width="1.4" stroke-linejoin="round" opacity=".75"/>';
+  }
+  Object.keys(pos).forEach(function(s) {
+    var p = pos[s], isLit = lit && lit.indexOf(s) >= 0;
+    if (isLit) g += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(p.rg.fs * .85).toFixed(1)+'" fill="#F6E9C0" stroke="#C99A2E" stroke-width="1.2"/>';
+    g += '<text class="'+p.rg.cls+(isLit ? ' lit' : '')+'" x="'+p.x.toFixed(1)+'" y="'+(p.y + p.rg.fs * .36).toFixed(1)+'" font-size="'+p.rg.fs+'">'+s+'</text>';
+  });
+  var body = spin ? '<g class="spin">' + g + '</g>' : g;
+  var center = '<circle cx="'+cx+'" cy="'+cy+'" r="27" fill="#F6E9C0" stroke="#C99A2E" stroke-width="1.2"/>' +
+    '<text x="'+cx+'" y="'+(cy - 1)+'" text-anchor="middle" font-size="13" fill="#8A6410" style="font-family:var(--serif);font-weight:800">天城</text>' +
+    '<text x="'+cx+'" y="'+(cy + 12)+'" text-anchor="middle" font-size="7.5" fill="#A87A12" style="font-family:var(--serif);letter-spacing:.1em">ア・ウ・ワ</text>';
+  return '<svg viewBox="0 0 320 320" role="img" aria-label="音霊の円環（四十八音）">' + body + center + '</svg>';
 }
 
 // ━━ 方位盤SVG ━━
 function landDialSVG(mainDir, placeDir, placeDeg) {
   var cx = 140, cy = 140, r1 = 44, r2 = 104, rl = 120;
   var s = '<svg viewBox="0 0 280 280" role="img" aria-label="天城からの方位盤">';
-
-  for (var i = 0; i < DIRS16.length; i++) {
+  for (var i = 0; i < 16; i++) {
     var dir = DIRS16[i];
-    var a0 = (i * 22.5 - 11.25 - 90) * Math.PI / 180;
-    var a1 = (i * 22.5 + 11.25 - 90) * Math.PI / 180;
-    var x0 = cx + r2 * Math.cos(a0), y0 = cy + r2 * Math.sin(a0);
-    var x1 = cx + r2 * Math.cos(a1), y1 = cy + r2 * Math.sin(a1);
-    var x2 = cx + r1 * Math.cos(a1), y2 = cy + r1 * Math.sin(a1);
-    var x3 = cx + r1 * Math.cos(a0), y3 = cy + r1 * Math.sin(a0);
-    var isMain = (dir === mainDir);
-    var isNow = (placeDir && dir === placeDir && !isMain);
-    var cls = 'sector16' + (isMain ? ' main' : isNow ? ' now' : '');
-    s += '<path class="' + cls + '" d="M' + x0 + ',' + y0 + ' A' + r2 + ',' + r2 + ' 0 0 1 ' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + ' A' + r1 + ',' + r1 + ' 0 0 0 ' + x3 + ',' + y3 + ' Z"/>';
+    var a0 = (i * 22.5 - 11.25 - 90) * Math.PI / 180, a1 = (i * 22.5 + 11.25 - 90) * Math.PI / 180;
+    var P = function(r, a) { return (cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2); };
+    var isMain = dir === mainDir, isNow = placeDir && dir === placeDir && !isMain;
+    s += '<path class="sector16' + (isMain ? ' main' : isNow ? ' now' : '') + '" d="M' + P(r2, a0) + ' A' + r2 + ',' + r2 + ' 0 0 1 ' + P(r2, a1) + ' L' + P(r1, a1) + ' A' + r1 + ',' + r1 + ' 0 0 0 ' + P(r1, a0) + ' Z"/>';
     var am = (i * 22.5 - 90) * Math.PI / 180;
-    var lx = cx + rl * Math.cos(am), ly = cy + rl * Math.sin(am);
-    var labCls = 'dial-lab' + (isMain ? ' main' : isNow ? ' now' : '');
-    s += '<text class="' + labCls + '" x="' + lx + '" y="' + (ly + 3.5) + '">' + dir + '</text>';
+    s += '<text class="dial-lab' + (isMain ? ' main' : isNow ? ' now' : '') + '" x="' + (cx + rl * Math.cos(am)).toFixed(1) + '" y="' + (cy + rl * Math.sin(am) + 3.5).toFixed(1) + '">' + dir + '</text>';
   }
-
   if (placeDir && placeDeg !== undefined) {
     var a = (placeDeg - 90) * Math.PI / 180;
-    var ex = cx + (r2 + 2) * Math.cos(a), ey = cy + (r2 + 2) * Math.sin(a);
-    s += '<line class="bear-line" stroke="#4A7FE8" x1="' + cx + '" y1="' + cy + '" x2="' + ex + '" y2="' + ey + '"/>';
-    var mx = cx + (r1 + (r2 - r1) / 2) * Math.cos(a), my = cy + (r1 + (r2 - r1) / 2) * Math.sin(a);
-    s += '<circle cx="' + mx + '" cy="' + my + '" r="9" fill="#05040C" stroke="#4A7FE8" stroke-width="1.5"/>';
-    s += '<text class="bear-lab" fill="#4A7FE8" x="' + mx + '" y="' + (my + 3.5) + '">今</text>';
+    s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx + (r2 + 2) * Math.cos(a)).toFixed(1)+'" y2="'+(cy + (r2 + 2) * Math.sin(a)).toFixed(1)+'" stroke="#C99A2E" stroke-width="2" stroke-linecap="round"/>';
+    var mr = r1 + (r2 - r1) / 2;
+    s += '<circle cx="'+(cx + mr * Math.cos(a)).toFixed(1)+'" cy="'+(cy + mr * Math.sin(a)).toFixed(1)+'" r="9" fill="#fff" stroke="#C99A2E" stroke-width="1.5"/>';
+    s += '<text class="bear-lab" fill="#A87A12" x="'+(cx + mr * Math.cos(a)).toFixed(1)+'" y="'+(cy + mr * Math.sin(a) + 3.5).toFixed(1)+'">今</text>';
   }
-
-  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r1 - 6) + '" fill="#1D2433"/>';
-  s += '<text x="' + cx + '" y="' + (cy - 4) + '" text-anchor="middle" fill="#EEF1F5" font-size="11" style="font-family:var(--serif);letter-spacing:.12em">天城</text>';
-  s += '<text x="' + cx + '" y="' + (cy + 10) + '" text-anchor="middle" fill="rgba(238,241,245,0.4)" font-size="8.5" style="font-family:var(--mono)">AMAGI</text>';
-  s += '</svg>';
-  return s;
+  s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+(r1 - 6)+'" fill="#1B2540"/>';
+  s += '<text x="'+cx+'" y="'+(cy - 3)+'" text-anchor="middle" fill="#F3DFA0" font-size="11" style="font-family:var(--serif);letter-spacing:.12em">天城</text>';
+  s += '<text x="'+cx+'" y="'+(cy + 10)+'" text-anchor="middle" fill="rgba(243,223,160,.5)" font-size="8" style="font-family:var(--mono)">AMAGI</text>';
+  return s + '</svg>';
 }
 
-// ━━ 聖地HTML ━━
 function sacredItemHTML(item) {
   var tagLabels = { shrine:"神社", nature:"自然", ruin:"遺跡", power:"聖地" };
-  return '<div class="sacred-item">' +
-    '<span class="sacred-tag ' + item.tag + '">' + (tagLabels[item.tag] || item.tag) + '</span>' +
-    '<div class="sacred-info">' +
-      '<div class="sacred-name">' + item.name + '</div>' +
-      '<div class="sacred-place">' + item.place + '</div>' +
-      '<div class="sacred-desc">' + item.desc + '</div>' +
-    '</div>' +
-  '</div>';
+  return '<div class="sacred-item"><span class="sacred-tag ' + item.tag + '">' + (tagLabels[item.tag] || item.tag) + '</span>' +
+    '<div class="sacred-info"><div class="sacred-name">' + item.name + '</div><div class="sacred-place">' + item.place + '</div><div class="sacred-desc">' + item.desc + '</div></div></div>';
 }
 
-// ━━ 結果描画 ━━
-function renderResult(d) {
-  var soundMeaning = SOUND_MEANINGS[d.katakana] || "";
-  var layerName = LAYER_NAMES[d.mainLayer] || d.mainLayer;
-  var layerDesc = LAYER_DESC[d.mainLayer] || "";
-  var soundMatch = (d.soundDir === d.mainDir);
+// ━━ 結果HTML組み立て ━━
+function buildResultHTML(d) {
+  var layerName = LAYER_NAMES[d.mainLayer];
+  var an = d.an;
+  var chips = d.sounds.map(function(s, i) {
+    return '<div class="chip' + (i === 0 ? ' first' : '') + '"><b>' + s + '</b><span>' + (SOUND_MEANINGS[s] || '') + '</span></div>';
+  }).join('');
 
-  // 方位盤
-  var dialHTML = '<div class="land-dial">' + landDialSVG(d.mainDir, d.placeDir, d.placeDeg) + '</div>';
+  var total = d.sounds.length || 1;
+  var pct = function(k) { return (an.layerCount[k] * 100 / total).toFixed(1); };
 
-  // 土地行
   var landRows = '';
   if (d.placeVal) {
-    if (d.geoResult) {
-      landRows = '<div class="land-row">' +
-        '<span class="land-kind">いま住む地</span>' +
-        '<span class="land-name">' + d.placeVal + '</span>' +
-        '<span class="land-deg">' + d.placeDeg.toFixed(1) + '°</span>' +
-        '<span class="land-dir">' + d.placeDir + '</span>' +
-      '</div>';
-    } else {
-      landRows = '<div class="land-row">' +
-        '<span class="land-kind">いま住む地</span>' +
-        '<span class="land-name">' + d.placeVal + '</span>' +
-        '<span class="land-miss">位置を特定できませんでした（音霊の方位を使用）</span>' +
-      '</div>';
-    }
+    landRows = d.geoResult
+      ? '<div class="land-row"><span class="land-kind">いま住む地</span><span class="land-name">' + esc(d.placeVal) + '</span><span class="land-deg">' + d.placeDeg.toFixed(1) + '°</span><span class="land-dir">' + d.placeDir + '</span></div>'
+      : '<div class="land-row"><span class="land-kind">いま住む地</span><span class="land-name">' + esc(d.placeVal) + '</span><span class="land-miss">位置を特定できませんでした（名前の入口の音の方位を使用）</span></div>';
   }
 
-  // 軸の重なり
-  var matchItems = [];
-  if (d.placeVal && d.geoResult) {
-    matchItems.push({ label: 'いま住む地（' + d.placeVal + '）→ ' + d.placeDir + '方位', hit: true });
-  }
-  matchItems.push({ label: '名前の一音「' + d.katakana + '」→ ' + d.soundDir + '方位', hit: soundMatch });
-  var matchCount = matchItems.filter(function(m){ return m.hit; }).length;
-  var matchMsg = matchCount >= 2
-    ? "二つの軸が同じ方位を指しています。明確な接続です。"
-    : "接続が始まっています。この方位の神があなたを待っています。";
+  var why = d.geoResult
+    ? 'いま住む地は天城から見て<b>' + d.placeDir + '方位（' + d.placeDeg.toFixed(1) + '°）</b>。この方位が主軸です。'
+    : '土地の入力がないため、名前の入口の音「' + d.entry + '」の方位<b>' + d.entryDir + '</b>を主軸にしました。';
+  var matchTxt = (d.geoResult && d.entryDir === d.mainDir)
+    ? '名前の入口の音「' + d.entry + '」も同じ' + d.mainDir + '方位を指しています。名前と土地が同じ神を示す、はっきりした重なりです。'
+    : '名前の入口の音「' + d.entry + '」は' + d.entryDir + '方位を指しています。';
 
-  // 神の声
-  var voiceLine1 = GOGYO_VOICE[d.gogyo] || '';
-  var voiceLine2 = (KAMI_VOICE[d.mainDir] && KAMI_VOICE[d.mainDir][d.mainLayer]) || '';
-  var voiceText = voiceLine1 + (voiceLine1 && voiceLine2 ? '<br>' : '') + voiceLine2.replace(/\n/g, '<br>');
-
-  // 2027年HTML
-  var year2027HTML = '';
-  if (d.related2027.length > 0) {
-    var items2027 = d.related2027.map(function(r) {
-      return '<div class="year2027-kami">' +
-        '<div class="year2027-kami-label">' + r.reason + '</div>' +
-        '<div class="year2027-match"><b>' + r.name + '</b> — ' + r.desc + '</div>' +
-      '</div>';
-    }).join('');
-    year2027HTML = '<div class="year2027">' +
-      '<div class="year2027-header"><span class="year2027-label">2027</span><span class="year2027-title">この神と2027年の接点</span></div>' +
-      '<div class="year2027-body">2027年（九紫火星年・丁未）は、浄化と変革の年です。数秘11の年でもあり、直感と霊的な受信能力が高まります。木星が獅子座から乙女座へ移行する時期に、隠れていた神々が動き始めます。</div>' +
-      items2027 +
-    '</div>';
-  } else {
-    year2027HTML = '<div class="year2027">' +
-      '<div class="year2027-header"><span class="year2027-label">2027</span><span class="year2027-title">2027年の象徴と照らす</span></div>' +
-      '<div class="year2027-body">2027年（九紫火星年・丁未）は浄化と変革の年。数秘11の直感の年でもあります。あなたの守護神は2027年の五柱とは異なる方位に宿りますが、変革の年にこそ、縁の薄かった神格が静かに動き始める年でもあります。<br><br>2027年に特に動くとされる方位は S（瀬織津姫）・WSW（事代主/スサノオ）・ENE（ニギハヤヒ）。あなたの方位（' + d.mainDir + '）からそれらの方位への巡礼が、2027年の一つの選択です。</div>' +
-    '</div>';
-  }
-
-  // 聖地HTML
-  var sacredHTML = '';
-  if (d.sacredList.length > 0) {
-    sacredHTML = '<div class="sacred-sec">' +
-      '<div class="sacred-title-bar"><span class="sacred-label">SACRED SITES</span><span class="sacred-title">' + d.mainDir + '方位のお勧め聖地</span></div>' +
-      '<div class="sacred-list">' + d.sacredList.map(sacredItemHTML).join('') + '</div>' +
-    '</div>';
-  }
-
-  // 全体HTML組み立て
-  var html = '';
-
-  // 01 LAND
-  html += '<div class="r-sec">';
-  html += '<p class="r-sec-label">01 — LAND</p>';
-  html += '<p class="r-sec-title">土地の事実から読み始める。</p>';
-  html += dialHTML;
-  if (landRows) {
-    html += '<div class="land-rows">' + landRows + '</div>';
-  }
-  if (!d.placeVal) {
-    html += '<div class="r-sec-body">土地の入力がないため、名前の音霊方位（' + d.soundDir + '）を主軸として使用しています。</div>';
-  }
-  html += '</div>';
-
-  // 02 YOU
-  html += '<div class="r-sec">';
-  html += '<p class="r-sec-label">02 — YOU</p>';
-  html += '<p class="r-sec-title">あなたが持って生まれたもの。</p>';
-  html += '<table class="attr">';
-  html += '<tr><th>名前の一音</th><td>「' + d.katakana + '」——カタカムナで<b>' + soundMeaning + '</b>。対応方位は<span class="v-mono">' + d.soundDir + '</span>。</td></tr>';
-  html += '<tr><th>生まれ年の五行</th><td><span class="v-mono">' + d.kan + '（' + d.gogyo + '）</span>年——五行は<b>' + d.gogyo + '</b>。' + layerName + 'の層に対応します。</td></tr>';
-  html += '<tr><th>層の意味</th><td>' + layerDesc + '</td></tr>';
-  html += '</table>';
-  html += '</div>';
-
-  // 03 CONNECTION
-  html += '<div class="r-sec">';
-  html += '<p class="r-sec-label">03 — CONNECTION</p>';
-  html += '<p class="r-sec-title">軸の重なり。</p>';
-  html += '<div class="r-sec-body">';
-  html += '<p class="match-msg">' + matchMsg + '</p>';
-  html += '<div class="match-items">';
-  matchItems.forEach(function(m) {
-    html += '<div class="match-item"><span class="match-dot' + (m.hit ? ' hit' : '') + '"></span><span>' + m.label + (m.hit ? '　← 主方位と一致' : '') + '</span></div>';
+  // つながる神々
+  var kamiRows = '<div class="kami-row"><span class="kami-role">主となる神様</span><span class="kami-name">' + d.guardian.name + '<small>' + d.guardian.reading + '</small></span><span class="kami-dir">' + d.mainDir + '・' + layerName.replace(/（.*/, '') + '</span></div>';
+  d.related.forEach(function(r, i) {
+    kamiRows += '<div class="kami-row"><span class="kami-role">' + (i === 0 ? '関係の深い神様' : '補助的に現れる神様') + '</span><span class="kami-name">' + r.k.name + '<small>名前の音「' + r.sounds.join('・') + '」が指す方位の神</small></span><span class="kami-dir">' + r.dir + '・' + layerName.replace(/（.*/, '') + '</span></div>';
   });
-  html += '</div>';
-  html += '</div>';
-  html += '</div>';
+
+  var voice1 = GOGYO_VOICE[d.gogyo] || '';
+  var voice2 = (KAMI_VOICE[d.mainDir] && KAMI_VOICE[d.mainDir][d.mainLayer]) || '';
+  var voice = voice1 + (voice1 && voice2 ? '<br>' : '') + voice2.replace(/\n/g, '<br>');
+
+  var rel = REL_2027[d.gogyo];
+  var y27 = '<div class="year2027"><div class="year2027-header"><span class="year2027-label">2027</span><span class="year2027-title">神々の動きと、あなたの五行</span></div>' +
+    '<div class="year2027-body">2027年は丁未（ひのとひつじ）。陰の火、暗がりを照らす灯の年です。</div>' +
+    '<div class="y-rel"><b>' + d.kan + '（' + d.gogyo + '）の年生まれ × 2027年の火：' + rel.t + '</b><span class="basis l3">L3 独自解釈</span><br><span style="font-family:var(--sans);font-size:.85rem">' + rel.d + '</span></div>';
+  if (d.related2027.length) {
+    d.related2027.forEach(function(r) {
+      y27 += '<div class="year2027-kami"><div class="year2027-kami-label">' + r.reason + '</div><div class="year2027-match"><b>' + r.name + '</b> — ' + r.desc + '</div></div>';
+    });
+  } else {
+    y27 += '<div class="year2027-body" style="margin-top:1rem">2027年に特に動く方位は S（瀬織津姫）・WSW（事代主）・ENE（ニギハヤヒ）。あなたの方位（' + d.mainDir + '）からそれらへ向かう巡礼も、ひとつの選択です。</div>';
+  }
+  y27 += '</div>';
+
+  var sacred = d.sacredList.length
+    ? '<div class="sacred-sec"><div class="sacred-title-bar"><span class="sacred-label">SACRED SITES</span><span class="sacred-title">' + d.mainDir + '方位のお勧め聖地</span></div>' + d.sacredList.map(sacredItemHTML).join('') + '</div>'
+    : '';
+
+  var h = '';
+  // 音霊
+  h += '<div class="r-sec"><p class="r-sec-label">01 — OTODAMA</p><p class="r-sec-title">あなたの名前の音霊<span class="basis l1">L1 文献の四十八音</span></p>';
+  h += '<div class="ring-stage">' + ringSVG(d.sounds, d.sounds, false) + '</div>';
+  h += '<div class="chips">' + chips + '</div>';
+  h += '<div class="r-sec-body" style="padding-top:0"><p class="r-note" style="margin-top:0">金色の線は、名前の音がたどる順番です。内側から、天元神（魂）8音・天並神（言葉）8音・三十二神（容姿・生命）32音。意味はカタカムナ等の音霊解釈による象徴です。</p></div></div>';
 
   // 守護神
-  html += '<p class="reveal-lead">— ' + d.mainDir + '方位 × ' + layerName + ' —</p>';
-  html += '<div class="guardian">';
-  html += '<p class="guardian-label">YOUR GUARDIAN KAMI</p>';
-  html += '<h2 class="guardian-name">' + d.guardian.name + '</h2>';
-  html += '<p class="guardian-reading">' + d.guardian.reading + '</p>';
-  html += '<p class="guardian-source">典拠：' + d.guardian.source + '</p>';
-  html += '<p class="guardian-tagline">' + d.guardian.tagline + '</p>';
-  html += '<div class="guardian-meta">';
-  html += '<span class="g-chip">方位 ' + d.mainDir + '</span>';
-  html += '<span class="g-chip">層 ' + layerName + '</span>';
-  html += '<span class="g-chip">五行 ' + d.gogyo + '</span>';
-  html += '</div>';
-  html += '</div>';
+  h += '<p class="reveal-lead">— ' + d.mainDir + '方位 × ' + layerName + ' —</p>';
+  h += '<div class="guardian"><p class="guardian-label">YOUR GUARDIAN KAMI</p><h2 class="guardian-name">' + d.guardian.name + '</h2><p class="guardian-reading">' + d.guardian.reading + '</p><p class="guardian-source">典拠：' + d.guardian.source + '</p><p class="guardian-tagline">' + d.guardian.tagline + '</p>';
+  h += '<div class="guardian-meta"><span class="g-chip">方位 ' + d.mainDir + '</span><span class="g-chip">層 ' + layerName + '</span><span class="g-chip">五行 ' + d.gogyo + '</span></div></div>';
 
-  // 04 WHO
-  html += '<div class="r-sec">';
-  html += '<p class="r-sec-label">04 — WHO</p>';
-  html += '<p class="r-sec-title">この神について。</p>';
-  html += '<div class="r-sec-body">' + d.guardian.detail;
-  if (soundMatch) {
-    html += '<br><br>お名前の音霊の方位（' + d.soundDir + '）も同じ方位を指しています。名前と土地が同じ神を示している——珍しい一致です。';
-  } else {
-    html += '<br><br>お名前の音霊は' + d.soundDir + '方位を指しています。その方位の神も、あなたの縁の神のひとりです。';
-  }
-  html += '</div>';
-  html += '</div>';
+  // なぜ
+  h += '<div class="r-sec"><p class="r-sec-label">02 — WHY</p><p class="r-sec-title">なぜ、この神様なのか<span class="basis l3">L3 天城モデル</span></p><div class="r-sec-body">';
+  h += why + '<br>' + d.kan + d.eto + '（' + d.kan + '）年の五行は<b>' + d.gogyo + '</b>で、<b>' + layerName + '</b>の層にあたります。' + LAYER_DESC[d.mainLayer] + '<br><br>' + matchTxt + '<br><br>' + d.guardian.detail;
+  h += '<p class="r-note">「この神の生まれ変わり」「この神の子孫」と断定するものではありません。名前・生まれ年・土地が重なる象徴的なご縁を読む占いです。</p></div></div>';
 
-  // 神の声
-  html += '<div class="god-voice">';
-  html += '<p class="god-voice-label">神 か ら の こ と ば</p>';
-  html += '<p class="god-voice-text">' + voiceText + '</p>';
-  html += '</div>';
+  // 音の読み
+  h += '<div class="r-sec"><p class="r-sec-label">03 — NAME</p><p class="r-sec-title">名前の音の読み</p><table class="attr">';
+  h += '<tr><th>入口の音</th><td>「' + d.entry + '」— ' + (SOUND_MEANINGS[d.entry] || '') + '。方位は<span class="v-mono">' + d.entryDir + '</span>。</td></tr>';
+  h += '<tr><th>音の流れ</th><td>' + d.sounds.join('・') + '（' + d.sounds.length + '音）</td></tr>';
+  h += '<tr><th>音の層</th><td><div class="bar"><i class="b-moto" style="width:' + pct('moto') + '%"></i><i class="b-nami" style="width:' + pct('nami') + '%"></i><i class="b-san" style="width:' + pct('san') + '%"></i></div>' +
+       '<div class="legend"><em>■ 魂 ' + an.layerCount.moto + '</em><em>■ 言葉 ' + an.layerCount.nami + '</em><em>■ 容姿・生命 ' + an.layerCount.san + '</em></div>' +
+       '<div style="margin-top:.4rem">' + LAYER_TEXT[an.domLayer] + '</div></td></tr>';
+  h += '<tr><th>繰り返す音</th><td>' + (an.repeats.length ? an.repeats.map(function(s){ return '「' + s + '」×' + an.soundCount[s]; }).join('、') + '。繰り返される音は、その働きが強く出る印です。' : '繰り返される音はありません。一音ずつが異なる働きを担う名前です。') + '</td></tr>';
+  h += '<tr><th>数霊の合計</th><td><span class="v-mono">' + an.sum + '</span>（あいうえお順の通し番号1〜48の合計）<span class="basis l3">L3 独自計算</span></td></tr>';
+  h += '</table></div>';
 
-  // 2027年
-  html += year2027HTML;
+  // つながる神々
+  h += '<div class="r-sec"><p class="r-sec-label">04 — CONNECTION</p><p class="r-sec-title">つながる神々</p><div class="kami-list">' + kamiRows + '</div></div>';
 
-  // 聖地
-  html += sacredHTML;
+  // 土地
+  h += '<div class="r-sec"><p class="r-sec-label">05 — LAND</p><p class="r-sec-title">土地との縁</p><div class="land-dial">' + landDialSVG(d.mainDir, d.placeDir, d.placeDeg) + '</div>';
+  if (landRows) h += '<div class="land-rows">' + landRows + '</div>';
+  else h += '<div class="r-sec-body">土地の入力がないため、名前の入口の音の方位（' + d.entryDir + '）を使っています。</div>';
+  h += '</div>';
 
-  // CTA
-  html += '<div class="cta">';
-  html += '<p class="cta-title">なぜこの神が、あなたなのか。</p>';
-  html += '<p class="cta-desc">無料鑑定はここまでです。土地の地形・地脈・歴史、名前の音霊、五行——すべてを統合した個別鑑定レポートでは、「なぜ」を深く読みます。2027年版では、今年の神々の動向とあなたの守護神の関係を詳しく記します。</p>';
-  html += '<a href="https://coconala.com/services/4130557" class="btn-cta" target="_blank" rel="noopener">詳しい鑑定を依頼する</a>';
-  html += '<p class="cta-sub"><a href="amagi-48-shin.html">四十八神の全体像を読む →</a></p>';
-  html += '</div>';
+  h += '<div class="god-voice"><p class="god-voice-label">神 か ら の こ と ば</p><p class="god-voice-text">' + voice + '</p></div>';
 
-  // リセット
-  html += '<button class="reset-btn" id="resetBtn">もう一度鑑定する</button>';
+  // 岩戸
+  var iw = d.iwato;
+  h += '<div class="iwato"><p class="iwato-label">NOW · 今、開くべき岩戸</p><p class="iwato-song">' + iw[0] + '</p><p class="iwato-theme">フトマニ — ' + iw[1] + '</p><p class="iwato-open">' + iw[2] + '</p>';
+  h += '<p class="r-note">フトマニ128首のうち「ア」の系列16首のみの試作です（研究中 16/128）。解釈は独自のもので、確定した伝統的占断ではありません。</p></div>';
 
+  h += y27 + sacred;
+
+  h += '<div class="cta"><p class="cta-title">なぜこの神様が、あなたなのか。</p><p class="cta-desc">無料鑑定はここまでです。神様の系譜と神話、関係する神々、あなたの土地に実際に残る神社や伝承まで、さらに深く読む個別鑑定もご用意しています。</p><a href="https://coconala.com/services/4130557" class="btn-cta" target="_blank" rel="noopener">詳しい鑑定を依頼する</a><p class="cta-sub"><a href="amagi-48-shin.html">四十八神の全体像を読む →</a></p></div>';
+  h += '<button class="reset-btn" id="resetBtn">もう一度ひらく</button>';
+  return h;
+}
+
+// ━━ 鑑定本体（DOMなし・同じ入力なら同じ結果） ━━
+function computeReading(sounds, year, geo) {
+  var an = analyzeSounds(sounds);
+  var entry = sounds[0], entryDir = SOUND_DIR[entry];
+  var gg = yearToGogyo(year);
+  var mainLayer = GOGYO_LAYER[gg.gogyo];
+  var placeDeg, placeDir, mainDir = entryDir;
+  if (geo) { placeDeg = bearing(geo.lat, geo.lon); placeDir = degToDir(placeDeg); mainDir = placeDir; }
+  var related = an.dirs.filter(function(x){ return x !== mainDir; }).slice(0, 2).map(function(dir) {
+    return { dir: dir, k: KAMI_DATA[dir][mainLayer], sounds: sounds.filter(function(s){ return SOUND_DIR[s] === dir; }).filter(function(s, i, a){ return a.indexOf(s) === i; }) };
+  });
+  return {
+    sounds: sounds, an: an, entry: entry, entryDir: entryDir,
+    kan: gg.kan, eto: gg.eto, gogyo: gg.gogyo, mainLayer: mainLayer,
+    placeDeg: placeDeg, placeDir: placeDir, mainDir: mainDir,
+    guardian: KAMI_DATA[mainDir][mainLayer], related: related,
+    related2027: calc2027(mainDir, mainLayer),
+    sacredList: (SACRED_PLACES[mainDir] && SACRED_PLACES[mainDir][mainLayer]) || [],
+    iwato: IWATO16[(an.sum + year) % 16]
+  };
+}
+
+// ━━ メイン処理 ━━
+async function startReading() {
+  var nameVal = document.getElementById('nameInput').value.trim();
+  var yearVal = parseInt(document.getElementById('byear').value, 10);
+  var placeVal = document.getElementById('placeInput').value.trim();
+  var errEl = document.getElementById('errMsg');
+  var parsed = parseSounds(nameVal);
+
+  if (!nameVal || parsed.sounds.length === 0) { errEl.textContent = "お名前をひらがなで入力してください。"; errEl.classList.add('on'); return; }
+  if (parsed.invalid.length) { errEl.textContent = "「" + parsed.invalid.join('') + "」は読めません。ひらがな（またはカタカナ）で入力してください。"; errEl.classList.add('on'); return; }
+  if (!yearVal || yearVal < 1900 || yearVal > 2020) { errEl.textContent = "生まれ年を入力してください（1900〜2020）。"; errEl.classList.add('on'); return; }
+  errEl.classList.remove('on');
+
+  document.getElementById('formCard').style.display = 'none';
+  document.getElementById('loading').classList.add('on');
   var resultEl = document.getElementById('result');
-  resultEl.innerHTML = html;
-  resultEl.classList.add('on');
+  resultEl.classList.remove('on'); resultEl.innerHTML = '';
 
-  // リセットボタン
+  var geo = placeVal ? await geocode(placeVal) : null;
+  var d = computeReading(parsed.sounds, yearVal, geo);
+  d.placeVal = placeVal; d.geoResult = geo;
+
+  document.getElementById('loading').classList.remove('on');
+  resultEl.innerHTML = buildResultHTML(d);
+  resultEl.classList.add('on');
   document.getElementById('resetBtn').addEventListener('click', function() {
-    resultEl.classList.remove('on');
-    resultEl.innerHTML = '';
+    resultEl.classList.remove('on'); resultEl.innerHTML = '';
     document.getElementById('formCard').style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-
   resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+
+document.getElementById('heroRing').innerHTML = ringSVG([], [], true).replace('<svg ', '<svg class="hero-ring" ');
+document.getElementById('invokeBtn').addEventListener('click', startReading);
+
 </script>
 </body>
 </html>
