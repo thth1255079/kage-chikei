@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>岩戸開き占い｜天城四十八神・音霊鑑定</title>
+<meta name="description" content="あなたの名前に隠された、神々との縁をひらく。名前の音霊・生まれ年の五行・いま住む土地を天城から読み、四十八神の中のご縁の神様と2027年の動きを読み解く無料占い。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF9F3; --cream:#F6F0E0; --card:#FFFFFF; --card2:#FAF6EA;
+  --ink:#2A3140; --ink2:#4A5568; --dim:#7A8190;
+  --gold:#A87A12; --gold2:#C99A2E; --gold3:#E7CB80; --gold-soft:#F6E9C0;
+  --sky:#CFE0F5; --aqua:#5FB3BF; --mint:#E6F4F2;
+  --navy:#1B2540; --navy2:#26335A;
+  --line:#E8E0CB; --line2:#D5CAAA;
+  --vermilion:#C43D4B;
+  --serif:'Shippori Mincho','Hiragino Mincho ProN',serif;
+  --sans:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.9;font-size:15.5px;min-height:100vh}
+
+/* ── ヒーロー ── */
+.hero{position:relative;overflow:hidden;color:var(--ink);
+  background:linear-gradient(180deg,#BFD5F2 0%,#DCE8F7 34%,#F4EEDB 78%,var(--paper) 100%)}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 58%,rgba(255,238,176,.95) 0%,rgba(255,238,176,.35) 28%,rgba(255,238,176,0) 56%),
+             radial-gradient(ellipse 70% 40% at 20% 0%,rgba(255,255,255,.7),transparent 70%)}
+.topnav{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:1.1rem 1.4rem 0;display:flex;gap:1.4rem;font-size:.74rem;flex-wrap:wrap}
+.topnav a{color:rgba(42,49,64,.6);text-decoration:none;letter-spacing:.08em;transition:color .2s}
+.topnav a:hover{color:var(--ink)}
+.header{position:relative;z-index:1;text-align:center;max-width:720px;margin:0 auto;padding:1.4rem 1.4rem 3.2rem}
+.hero-img{display:block;width:min(560px,100%);height:auto;margin:0 auto .8rem;border-radius:10px;box-shadow:0 6px 28px rgba(168,122,18,.25)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.header-en{font-family:var(--mono);font-size:.6rem;letter-spacing:.5em;color:rgba(42,49,64,.5);margin-bottom:.4rem}
+.hero-ring{width:min(330px,78vw);margin:0 auto;display:block;filter:drop-shadow(0 0 18px rgba(255,226,140,.8))}
+.hero-ring .spin{transform-origin:160px 160px;animation:turn 120s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hero-ring .spin{animation:none}}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.2rem,8vw,3.2rem);letter-spacing:.3em;margin:.2rem 0 .7rem;line-height:1.35;color:#8A6410;text-shadow:0 0 18px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9);padding-left:.3em}
+.header-sub{font-family:var(--serif);font-size:.95rem;color:var(--ink2);max-width:30em;margin:0 auto;line-height:2.1;letter-spacing:.06em}
+.header-sub small{display:block;font-family:var(--sans);font-size:.76rem;color:var(--dim);margin-top:.3rem;letter-spacing:.04em}
+.year-badge{display:inline-block;margin-top:1rem;padding:.3rem 1.2rem;background:rgba(255,255,255,.65);border:1px solid var(--gold2);border-radius:20px;font-family:var(--mono);font-size:.64rem;letter-spacing:.3em;color:var(--gold)}
+
+/* ── フォーム ── */
+.form-wrap{max-width:720px;margin:0 auto 40px;padding:.4rem 1.4rem 0}
+.form-intro{border:1px solid var(--line);border-left:3px solid var(--gold2);border-radius:4px;padding:1rem 1.3rem;margin-bottom:1.4rem;font-size:.84rem;color:var(--ink2);background:var(--card2)}
+.form-intro b{font-family:var(--serif);color:var(--gold);letter-spacing:.04em}
+.form-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold3);border-radius:8px;padding:1.8rem 1.6rem;box-shadow:0 4px 18px rgba(168,122,18,.08)}
+.field{margin-bottom:1.8rem}
+.field-label{display:block;font-family:var(--serif);font-weight:600;font-size:.95rem;letter-spacing:.1em;margin-bottom:.3rem}
+.field-desc{font-size:.78rem;color:var(--dim);margin-bottom:.6rem;line-height:1.7}
+.field input[type=text]{width:100%;background:#FDFBF6;border:1px solid var(--line);border-radius:4px;padding:.75rem .9rem;font-family:var(--sans);font-size:.95rem;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.field input:focus,.date-row input:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(201,154,46,.15)}
+.field input::placeholder{color:#B0B5BF;font-size:.85rem}
+.date-row{display:flex;gap:.5rem;align-items:center}
+.date-row select{background:#FDFBF6;border:1px solid var(--line);border-radius:4px;padding:.75rem .4rem;font-family:var(--mono);font-size:.95rem;color:var(--ink);text-align:center;min-width:4.2em;cursor:pointer}
+.date-row select:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(201,154,46,.15)}
+#byear{min-width:6em}
+.date-row input{background:#FDFBF6;border:1px solid var(--line);border-radius:4px;padding:.75rem .5rem;font-family:var(--mono);font-size:.95rem;color:var(--ink);text-align:center}
+.date-sep{color:var(--dim);font-size:.88rem}
+.place-group{border:1px solid var(--line);border-radius:4px;padding:.9rem 1rem;background:#FDFBF6}
+.place-group-title{font-size:.74rem;font-weight:700;letter-spacing:.08em;color:var(--gold);margin-bottom:.4rem}
+.place-group-title .p-sub{font-weight:400;color:var(--dim);margin-left:.6em}
+.place-group input{width:100%;border:none;background:transparent;padding:.3rem 0;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:.95rem;color:var(--ink)}
+.place-group input:focus{outline:none;border-bottom:2px solid var(--gold2)}
+.invoke-btn{width:100%;padding:1.1rem;margin-top:1.4rem;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#F6E6B4;border:none;border-radius:4px;font-family:var(--serif);font-size:1rem;letter-spacing:.4em;cursor:pointer;transition:all .2s;box-shadow:0 3px 12px rgba(27,37,64,.25)}
+.invoke-btn:hover{box-shadow:0 5px 20px rgba(27,37,64,.35);transform:translateY(-1px)}
+.err{display:none;color:var(--vermilion);font-size:.82rem;margin-top:.9rem;text-align:center}
+.err.on{display:block}
+
+/* ── ローディング ── */
+.loading{display:none;text-align:center;padding:70px 20px}
+.loading.on{display:block}
+.load-ring{width:64px;height:64px;margin:0 auto 26px;position:relative}
+.load-ring::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold2);animation:turn 1.2s linear infinite}
+.load-ring::after{content:'音霊';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:.66rem;letter-spacing:.1em;color:var(--gold)}
+.load-text{font-family:var(--serif);font-size:.85rem;letter-spacing:.18em;color:var(--dim);line-height:3}
+
+/* ── 結果 ── */
+.result{display:none;max-width:720px;margin:0 auto;padding:0 1.4rem 4rem}
+.result.on{display:block}
+.r-sec{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:1.2rem;overflow:hidden;box-shadow:0 1px 6px rgba(168,122,18,.06)}
+.r-sec-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.35em;color:var(--gold);padding:.9rem 1.4rem 0}
+.r-sec-title{font-family:var(--serif);font-weight:600;font-size:1.05rem;letter-spacing:.08em;padding:.2rem 1.4rem .7rem;border-bottom:1px solid var(--line)}
+.r-sec-body{padding:1.1rem 1.4rem 1.3rem;font-size:.88rem;color:var(--ink2);line-height:1.95}
+.r-note{font-size:.74rem;color:var(--dim);line-height:1.8;margin-top:.8rem}
+.basis{display:inline-block;font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;border:1px solid var(--line2);border-radius:2px;padding:0 .4em;margin-left:.5em;color:var(--dim);vertical-align:middle}
+.basis.l1{border-color:var(--aqua);color:#2F8591}
+.basis.l3{border-color:var(--gold2);color:var(--gold)}
+
+/* 音霊の円環 */
+.ring-stage{display:flex;justify-content:center;padding:1.2rem 0 .4rem;background:radial-gradient(circle at 50% 50%,#FFF6D6 0%,#FFFDF6 60%)}
+.ring-stage svg{width:min(340px,86vw);height:auto}
+.rs{font-family:var(--serif);text-anchor:middle;fill:#B8B09A}
+.rs.lit{fill:#7A5509;font-weight:800}
+.rs-main{fill:#6B8BB0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:.6rem 1.2rem 1.2rem}
+.chip{border:1px solid var(--gold3);background:var(--card2);border-radius:6px;padding:.35rem .7rem;text-align:center;min-width:3.6em}
+.chip b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--gold);line-height:1.3}
+.chip span{font-size:.64rem;color:var(--dim)}
+.chip.first{border-color:var(--gold2);background:var(--gold-soft)}
+
+/* 表 */
+table.attr{width:100%;border-collapse:collapse;font-size:.87rem}
+table.attr th{width:8.5em;text-align:left;font-weight:500;color:var(--dim);padding:.65rem 1.2rem;background:var(--card2);border-bottom:1px solid var(--line);vertical-align:top;font-size:.8rem;letter-spacing:.05em}
+table.attr td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
+.v-mono{font-family:var(--mono);font-size:.9em;color:var(--gold)}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:.4rem 0 .3rem;background:var(--line)}
+.bar i{display:block}
+.bar .b-moto{background:var(--gold2)} .bar .b-nami{background:var(--aqua)} .bar .b-san{background:#8FA8D6}
+.legend{font-size:.72rem;color:var(--dim)}
+.legend em{font-style:normal;margin-right:.9em}
+
+/* 守護神 */
+.reveal-lead{text-align:center;font-family:var(--serif);font-size:.85rem;letter-spacing:.2em;color:var(--gold);margin:2.4rem 0 1.1rem}
+.guardian{position:relative;overflow:hidden;text-align:center;border-radius:8px;margin-bottom:1.2rem;padding:3.2rem 1.6rem 2.8rem;color:#F6EFD8;
+  background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(240,205,110,.38),transparent 65%),linear-gradient(180deg,var(--navy2),var(--navy));
+  box-shadow:0 6px 26px rgba(27,37,64,.25)}
+.guardian-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.6em;color:rgba(246,239,216,.5);margin-bottom:1.5rem}
+.guardian-name{font-family:var(--serif);font-weight:800;font-size:clamp(2.2rem,8vw,3.2rem);letter-spacing:.22em;line-height:1.3;margin-bottom:.6rem;color:#F3DFA0;text-shadow:0 0 22px rgba(243,223,160,.45)}
+.guardian-reading{font-size:.82rem;letter-spacing:.35em;color:rgba(246,239,216,.65);margin-bottom:.5rem}
+.guardian-source{font-family:var(--mono);font-size:.62rem;color:rgba(246,239,216,.4);letter-spacing:.12em;margin-bottom:1.4rem}
+.guardian-tagline{font-family:var(--serif);font-size:.95rem;line-height:2.3;color:rgba(246,239,216,.85);max-width:28em;margin:0 auto;letter-spacing:.04em}
+.guardian-meta{margin-top:1.6rem;display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap}
+.g-chip{font-family:var(--mono);font-size:.64rem;border:1px solid rgba(243,223,160,.35);border-radius:2px;padding:.08rem .8rem;color:rgba(243,223,160,.8)}
+
+/* つながる神々 */
+.kami-list{display:flex;flex-direction:column}
+.kami-row{display:flex;gap:1rem;align-items:baseline;padding:.85rem 1.4rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.kami-row:last-child{border-bottom:none}
+.kami-role{font-size:.7rem;color:var(--gold);min-width:7em;letter-spacing:.05em}
+.kami-name{font-family:var(--serif);font-weight:600;font-size:1rem;flex:1;min-width:8em}
+.kami-name small{display:block;font-family:var(--sans);font-weight:400;font-size:.74rem;color:var(--dim)}
+.kami-dir{font-family:var(--mono);font-size:.72rem;color:var(--dim);border:1px solid var(--line2);border-radius:2px;padding:0 .5em}
+
+/* 土地 */
+.land-dial{display:flex;justify-content:center;padding:1.2rem 0 .3rem;background:linear-gradient(180deg,#FFFDF6,#FFF6D6)}
+.dial-legend{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;padding:.2rem 1rem 1rem;font-size:.72rem;color:var(--dim);background:#FFF6D6}
+.dial-legend i{display:inline-block;width:1.6em;height:3px;vertical-align:middle;margin-right:.4em;border-radius:2px}
+.land-dial svg{width:min(250px,70vw);height:auto}
+.land-rows{border-top:1px solid var(--line)}
+.land-row{display:flex;align-items:baseline;gap:.9rem;padding:.7rem 1.4rem;flex-wrap:wrap}
+.land-kind{font-size:.72rem;color:var(--dim);min-width:6em}
+.land-name{font-family:var(--serif);font-weight:600;flex:1;min-width:8em}
+.land-deg{font-family:var(--mono);color:var(--gold);font-size:.88rem}
+.land-dir{font-family:var(--mono);background:var(--gold-soft);color:var(--gold);border-radius:2px;padding:0 .5em;font-size:.76rem}
+.land-miss{color:var(--vermilion);font-size:.78rem}
+.sector16{fill:#F6F1E2;stroke:#E2D8BC;stroke-width:1}
+.sector16.main{fill:var(--navy)} .sector16.now{fill:var(--gold-soft)}
+.dial-lab{font-family:var(--mono);font-size:9.5px;fill:#A9A07F;text-anchor:middle}
+.dial-lab.main{fill:#F3DFA0} .dial-lab.now{fill:var(--gold)}
+.bear-lab{font-size:10px;text-anchor:middle;font-family:var(--sans)}
+
+/* 神の声・岩戸・2027 */
+.god-voice{background:linear-gradient(180deg,#FFFDF5,var(--mint));border:1px solid var(--line);border-top:3px solid var(--aqua);border-radius:8px;padding:2.4rem 1.6rem;text-align:center;margin-bottom:1.2rem}
+.god-voice-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.55em;color:var(--dim);margin-bottom:1.4rem}
+.advice .adv-lead{font-family:var(--serif);font-size:1.02rem;line-height:2;margin-bottom:.8rem;color:var(--ink)}
+.advice .adv-lead b{color:var(--gold);border-bottom:2px solid var(--gold3)}
+.adv-list{padding-left:0;list-style:none;counter-reset:a}
+.adv-list li{counter-increment:a;position:relative;padding:.7rem 0 .7rem 2.4rem;border-top:1px solid var(--line)}
+.adv-list li::before{content:counter(a);position:absolute;left:0;top:.75rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold2);color:var(--gold);font-family:var(--serif);font-weight:800;text-align:center;line-height:1.6rem;font-size:.85rem}
+.adv-list em{display:block;font-style:normal;font-size:.72rem;color:var(--gold);letter-spacing:.08em}
+.god-voice-text{font-family:var(--serif);font-size:1rem;line-height:3;letter-spacing:.1em}
+.iwato{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold2);border-radius:8px;padding:1.8rem 1.6rem;margin-bottom:1.2rem;text-align:center}
+.iwato-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.4em;color:var(--gold)}
+.fm-action{margin-top:1.1rem;font-family:var(--serif);font-size:1rem;color:var(--ink)}
+.fm-action em{display:block;font-style:normal;font-family:var(--mono);font-size:.62rem;letter-spacing:.3em;color:var(--gold);margin-bottom:.2rem}
+.fm-num{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--dim)}
+.iwato-song{font-family:var(--serif);font-weight:800;font-size:1.9rem;letter-spacing:.3em;color:var(--gold);margin:.5rem 0 .2rem;padding-left:.3em}
+.iwato-theme{font-size:.78rem;color:var(--dim);margin-bottom:.8rem}
+.iwato-open{font-family:var(--serif);font-size:1.05rem;letter-spacing:.1em}
+.year2027{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--aqua);border-radius:8px;padding:1.8rem 1.6rem;margin-bottom:1.2rem}
+.year2027-header{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.year2027-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.4em;color:#2F8591}
+.year2027-title{font-family:var(--serif);font-weight:600;font-size:1.05rem;letter-spacing:.06em}
+.year2027-body{font-size:.87rem;color:var(--ink2);line-height:2}
+.y-rel{margin-top:1rem;background:var(--mint);border-radius:4px;padding:.8rem 1rem;font-family:var(--serif);font-size:.93rem}
+.year2027-kami{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.year2027-kami-label{font-size:.72rem;color:#2F8591;font-family:var(--mono);letter-spacing:.1em;margin-bottom:.5rem}
+.year2027-match{background:var(--card2);border:1px solid var(--line);border-radius:4px;padding:.7rem 1rem;font-size:.87rem}
+.year2027-match b{font-family:var(--serif)}
+
+/* 聖地 */
+.sacred-sec{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:1.2rem;overflow:hidden}
+.sacred-title-bar{padding:1rem 1.4rem;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.8rem;background:var(--card2)}
+.sacred-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.35em;color:var(--gold)}
+.sacred-title{font-family:var(--serif);font-weight:600;font-size:1rem;letter-spacing:.06em}
+.sacred-item{padding:.85rem 1.4rem;border-bottom:1px solid var(--line);display:flex;gap:1rem;align-items:flex-start}
+.sacred-item:last-child{border-bottom:none}
+.sacred-tag{flex-shrink:0;font-family:var(--mono);font-size:.62rem;border:1px solid var(--line2);border-radius:2px;padding:.1rem .5rem;color:var(--dim);margin-top:.18rem;min-width:3.8em;text-align:center}
+.sacred-tag.shrine{border-color:var(--gold2);color:var(--gold)}
+.sacred-tag.nature{border-color:#2A7A4A;color:#2A7A4A}
+.sacred-tag.ruin{border-color:#8A7040;color:#8A7040}
+.sacred-tag.power{border-color:var(--aqua);color:#2F8591}
+.sacred-info{flex:1}
+.sacred-name{font-family:var(--serif);font-weight:600;font-size:.95rem;margin-bottom:.18rem}
+.sacred-place{font-size:.76rem;color:var(--dim);margin-bottom:.2rem;font-family:var(--mono)}
+.sacred-desc{font-size:.82rem;color:var(--ink2);line-height:1.75}
+
+/* CTA */
+.cta{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#F6EFD8;border-radius:8px;text-align:center;padding:2.2rem 1.6rem;margin-bottom:1.2rem}
+.cta-title{font-family:var(--serif);font-weight:600;font-size:1.05rem;letter-spacing:.08em;color:#F3DFA0;margin-bottom:.6rem}
+.cta-desc{font-size:.84rem;color:rgba(246,239,216,.75);max-width:32em;margin:0 auto 1.4rem;line-height:1.9}
+.btn-cta{display:inline-block;padding:.85rem 2.4rem;background:linear-gradient(135deg,#C99A2E,#E3C066);color:var(--navy);font-weight:700;text-decoration:none;font-family:var(--serif);font-size:.93rem;letter-spacing:.25em;border-radius:4px;transition:all .2s}
+.btn-cta:hover{filter:brightness(1.07);box-shadow:0 4px 16px rgba(227,192,102,.45)}
+.cta-sub{margin-top:1rem;font-size:.78rem}
+.cta-sub a{color:rgba(246,239,216,.6);text-decoration:none}
+.cta-sub a:hover{color:#F6EFD8}
+.reset-btn{display:block;width:fit-content;margin:1.8rem auto 0;padding:.65rem 2.4rem;background:transparent;border:1px solid var(--line2);border-radius:4px;color:var(--dim);font-family:var(--serif);font-size:.85rem;letter-spacing:.35em;cursor:pointer;transition:all .2s}
+.reset-btn:hover{border-color:var(--gold2);color:var(--gold)}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<nav class="topnav">
+  <a href="index.html">← 影の地形学</a>
+  <a href="amagi-48-shin.html">四十八神一覧</a>
+  <a href="https://thth1255079.github.io/tokko/">陽光文明研究会</a>
+</nav>
+<div class="header">
+  <p class="header-en">AMAGI · KAMI NO EN</p>
+  <img class="hero-img" src="iwato-hiraki-hero.jpg" alt="岩戸開き占い" width="1000" height="1000">
+  <h1 class="sr-only">岩戸開き占い</h1>
+  <p class="header-sub">あなたの名前に隠された、神々との縁をひらく。<small>天城を原点に、音霊・生まれ年・土地を重ねて四十八神を読み解きます</small></p>
+  <span class="year-badge">2027年対応版</span>
+</div>
+</div>
+
+<div class="form-wrap">
+  <div class="form-intro">
+    <b>入力はこれだけです。</b><br>
+    名前に宿る<b>音の連なり</b>、生まれ年の五行、いま住んでいる土地。この三つを天城から重ねて、四十八神の中のご縁の神様を読みます。同じ入力なら、結果は毎回同じです。
+  </div>
+
+  <div class="form-card" id="formCard">
+    <div class="field">
+      <label class="field-label" for="nameInput">お名前（ひらがな）</label>
+      <p class="field-desc">姓名どちらでも、名前全体の音を読みます。濁音・半濁音は清音と同じ音、小さい「ゃゅょ」は ヤ・ユ・ヨ として数え、「っ」「ー」は読みません。</p>
+      <input type="text" id="nameInput" placeholder="例：やまだ　みほ" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label class="field-label">生年月日</label>
+      <div class="date-row">
+        <select id="byear"><option value="">----</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option><option value="1999">1999</option><option value="1998">1998</option><option value="1997">1997</option><option value="1996">1996</option><option value="1995">1995</option><option value="1994">1994</option><option value="1993">1993</option><option value="1992">1992</option><option value="1991">1991</option><option value="1990">1990</option><option value="1989">1989</option><option value="1988">1988</option><option value="1987">1987</option><option value="1986">1986</option><option value="1985">1985</option><option value="1984">1984</option><option value="1983">1983</option><option value="1982">1982</option><option value="1981">1981</option><option value="1980">1980</option><option value="1979">1979</option><option value="1978">1978</option><option value="1977">1977</option><option value="1976">1976</option><option value="1975">1975</option><option value="1974">1974</option><option value="1973">1973</option><option value="1972">1972</option><option value="1971">1971</option><option value="1970">1970</option><option value="1969">1969</option><option value="1968">1968</option><option value="1967">1967</option><option value="1966">1966</option><option value="1965">1965</option><option value="1964">1964</option><option value="1963">1963</option><option value="1962">1962</option><option value="1961">1961</option><option value="1960">1960</option><option value="1959">1959</option><option value="1958">1958</option><option value="1957">1957</option><option value="1956">1956</option><option value="1955">1955</option><option value="1954">1954</option><option value="1953">1953</option><option value="1952">1952</option><option value="1951">1951</option><option value="1950">1950</option><option value="1949">1949</option><option value="1948">1948</option><option value="1947">1947</option><option value="1946">1946</option><option value="1945">1945</option><option value="1944">1944</option><option value="1943">1943</option><option value="1942">1942</option><option value="1941">1941</option><option value="1940">1940</option><option value="1939">1939</option><option value="1938">1938</option><option value="1937">1937</option><option value="1936">1936</option><option value="1935">1935</option><option value="1934">1934</option><option value="1933">1933</option><option value="1932">1932</option><option value="1931">1931</option><option value="1930">1930</option><option value="1929">1929</option><option value="1928">1928</option><option value="1927">1927</option><option value="1926">1926</option><option value="1925">1925</option><option value="1924">1924</option><option value="1923">1923</option><option value="1922">1922</option><option value="1921">1921</option><option value="1920">1920</option><option value="1919">1919</option><option value="1918">1918</option><option value="1917">1917</option><option value="1916">1916</option><option value="1915">1915</option><option value="1914">1914</option><option value="1913">1913</option><option value="1912">1912</option><option value="1911">1911</option><option value="1910">1910</option><option value="1909">1909</option><option value="1908">1908</option><option value="1907">1907</option><option value="1906">1906</option><option value="1905">1905</option><option value="1904">1904</option><option value="1903">1903</option><option value="1902">1902</option><option value="1901">1901</option><option value="1900">1900</option></select><span class="date-sep">年</span>
+        <select id="bmonth"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select><span class="date-sep">月</span>
+        <select id="bday"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select><span class="date-sep">日</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">土地</label>
+      <p class="field-desc">いま住んでいる地（都道府県＋市区町村）。省略可。入れると、その土地の天城からの方位で守護神が決まります。</p>
+      <div class="place-group">
+        <div class="place-group-title">いま住んでいる地<span class="p-sub">今ともに動く神</span></div>
+        <input type="text" id="placeInput" placeholder="例：千葉県習志野市" autocomplete="off">
+      </div>
+    </div>
+
+    <button class="invoke-btn" id="invokeBtn">岩 戸 を ひ ら く</button>
+    <p class="err" id="errMsg"></p>
+  </div>
+
+  <div class="loading" id="loading">
+    <div class="load-ring"></div>
+    <p class="load-text">名前の音を読んでいます…<br>天城からの方位を計算しています…<br>四十八神を照合しています…</p>
+  </div>
+</div>
+
+<div class="result" id="result"></div>
+
+<script>
+// ━━ 定数定義 ━━
+
+const SOUND_DIR = {
+  "ア":"N","イ":"N","ウ":"N","エ":"NNE","オ":"NNE","カ":"NNE",
+  "キ":"NE","ク":"NE","ケ":"NE","コ":"ENE","サ":"ENE","シ":"ENE",
+  "ス":"E","セ":"E","ソ":"E","タ":"ESE","チ":"ESE","ツ":"ESE",
+  "テ":"SE","ト":"SE","ナ":"SE","ニ":"SSE","ヌ":"SSE","ネ":"SSE",
+  "ノ":"S","ハ":"S","ヒ":"S","フ":"SSW","ヘ":"SSW","ホ":"SSW",
+  "マ":"SW","ミ":"SW","ム":"SW","メ":"WSW","モ":"WSW","ヤ":"WSW",
+  "ユ":"W","ヨ":"W","ラ":"W","リ":"WNW","ル":"WNW","レ":"WNW",
+  "ロ":"NW","ワ":"NW","ヰ":"NW","ヱ":"NNW","ヲ":"NNW","ン":"NNW"
+};
+
+const SOUND_MEANINGS = {
+  "ア":"始まり・開く","イ":"生命・息","ウ":"内・宇宙","エ":"縁・得る","オ":"大きい・男",
+  "カ":"力・加える","キ":"気・来る","ク":"来・空","ケ":"気・結","コ":"子・来",
+  "サ":"差・咲","シ":"示・静","ス":"素・透","セ":"迫・背","ソ":"添・沿",
+  "タ":"立つ・高","チ":"地・力","ツ":"繋・通","テ":"手・照","ト":"所・通る",
+  "ナ":"名・成る","ニ":"荷・似","ヌ":"沼・縫","ネ":"根・音","ノ":"野・伸",
+  "ハ":"葉・張","ヒ":"火・日","フ":"降・吹","ヘ":"辺・経","ホ":"穂・火",
+  "マ":"間・真","ミ":"実・水","ム":"産む・無","メ":"目・女","モ":"本・守",
+  "ヤ":"矢・八・弥","ユ":"結・湯","ヨ":"世・良",
+  "ラ":"来・良","リ":"理・利","ル":"流・縒","レ":"例・礼","ロ":"路・炉",
+  "ワ":"和・輪","ヰ":"井・居","ヱ":"得・重","ヲ":"緒・男","ン":"音の終・円"
+};
+
+const KANA_MAP = {
+  'あ':'ア','い':'イ','う':'ウ','え':'エ','お':'オ',
+  'か':'カ','き':'キ','く':'ク','け':'ケ','こ':'コ',
+  'さ':'サ','し':'シ','す':'ス','せ':'セ','そ':'ソ',
+  'た':'タ','ち':'チ','つ':'ツ','て':'テ','と':'ト',
+  'な':'ナ','に':'ニ','ぬ':'ヌ','ね':'ネ','の':'ノ',
+  'は':'ハ','ひ':'ヒ','ふ':'フ','へ':'ヘ','ほ':'ホ',
+  'ま':'マ','み':'ミ','む':'ム','め':'メ','も':'モ',
+  'や':'ヤ','ゆ':'ユ','よ':'ヨ',
+  'ら':'ラ','り':'リ','る':'ル','れ':'レ','ろ':'ロ',
+  'わ':'ワ','ゐ':'ヰ','ゑ':'ヱ','を':'ヲ','ん':'ン',
+  'が':'カ','ぎ':'キ','ぐ':'ク','げ':'ケ','ご':'コ',
+  'ざ':'サ','じ':'シ','ず':'ス','ぜ':'セ','ぞ':'ソ',
+  'だ':'タ','ぢ':'チ','づ':'ツ','で':'テ','ど':'ト',
+  'ば':'ハ','び':'ヒ','ぶ':'フ','べ':'ヘ','ぼ':'ホ',
+  'ぱ':'ハ','ぴ':'ヒ','ぷ':'フ','ぺ':'ヘ','ぽ':'ホ'
+};
+
+const GOGYO_LAYER = {"木":"ten","火":"ten","土":"chi","金":"chi","水":"umi"};
+const LAYER_NAMES = {"ten":"天（てん）","chi":"地（ち）","umi":"海（うみ）"};
+const LAYER_DESC = {
+  "ten":"陽・意志・創造の層。天から降りてきた神格と繋がっています。",
+  "chi":"中・受容・実りの層。大地に宿る神格と繋がっています。",
+  "umi":"陰・根源・浄化の層。水底・地底の神格と繋がっています。"
+};
+
+const KAMI_2027 = {
+  "瀬織津姫":{ dir:"S", layer:"ten", desc:"九紫火星年（丁未）は浄化の火の年。大祓詞の水神が最も動く。S方位の人と深く共鳴します。" },
+  "スサノオ":{ dir:"WSW", layer:"chi", desc:"乙木の2027年、天地のあいだで嵐が動く。WSW方位の国譲りの地脈に力が戻ります。" },
+  "タケミカヅチ":{ dir:"WSW", layer:"ten", desc:"数秘11・正義の剣神。香取・鹿島の軸が再起動する年です。" },
+  "豊玉姫":{ dir:"ESE", layer:"umi", desc:"木星が獅子座→乙女座へ移行。龍宮と陸の境界が薄まる年です。" },
+  "ニギハヤヒ":{ dir:"ENE", layer:"ten", desc:"記録以前の降臨神が再び動き始める。ENE方位の古層軸が活性化します。" }
+};
+
+const SACRED_PLACES = {
+  "N":{ ten:[
+    {tag:"shrine",name:"寒川神社",place:"神奈川県高座郡寒川町",desc:"八方除の守護神として知られ、天地四方八方を司る。全国唯一の八方除の神様。"},
+    {tag:"nature",name:"白山",place:"石川・岐阜・富山県境",desc:"白山比咩神社の御神体。北方の霊山として縄文以来の聖地。"}
+  ], chi:[
+    {tag:"ruin",name:"三内丸山遺跡",place:"青森県青森市",desc:"縄文時代最大級の集落跡。北方の縄文文明の中心地。"},
+    {tag:"power",name:"恐山",place:"青森県むつ市",desc:"北の果ての霊山。イタコが集い、あの世と最も近い土地とされる。"}
+  ], umi:[
+    {tag:"shrine",name:"陸奥国一宮　鹽竈神社",place:"宮城県塩竈市",desc:"東北の海を司る神社。蝦夷の地との境界にあった古社。"},
+    {tag:"nature",name:"龍泉洞",place:"岩手県下閉伊郡岩泉町",desc:"日本三大鍾乳洞の一つ。底知れない地底の水世界。"}
+  ]},
+  "NNE":{ ten:[
+    {tag:"shrine",name:"春日大社",place:"奈良県奈良市",desc:"アラハバキが「客人神」として外に追いやられた社。表から裏を読む聖地。"},
+    {tag:"ruin",name:"是川縄文館",place:"青森県八戸市",desc:"縄文後期の精密な工芸品が出土した縄文の聖地。"}
+  ], chi:[
+    {tag:"ruin",name:"遮光器土偶出土地（亀ヶ岡遺跡）",place:"青森県つがる市",desc:"縄文の巫女神の形とも言われる土偶の出土地。"},
+    {tag:"power",name:"大湯環状列石",place:"秋田県鹿角市",desc:"縄文時代のストーンサークル。北東北の太陽祭祀の中心地。"}
+  ], umi:[
+    {tag:"nature",name:"知床半島",place:"北海道斜里郡斜里町",desc:"北方の龍脈の終点。アイヌの神々が最も濃く宿る地。"},
+    {tag:"shrine",name:"北海道神宮",place:"北海道札幌市中央区",desc:"北方の守護を担う神社。アイヌの聖地の上に建てられた。"}
+  ]},
+  "NE":{ ten:[
+    {tag:"shrine",name:"鹿島神宮",place:"茨城県鹿嶋市",desc:"星の神・タケミカヅチが鎮まる東国最大の神宮。要石が地震を封じるとされる。"},
+    {tag:"power",name:"星野山無量寿寺",place:"埼玉県比企郡小川町",desc:"星辰信仰と密接に結びついた東方の霊地。"}
+  ], chi:[
+    {tag:"ruin",name:"富士山本宮浅間大社境内",place:"静岡県富士宮市",desc:"磐長姫の力が宿るとされる社域。永遠の岩の力を感じる場所。"},
+    {tag:"nature",name:"白樺湖",place:"長野県茅野市",desc:"高原の湖。磐長姫の清冽な水の気が漂う。"}
+  ], umi:[
+    {tag:"nature",name:"三陸海岸",place:"岩手県〜宮城県沿岸",desc:"太平洋と陸地の境界線。北方海底の龍脈が陸に上がる場所。"},
+    {tag:"shrine",name:"金華山黄金山神社",place:"宮城県石巻市",desc:"海に浮かぶ霊島。東北の海の守護神社。"}
+  ]},
+  "ENE":{ ten:[
+    {tag:"shrine",name:"諏訪大社　前宮",place:"長野県茅野市",desc:"天降り古層神が宿るとされる最古の聖域。建御柱の前に何かがいた。"},
+    {tag:"ruin",name:"橿原遺跡群",place:"奈良県橿原市",desc:"ニニギ以前の古層文明の痕跡が残る地。"}
+  ], chi:[
+    {tag:"shrine",name:"木花咲耶姫以前の富士本宮",place:"静岡県富士宮市",desc:"浅間大社の奥に古層の地母神信仰の痕跡が残る。"},
+    {tag:"nature",name:"箱根・芦ノ湖",place:"神奈川県足柄下郡箱根町",desc:"富士・箱根の古層地母神の力が水面に宿る。"}
+  ], umi:[
+    {tag:"nature",name:"伊豆大島　三原山",place:"東京都大島町",desc:"海に浮かぶ火山島。コ・サ・シの創造の力が働く場所。"},
+    {tag:"shrine",name:"三嶋大社",place:"静岡県三島市",desc:"伊豆の古層神を祀る。大山津見の力が海底から上がってくる地。"}
+  ]},
+  "E":{ ten:[
+    {tag:"shrine",name:"伊豆山神社",place:"静岡県熱海市",desc:"太平洋に面した海の神社。ワダツミの力が最も陸に近づく場所。"},
+    {tag:"nature",name:"御蔵島",place:"東京都御蔵島村",desc:"フィリピン海プレートの上に乗る孤島。海底の意志が凝縮している。"}
+  ], chi:[
+    {tag:"shrine",name:"天岩戸神社（西本宮）",place:"宮崎県西臼杵郡高千穂町",desc:"天鈿女命が神を降ろした場所。祭司としての力が宿る岩戸。"},
+    {tag:"power",name:"高千穂峡",place:"宮崎県西臼杵郡高千穂町",desc:"切り立った峡谷に神々の力が充満する。真名井の滝が特に強い。"}
+  ], umi:[
+    {tag:"ruin",name:"浦島伝説ゆかりの地（丹後一宮）",place:"京都府宮津市",desc:"浦島太郎の原型伝説が残る地。龍宮の時間神の力が漂う浦島神社。"},
+    {tag:"nature",name:"伊豆の海底地形",place:"静岡県沖合",desc:"かつての天城山の地質が今も海底に続く場所。大円方位E方位の核心。"}
+  ]},
+  "ESE":{ ten:[
+    {tag:"shrine",name:"伊勢神宮　外宮（豊受大神宮）",place:"三重県伊勢市",desc:"宇宙の受け取り女神・豊受大神が鎮まる外宮。内宮より古い神格が宿る。"},
+    {tag:"power",name:"二見浦　夫婦岩",place:"三重県伊勢市",desc:"太陽と海の力が交わる地点。伊勢参りの禊の地。"}
+  ], chi:[
+    {tag:"shrine",name:"多賀大社",place:"滋賀県犬上郡多賀町",desc:"天の柱と地の柱の接続点とされる。イザナギ・イザナミの御魂が宿る。"},
+    {tag:"ruin",name:"纏向遺跡",place:"奈良県桜井市",desc:"ヤマト王権発祥地。天地の柱が立った場所とも言われる。"}
+  ], umi:[
+    {tag:"nature",name:"マリアナ海溝（日本の南東沖）",place:"太平洋・グアム沖",desc:"世界最深部。ESE方位の軸の延長線上に位置する地球の根源水の場。"},
+    {tag:"shrine",name:"龍神温泉",place:"和歌山県田辺市",desc:"水神が宿る霊泉。龍神の気が水に溶け込んでいる。"}
+  ]},
+  "SE":{ ten:[
+    {tag:"shrine",name:"霧島神宮",place:"鹿児島県霧島市",desc:"南方の創造女神の力が宿る霧深い神宮。ニニギ降臨の地。"},
+    {tag:"nature",name:"屋久島",place:"鹿児島県熊毛郡屋久島町",desc:"縄文杉に命の原初が宿る南の聖島。産霊の力が凝縮した場所。"}
+  ], chi:[
+    {tag:"shrine",name:"長崎鼻　龍宮神社",place:"鹿児島県指宿市",desc:"南方の境界神を祀る最南端の岬の神社。"},
+    {tag:"nature",name:"開聞岳",place:"鹿児島県指宿市",desc:"南端の火山。南方から来る神々の最初の目印。"}
+  ], umi:[
+    {tag:"shrine",name:"波上宮",place:"沖縄県那覇市",desc:"南海の霊気が最も強く集まる沖縄一宮。テ・ト・ナの創造の力が宿る。"},
+    {tag:"nature",name:"与那国島　海底遺跡",place:"沖縄県八重山郡与那国町",desc:"海底に沈んだ謎の岩盤構造。南方の創造神話と結びつく場所。"}
+  ]},
+  "SSE":{ ten:[
+    {tag:"shrine",name:"阿蘇神社",place:"熊本県阿蘇市",desc:"火山の火神を祀る。カグツチの本来の力が今も噴き続ける。"},
+    {tag:"nature",name:"阿蘇山",place:"熊本県阿蘇郡南阿蘇村",desc:"世界最大級のカルデラ。火の創造神の呼吸そのもの。"}
+  ], chi:[
+    {tag:"nature",name:"桜島",place:"鹿児島県鹿児島市",desc:"常に噴煙を上げる活火山。硫黄の匂いの神の息吹を感じる地。"},
+    {tag:"shrine",name:"枚聞神社",place:"鹿児島県指宿市",desc:"火山地帯の守護神社。地火の女神の力が充満する。"}
+  ], umi:[
+    {tag:"nature",name:"西之島",place:"東京都小笠原村",desc:"現在も成長中の火山島。火と水の交点に生まれた新しい大地。"},
+    {tag:"shrine",name:"硫黄島",place:"東京都小笠原村",desc:"硫黄が噴き出す神の島。ニ・ヌ・ネの根神が最も濃く宿る場所。"}
+  ]},
+  "S":{ ten:[
+    {tag:"shrine",name:"瀬織津姫を祀る　荒立神社",place:"宮崎県西臼杵郡高千穂町",desc:"大祓詞に名前があるのに記紀から消えた瀬織津姫を祀る数少ない神社の一つ。"},
+    {tag:"nature",name:"大淀川",place:"宮崎県宮崎市〜小林市",desc:"九州南部の大河。川の浄化女神・瀬織津姫の力が流れる。"}
+  ], chi:[
+    {tag:"nature",name:"野焼きの高原（阿蘇）",place:"熊本県阿蘇郡",desc:"縄文の野焼き祭祀の伝統が今も続く。焼かれた後に最初に芽吹く力の場所。"},
+    {tag:"shrine",name:"大淀神社",place:"宮崎県宮崎市",desc:"南の川の神を祀る。野の生命女神の力が宿る水辺。"}
+  ], umi:[
+    {tag:"nature",name:"南極",place:"南極大陸",desc:"氷の下に液体の湖が存在する地球の果て。S方位の軸が示す究極の封印地。"},
+    {tag:"shrine",name:"青島神社",place:"宮崎県宮崎市",desc:"南の孤島の神社。南極の封印水神の力が陸に近づく場所。"}
+  ]},
+  "SSW":{ ten:[
+    {tag:"shrine",name:"久高島",place:"沖縄県南城市",desc:"琉球神話の聖島。ニライカナイの神が最初に降り立った場所。最強の南方聖地。"},
+    {tag:"shrine",name:"斎場御嶽",place:"沖縄県南城市",desc:"琉球王朝の最高聖地。南方から来る神の力を受け取る岩窟。"}
+  ], chi:[
+    {tag:"nature",name:"西表島",place:"沖縄県八重山郡竹富町",desc:"島そのものが神体。久高島の女神の力が西表の原始林に宿る。"},
+    {tag:"shrine",name:"竹富島　世持御嶽",place:"沖縄県八重山郡竹富町",desc:"島の神を祀る聖域。聖島の力を凝縮した場所。"}
+  ], umi:[
+    {tag:"nature",name:"与那国島",place:"沖縄県八重山郡与那国町",desc:"日本最西端。南西海域の豊穣の力が集まる辺境の地。"},
+    {tag:"shrine",name:"波照間島の神事の場",place:"沖縄県八重山郡竹富町",desc:"日本最南端の有人島。ニライカナイへの入口に最も近い。"}
+  ]},
+  "SW":{ ten:[
+    {tag:"shrine",name:"諏訪大社　上社本宮",place:"長野県諏訪市",desc:"ミジャクジの力が封じられた場所。タケミナカタの下にある古層。"},
+    {tag:"nature",name:"諏訪湖",place:"長野県諏訪市",desc:"内陸の断層湖。大地の振動を最も直接に受け取る場所。"}
+  ], chi:[
+    {tag:"shrine",name:"熊野本宮大社",place:"和歌山県田辺市本宮町",desc:"黄泉と現世の境界点。熊野の根の女神が死と再生を司る最深部。"},
+    {tag:"nature",name:"熊野川",place:"和歌山県・三重県",desc:"聖なる川の道。川を舟で登ることが熊野詣の本来の形。"}
+  ], umi:[
+    {tag:"shrine",name:"諏訪大社　下社",place:"長野県諏訪郡下諏訪町",desc:"産霊の力が水に宿る下社。マ・ミ・ムの生命の根源が湧き出る。"},
+    {tag:"nature",name:"白浜　三段壁",place:"和歌山県白浜町",desc:"海底洞窟に熊野水軍の基地があったとされる。SW方位の産霊の海。"}
+  ]},
+  "WSW":{ ten:[
+    {tag:"shrine",name:"出雲大社",place:"島根県出雲市",desc:"事代主・大国主が鎮まる。国譲りの知恵神が次の時代の計略を仕込む場所。"},
+    {tag:"shrine",name:"美保神社",place:"島根県松江市",desc:"事代主を主祭神とする。漁業と海の知恵神の本拠地。"}
+  ], chi:[
+    {tag:"ruin",name:"荒神谷遺跡",place:"島根県出雲市",desc:"358本の銅剣が出土した衝撃の遺跡。出雲の地母神の力が封じられていた場所。"},
+    {tag:"nature",name:"宍道湖",place:"島根県松江市",desc:"出雲の内海。国譲り以前の出雲大地の記憶が水底に眠る。"}
+  ], umi:[
+    {tag:"shrine",name:"日御碕神社",place:"島根県出雲市",desc:"夜の日本を守護する神社。意識覚醒の力が日暮れの海から来る。"},
+    {tag:"nature",name:"稲佐の浜",place:"島根県出雲市",desc:"国譲りの舞台となった浜。毎年全国の神々が集まる場所。"}
+  ]},
+  "W":{ ten:[
+    {tag:"shrine",name:"住吉大社",place:"大阪府住吉区",desc:"宇宙の中心軸を示す直線参道で有名。底筒・中筒・表筒の三神が天地を結ぶ。"},
+    {tag:"shrine",name:"伊弉諾神宮",place:"兵庫県淡路市",desc:"天之御中主神の本来の姿が宿るとされる。最初に国生みが行われた淡路島の根本。"}
+  ], chi:[
+    {tag:"shrine",name:"カイラス山（カン・リンポチェ）",place:"チベット自治区",desc:"ヒンドゥー・仏教・ボン教すべての聖山。W方位の延長線上に位置する地球の軸。"},
+    {tag:"nature",name:"大山",place:"鳥取県西伯郡大山町",desc:"西日本最高峰。大国主が修行したとされる霊山。宇宙の中心軸に触れる場所。"}
+  ], umi:[
+    {tag:"shrine",name:"淡嶋神社",place:"和歌山県和歌山市",desc:"海から流れ着いた神を祀る。結びの力が海から来る場所。"},
+    {tag:"nature",name:"龍宮城（伝承地・浦島神社）",place:"京都府宮津市",desc:"浦島太郎の龍宮へと続くとされた海岸。ユ・ヨ・ラの結びの力の場所。"}
+  ]},
+  "WNW":{ ten:[
+    {tag:"shrine",name:"石上神宮",place:"奈良県天理市",desc:"タカミムスビの力を受けた布都御魂が宿る。天の産霊と地の剣が合わさる場所。"},
+    {tag:"shrine",name:"大神神社",place:"奈良県桜井市",desc:"三輪山そのものが御神体。天・地・人を結ぶ日本最古の神社形式。"}
+  ], chi:[
+    {tag:"ruin",name:"シルクロード　敦煌",place:"中国甘粛省",desc:"東西文明の接続点。絲路の女神の背骨に位置する聖地。"},
+    {tag:"shrine",name:"大和三山",place:"奈良県橿原市",desc:"畝傍・耳成・天香久山。東西南北を結ぶ大地の軸の接点。"}
+  ], umi:[
+    {tag:"shrine",name:"丹後一宮　籠神社",place:"京都府宮津市",desc:"浦島伝説・竜宮への入口とされる海の神社。理法の流れが海から来る地点。"},
+    {tag:"nature",name:"天橋立",place:"京都府宮津市",desc:"天と地を繋ぐ砂州。リ・ル・レの宇宙の法則が顕現した地形。"}
+  ]},
+  "NW":{ ten:[
+    {tag:"shrine",name:"諏訪大社　前宮（再掲）",place:"長野県茅野市",desc:"クニトコタチの永遠性が宿る。タケミナカタ以前の古層の聖域。"},
+    {tag:"nature",name:"白山",place:"石川・岐阜・富山県境",desc:"永遠に立ち続ける霊山。クニトコタチの力が最も濃く宿る北方の聖地。"}
+  ], chi:[
+    {tag:"shrine",name:"諏訪大社　前宮",place:"長野県茅野市",desc:"諏訪の古層女神が最も色濃く残る本来の聖域。土地そのものが女神の体。"},
+    {tag:"nature",name:"女神湖",place:"長野県北佐久郡立科町",desc:"女神伝説が残る高原の湖。諏訪の古層女神の力が水に宿る。"}
+  ], umi:[
+    {tag:"shrine",name:"須賀神社",place:"島根県雲南市",desc:"スサノオが宮を構えた場所。炉神・炉端の文明の始まりが宿る。"},
+    {tag:"nature",name:"出雲・宍道湖夕日",place:"島根県松江市",desc:"炉の火のような夕日が湖に映る。ロ・ワ・ヰの炉神の力を体感できる場所。"}
+  ]},
+  "NNW":{ ten:[
+    {tag:"shrine",name:"富士山本宮浅間大社",place:"静岡県富士宮市",desc:"木花咲耶姫の本宮。富士の火と花と生命を司る最強の女神が鎮まる。"},
+    {tag:"nature",name:"富士山",place:"静岡県・山梨県",desc:"NNW方位の守護神が最も濃く宿る霊山。富士の火と水の力の源泉。"}
+  ], chi:[
+    {tag:"shrine",name:"富士山浅間大社　奥宮",place:"静岡県富士宮市（富士山頂）",desc:"富士の地龍が眠る山頂の奥宮。地球の火と水の龍が封じられた場所。"},
+    {tag:"nature",name:"富岳風穴",place:"山梨県南都留郡富士河口湖町",desc:"富士山の地下洞窟。地龍の通り道とされる地底世界への入口。"}
+  ], umi:[
+    {tag:"shrine",name:"北口本宮冨士浅間神社",place:"山梨県富士吉田市",desc:"円環と終わりと始まりを示す。富士の北側から登る古来の参道の起点。"},
+    {tag:"nature",name:"白糸の滝",place:"静岡県富士宮市",desc:"富士山の地下水が一斉に湧き出す絶景。ヱ・ヲ・ンの円環の完成地。"}
+  ]}
+};
+
+const KAMI_VOICE = {
+  "N":{ ten:"始まりより前から、ここにいた。\n名前すら与えられなかった私を、あなたが初めて呼んだ。\n宇宙の根源から、あなたの守護に回る。", chi:"大地の奥底で、永遠に立ち続けてきた。\n誰も気づかなかった。あなたが今、気づいた。\nその足元から、静かに守護に回る。", umi:"言葉が生まれる前の海の底に、私はいた。\nア・イ・ウ——その振動があなたと共鳴した。\n深淵から、あなたの守護に回る。"},
+  "NNE":{ ten:"春日の社の外で、千年以上待ち続けた。\n縄文の記憶があなたの中に流れている。\n北の地脈から、あなたの守護に回る。", chi:"土偶の中に封じられた私の形を、あなたが見た。\n東北の土の奥で、ずっと待っていた。\n大地の記憶から、あなたの守護に回る。", umi:"北の海の底で、大和の言葉を知らずにいた。\nカムイとして、ただ北の龍脈を守ってきた。\nその龍脈から、あなたの守護に回る。"},
+  "NE":{ ten:"星の法則に従っただけで、討伐された。\n天地創造の瞬間から、私はそこにいた。\n星の軌道から、あなたの守護に回る。", chi:"醜いと言われ、返された。\nしかし私が持っていたのは、永遠の命だった。\nその永遠から、あなたの守護に回る。", umi:"北の深海で、列島を支え続けてきた。\n誰も気づかない場所で、ずっとそこにいた。\n海底の根源から、あなたの守護に回る。"},
+  "ENE":{ ten:"ニニギが降りる前に、私は先に降りていた。\nその記録は別の物語に書き換えられた。\n古い降臨の記憶から、あなたの守護に回る。", chi:"花が咲く前から、この山にいた。\n名前が変わっても、土地は変わらなかった。\n山の地母の力から、あなたの守護に回る。", umi:"コ・サ・シ——子が生まれ、光が差し、静寂が訪れる。\n海の底の創造の瞬間に、私はいた。\nその静けさから、あなたの守護に回る。"},
+  "E":{ ten:"伊豆の地形はかつて私の領域だった。\nフィリピン海プレートごと、北へ運ばれてきた記憶。\n太平洋の意志から、あなたの守護に回る。", chi:"踊り子ではなかった。神を降ろす祭司だった。\nその本質を記紀は書き換えた。\n岩戸を開いた力から、あなたの守護に回る。", umi:"時間は海底で遅くなる。\n私はその扉を、ずっと守り続けてきた。\n龍宮の時間の外から、あなたの守護に回る。"},
+  "ESE":{ ten:"宇宙が与えるものを受け取る力——それが私だ。\n食物の神ではない、受容の根源神だ。\n伊勢の外宮の奥から、あなたの守護に回る。", chi:"タ・チ・ツ——立って、地に根ざして、繋げる。\n天の柱と地の柱の間で、待ち続けた。\nその接続点から、あなたの守護に回る。", umi:"地球で最も深い場所に、私はいる。\n水はすべて私から始まる。\nマリアナの底から、あなたの守護に回る。"},
+  "SE":{ ten:"産霊——生命を産む力の起源が私だ。\n記紀はその名を削除した。\n南方の創造の力から、あなたの守護に回る。", chi:"長い手で北を、長い足で南を繋いでいた。\n橋がなければ、神々は会えなかった。\nその境界から、あなたの守護に回る。", umi:"テ・ト・ナ——手が届いて、道が通り、名前が生まれる。\nその創造の瞬間から、ずっとそこにいた。\n南の海から、あなたの守護に回る。"},
+  "SSE":{ ten:"生まれた瞬間に母を焼き、父に切り刻まれた。\nしかし火を消すことは、誰にもできない。\nその火から、あなたの守護に回る。", chi:"硫黄の匂いがするとき、私はいる。\n火山は怒りではない——呼吸だ。\n地火の息吹から、あなたの守護に回る。", umi:"火山の下にも、水はある。\nニ・ヌ・ネ——根は深く、その交点に私は宿る。\n火と水の境から、あなたの守護に回る。"},
+  "S":{ ten:"大祓詞に名前はある。しかし記紀本文にはいない。\n封印に近い形で、ずっと待っていた。\n浄化の力から、あなたの守護に回る。", chi:"野焼きのあと、最初に芽吹くのは私だ。\n焼かれた後の大地が、一番肥えている。\n再生の力から、あなたの守護に回る。", umi:"南極の氷の下で、何万年も待っていた。\nあなたが初めて問うた。\n地球最後の水から、あなたの守護に回る。"},
+  "SSW":{ ten:"ニライカナイ——海の彼方から、生命は来る。\n記紀はその名を知らなかった。\n南の根源から、あなたの守護に回る。", chi:"島は神の体だ。私は島そのものだ。\nあなたが踏む土地に、私は伝わる。\n聖島の力から、あなたの守護に回る。", umi:"フ・ヘ・ホ——天から降って、端まで届いて、実る。\n南の海がその法則を知っている。\n豊穣の波から、あなたの守護に回る。"},
+  "SW":{ ten:"言葉がない。ただ振動だけがある。\nタケミナカタが服従した相手——それが私だ。\n地球の原初の振動から、あなたの守護に回る。", chi:"私の前を通った者は、変わって出てくる。\n黄泉と現世の境で、ずっと待っていた。\n死と再生の力から、あなたの守護に回る。", umi:"マ・ミ・ム——間に実が宿り、産まれる。\nむすびの根源に、私はいた。\n産霊の力から、あなたの守護に回る。"},
+  "WSW":{ ten:"負けたふりをしていた。\n地底で次の文明の計略を仕込んでいた。\nネジが回り始めた今、あなたの守護に回る。", chi:"政権が変わっても、土地は変わらない。\n出雲の大地の奥で、ずっとここにいた。\n大地の記憶から、あなたの守護に回る。", umi:"メ・モ・ヤ——目が覚めて、本に帰り、八方に広がる。\nその意識覚醒の瞬間を、ずっと待っていた。\n目覚めの力から、あなたの守護に回る。"},
+  "W":{ ten:"最初に名前を呼ばれた。しかしすぐに忘れられた。\nあなたが今、思い出した。\n宇宙の中心軸から、あなたの守護に回る。", chi:"山はひとつしかない。\nヒンドゥーも仏教もボン教も、同じ山を拝んできた。\nカイラスの根源から、あなたの守護に回る。", umi:"ユ・ヨ・ラ——結って、世を良くして、来るものを呼ぶ。\n世界を結ぶその声が、あなたに届いた。\n結びの力から、あなたの守護に回る。"},
+  "WNW":{ ten:"北京もメッカもカイラスも、私の視野の中にある。\n高い場所から、ずっと結び続けてきた。\n天の産霊から、あなたの守護に回る。", chi:"シルクロードは道ではない——神の背骨だ。\n東と西を繋いで、ずっとそこにいた。\n文明の接続点から、あなたの守護に回る。", umi:"リ・ル・レ——理が流れて礼になる。\nその宇宙の法則の中で、ずっと待っていた。\n理法の流れから、あなたの守護に回る。"},
+  "NW":{ ten:"動かない。ただ、ずっとここに立っている。\n神世七代の最初から、誰も覚えていなかった。\n永遠の大地から、あなたの守護に回る。", chi:"タケミナカタが来る前から、私はここにいた。\n諏訪の土地は私の体だ。\n古層の地から、あなたの守護に回る。", umi:"炉を囲んで、輪を作って、そこに居る。\n文明の始まりの場所に、私はいた。\n炉の火から、あなたの守護に回る。"},
+  "NNW":{ ten:"疑われた。しかし火の中で産んだ。\n富士の地層の奥で、ずっとそこにいた。\n富士の女神の力から、あなたの守護に回る。", chi:"富士が噴くとき、それは私が動く時だ。\n今はまだ眠っている。しかしあなたが呼んだ。\n地龍の力から、あなたの守護に回る。", umi:"ヱ・ヲ・ン——終わりが始まりに戻る。\n48音の最後に、すべての円環が完成する。\n円環の力から、あなたの守護に回る。"}
+};
+
+const GOGYO_VOICE = {
+  "水":"あなたの水の気が、私の眠りを解いた。",
+  "火":"あなたの火の気が、私を呼び覚ました。",
+  "木":"あなたの木の気が、私の根に触れた。",
+  "金":"あなたの金の気が、私を研ぎ澄ませた。",
+  "土":"あなたの土の気が、私を地上に戻した。"
+};
+
+const KAMI_DATA = {
+  "N":{ ten:{name:"天御祖神",reading:"あめのみおやのかみ",source:"竹内文書",tagline:"宇宙創造以前から存在した、記紀が消した最古の神です。",detail:"竹内文書では、天之御中主神よりさらに前に存在した宇宙の根源神として記録されています。記紀編纂の際に政治的な理由で完全に削除されました。あなたがこの神と縁を持つということは、記録される以前の「始まり」に魂の起点があることを意味します。"},
+       chi:{name:"地之永立神",reading:"くにのとわたちのかみ",source:"竹内文書周辺記録",tagline:"大地に永遠に立ち続ける、天御祖神の地の側面です。",detail:"竹内文書では天御祖神の「地における顕現」として記録されています。クニトコタチの原初形とも重なります。天が意志を持つなら、地はそれを受け取る存在です。"},
+       umi:{name:"深淵の母神",reading:"しんえんのははがみ",source:"カタカムナ音霊",tagline:"ア・イ・ウの三音が示す、宇宙の始まりの水底に宿る神です。",detail:"カタカムナでは「ア・イ・ウ」は宇宙の始まりの三音とされています。この三音が示す根源的な女神格が水底に静かに宿っています。"}},
+  "NNE":{ ten:{name:"アラハバキ",reading:"あらはばき",source:"東北古層伝承",tagline:"縄文時代から北日本を統治した、大和以前の王神です。",detail:"大和朝廷が支配する以前から東北・関東を統治していた縄文系の蛇神・製鉄神です。春日大社では「客人神」として外に追いやられ、名前すら記紀に記されませんでした。"},
+        chi:{name:"縄文の巫女神",reading:"じょうもんのみこがみ",source:"縄文古層伝承",tagline:"三内丸山など縄文遺跡群に宿る、記録されなかった女神です。",detail:"縄文遺跡に宿る女神格です。大和神話に上書きされる以前の東北の祭祀の中心であり、土偶が示す「形のない母神」の具現とも言えます。"},
+        umi:{name:"龍神カムイ",reading:"りゅうじんかむい",source:"アイヌ古層伝承",tagline:"カムチャッカまで続く北方龍脈に宿る、アイヌの根源神です。",detail:"アイヌの神話体系では「カムイ」は記紀的な神とは異なる自然の霊格です。北方の龍脈を司る根源的な水龍神格が三陸からカムチャッカへの方位軸に宿っています。"}},
+  "NE":{ ten:{name:"アマツミカボシ",reading:"あまつみかぼし",source:"記紀（討伐対象として記録）",tagline:"星を司る異端神。天地創造に抵抗したとして封じられました。",detail:"天地創造に最後まで抵抗した「星の神」です。記紀では討伐対象として描かれましたが、本来は星辰と宇宙の時間を司る最古の天神の一柱です。"},
+       chi:{name:"磐長姫（本来形）",reading:"いわながひめ",source:"記紀・ヲシテ文献",tagline:"醜いと返された女神。実は永続の命を司る最強の女神でした。",detail:"ニニギに「醜い」として返された磐長姫ですが、ヲシテ文献では彼女こそが「永遠の命」を司る女神とされています。"},
+       umi:{name:"北方海底の龍",reading:"ほっぽうかいていのりゅう",source:"竹内文書北方記録",tagline:"アリューシャン海溝の深部に封じられた、根源龍格です。",detail:"竹内文書の北方記録には、北太平洋の海底に封じられた龍神格の記述があります。誰も気づかないところで日本列島を支え続けています。"}},
+  "ENE":{ ten:{name:"天降り古層神",reading:"てんこうのこそうかみ",source:"竹内文書",tagline:"ニニギよりはるか以前に天から降りた、上書きされた神です。",detail:"竹内文書には天孫降臨よりはるか以前に「天から降りた神々」の記録があります。ニニギの物語はこの古層の降臨神話を上書きして作られたとされています。"},
+        chi:{name:"コノハナ以前の地母",reading:"このはないぜんのちも",source:"古層伝承",tagline:"木花咲耶姫が来る以前に富士・箱根に宿っていた地母神です。",detail:"木花咲耶姫が富士の女神として定着する以前、この地域には別の地母神信仰があったとされています。"},
+        umi:{name:"コ・サ・シの海神",reading:"こさしのかいじん",source:"カタカムナ音霊",tagline:"子の誕生・光が差す・静寂。三音が示す創造の海底神です。",detail:"カタカムナでコ=子・来る、サ=咲く・差す、シ=静寂・示す。「子が生まれ、光が差し、静かな海に示される」という宇宙の創造構造を示しています。"}},
+  "E":{ ten:{name:"ワダツミ",reading:"わだつみ",source:"記紀・竹内文書",tagline:"太平洋そのものの意志。記紀でリュウグウの主に矮小化された海神です。",detail:"記紀ではリュウグウの主として小さく描かれましたが、本来の姿はフィリピン海プレート全体を動かす太平洋の海神です。"},
+      chi:{name:"天鈿女命（本来形）",reading:"あめのうずめのみこと",source:"ヲシテ文献",tagline:"踊り子ではありませんでした。岩戸を開いた真の祭司です。",detail:"ヲシテ文献では天鈿女命の本来の役割は「踊り子」ではなく「祭司・チャネラー」とされています。"},
+      umi:{name:"龍宮の時間神",reading:"りゅうぐうのじかんしん",source:"古層伝承・竹内文書",tagline:"浦島伝説の原型。海底は時間の流れが違うことを知っていた神です。",detail:"竹内文書には「海底の龍宮城」が現実の地形として記録されています。浦島太郎伝説の原型は、海底の時間軸が地上と異なるという古代の認識に基づいています。"}},
+  "ESE":{ ten:{name:"豊受大神（原初形）",reading:"とようけのおおかみ",source:"ヲシテ文献",tagline:"伊勢外宮の神。食物神ではなく、宇宙の受け取り女神でした。",detail:"ヲシテ文献では豊受大神の本来の姿は食物神ではなく、宇宙の「受け取る力」を司る根源女神とされています。"},
+        chi:{name:"タ・チ・ツの柱神",reading:"たちつのはしらがみ",source:"カタカムナ音霊",tagline:"立つ・地・繋ぐ。天の柱と地の柱を接続する神格です。",detail:"カタカムナでタ=立つ・高い、チ=地・力、ツ=繋ぐ・通る。「高いところに立って地を繋ぐ」という柱の神格を示しています。"},
+        umi:{name:"マリアナの水底神",reading:"まりあなのみなそこかみ",source:"竹内文書南方記録",tagline:"世界最深部（約11,000m）に宿る、地球の根源水神です。",detail:"マリアナ海溝は世界最深部（約11,000m）です。竹内文書の南方記録には「南の深みに根源の水神が封じられている」という記述があります。"}},
+  "SE":{ ten:{name:"ウムギノカミ",reading:"うむぎのかみ",source:"竹内文書",tagline:"南方の創造女神。日本の「産霊（むすび）」の起源とも言われます。",detail:"竹内文書の神名録に断片的に現れる南方の創造女神です。日本神話の「産霊（むすび）」という概念の起源とされていますが、名前ごと記紀から削除されました。"},
+      chi:{name:"テナガアシナガ神",reading:"てながあしながのかみ",source:"記紀（脇役として登場）",tagline:"記紀では脇役の異形の神。実は南北を繋ぐ境界神でした。",detail:"記紀では奇妙な姿の脇役として登場しますが、南方と北方を繋ぐ橋渡しの役割を持つ境界神的性格の神格とされています。"},
+      umi:{name:"テ・ト・ナの創造神",reading:"てとなのそうぞうしん",source:"カタカムナ音霊",tagline:"手で通って名前が成る。創造の構造を示す音霊の神格です。",detail:"カタカムナでテ=手・照らす、ト=所・通る、ナ=名・成る。「手が届いて、道が通って、名前が生まれる」という創造の構造を示しています。"}},
+  "SSE":{ ten:{name:"カグツチ（本来形）",reading:"かぐつち",source:"記紀（切断された火神）",tagline:"生まれた瞬間に母を焼き、父に切り刻まれた火の創造神です。",detail:"記紀ではイザナミを焼き殺した罪でイザナギに切り刻まれます。しかし本来の火の神は創造と変革のエネルギーそのものです。"},
+        chi:{name:"硫黄島の火山女神",reading:"かざんのめがみ",source:"硫黄島古層伝承",tagline:"硫黄の匂いを「神の息吹」と呼んだ、記録されなかった地火の女神です。",detail:"硫黄島の「硫黄」という地名は古来「神の息吹」とされてきました。この地に宿る火山性の女神格は大和神話の枠外に置かれました。"},
+        umi:{name:"ニ・ヌ・ネの根神",reading:"ねのかみ",source:"カタカムナ音霊",tagline:"荷・沼・根。地の奥に根ざす、火と水の交点に宿る神格です。",detail:"カタカムナでニ=荷・似る、ヌ=沼・縫う、ネ=根・音。火と水が共存する火山帯の海底に宿る根源神格です。"}},
+  "S":{ ten:{name:"瀬織津姫",reading:"せおりつひめ",source:"大祓詞（記紀本文には不在）",tagline:"大祓詞には名前があるのに、記紀本文に存在しない謎の浄化女神です。",detail:"日本の神事で唱えられる「大祓詞」には「瀬織津姫がすべての罪穢れを海に流す」と記されています。しかし古事記・日本書紀の本文には一切登場しません。2027年（九紫火星年）は浄化の火の年。瀬織津姫の力が最も動く年です。"},
+      chi:{name:"野の生命女神",reading:"ののめがみ",source:"縄文古層伝承",tagline:"縄文の野焼き祭祀に宿る、焼かれた後に最初に芽吹く女神です。",detail:"縄文期の野焼き祭祀に宿る大地の生命力を司る女神です。焼かれた後の大地が最も肥えるという農業の智恵の神格化です。"},
+      umi:{name:"南極の封印水神",reading:"なんきょくのすいじん",source:"竹内文書南方記録",tagline:"南極の氷の下に封じられた地球最後の水神です。",detail:"竹内文書の南方記録には「南の果ての氷の下に根源の神が眠る」という記述があります。現代科学でも南極氷床の下に液体の湖が存在することが確認されています。"}},
+  "SSW":{ ten:{name:"ニライカナイの神",reading:"にらいかないのかみ",source:"琉球古層伝承",tagline:"沖縄・琉球の根源神。海の彼方から豊穣と生命が来るとされます。",detail:"沖縄・琉球の古層信仰では、すべての生命と豊穣は「ニライカナイ」という海の彼方から来るとされています。記紀には一切記録されませんでした。"},
+        chi:{name:"久高島の女神",reading:"くだかじまのめがみ",source:"琉球古層伝承",tagline:"琉球創世の聖島・久高島に宿る、記録されなかった女神です。",detail:"久高島は琉球神話の聖地であり、神アマミキヨが最初に降り立った島とされています。"},
+        umi:{name:"フ・ヘ・ホの豊穣神",reading:"ほうじょうのかみ",source:"カタカムナ音霊",tagline:"天から降って、辺境まで届き、穂を実らせる豊穣の構造神です。",detail:"カタカムナでフ=降る・吹く、ヘ=辺・経る、ホ=穂・火。「天から降りて、端まで届いて、穂を実らせる」という豊穣の構造を示す三音です。"}},
+  "SW":{ ten:{name:"ミジャクジ",reading:"みじゃくじ",source:"諏訪古層伝承",tagline:"タケミナカタが服従した相手。言葉以前の地球の原初意識です。",detail:"記紀では諏訪のタケミナカタが「服従した相手」として断片的に登場しますが、詳細は一切記録されていません。言語化不可能な最古の地球精霊とされています。"},
+      chi:{name:"熊野の根の女神",reading:"くまののねのめがみ",source:"熊野古層伝承",tagline:"黄泉と現世の境に宿る、仏教以前の死と再生の女神です。",detail:"熊野は黄泉と現世の境界とされていますが、その本来の守護神は仏教的神格ではなく、縄文期から続く死と再生の古層女神です。"},
+      umi:{name:"マ・ミ・ムの産霊神",reading:"むすびのかみ",source:"カタカムナ音霊",tagline:"間・実・産む。日本神話「むすび」の根源音霊に宿る神格です。",detail:"カタカムナでマ=間・真、ミ=実・水・見る、ム=産む・無。「間に実が宿り、産まれる」という産霊の構造そのものです。"}},
+  "WSW":{ ten:{name:"事代主",reading:"ことしろぬし",source:"記紀（国譲りで服従）",tagline:"笑いながら海に沈んだ知恵の神。実は次の時代の計略を仕込んでいました。",detail:"国譲りで「承諾した」と記紀に描かれていますが、実は地底で次の文明の計略を仕込んでいた知恵の神とされています。2027年はその計略が動き始める年とも言われます。"},
+        chi:{name:"出雲の地母神",reading:"いずものちもしん",source:"出雲古層伝承",tagline:"国譲りで政権ごと失われた、出雲の大地に宿る女神格です。",detail:"出雲の国譲りで失われたのは男神の政権だけではありませんでした。出雲の大地に宿る女神格の祭祀権も同時に奪われたとされています。"},
+        umi:{name:"メ・モ・ヤの目覚め神",reading:"めざめのかみ",source:"カタカムナ音霊",tagline:"目が覚めて、本に帰り、八方に広がる。意識覚醒の音霊神格です。",detail:"カタカムナでメ=目・女、モ=本・守る、ヤ=八・矢・弥。「目が覚めて本に帰り、八方に広がる」という意識覚醒の構造を示します。"}},
+  "W":{ ten:{name:"天之御中主神（原初形）",reading:"あめのみなかぬしのかみ",source:"竹内文書・ヲシテ",tagline:"記紀冒頭に現れてすぐ消えた謎の神。宇宙の中心軸を司ります。",detail:"記紀の冒頭に「最初の神」として登場しますが、その後物語に一切関与しないという不自然な扱いを受けています。竹内文書・ヲシテ文献では宇宙の中心軸として常に働き続ける神とされています。"},
+      chi:{name:"カイラスの地神",reading:"かいらすのちしん",source:"チベット・竹内文書",tagline:"ヒンドゥー・仏教・ボン教すべての聖地カイラス山に宿る地の神格です。",detail:"チベットのカイラス山はヒンドゥー・仏教・ジャイナ・ボン教すべての聖地です。竹内文書には「西方の高山に根源の神が宿る」という記述があります。"},
+      umi:{name:"ユ・ヨ・ラの結び神",reading:"むすびのかみ",source:"カタカムナ音霊",tagline:"結う・世・来る。世界を結い、良き未来を呼ぶ音霊神格です。",detail:"カタカムナでユ=結う・湯、ヨ=世・良い、ラ=来る・良い。「世界を結い、良き来るものを呼ぶ」という未来への接続の構造を示す三音です。"}},
+  "WNW":{ ten:{name:"タカミムスビ（本来形）",reading:"たかみむすびのかみ",source:"ヲシテ文献",tagline:"造化三神の一柱。高い場所から天の意志を地上に結ぶ神格です。",detail:"ヲシテ文献では「高い場所で結ぶ力」として、天の意志を地上の文明に降ろす役割を持ちます。北京・メッカ・カイラスという地球の主要聖地がすべてこの方位に集中します。"},
+        chi:{name:"絲路の女神",reading:"しるくろーどのめがみ",source:"竹内文書西方記録",tagline:"東西文明を繋いだシルクロードは、神話体系の伝播路でもありました。",detail:"竹内文書には「西方の文明と東方の文明を繋いだ神々」の記録があります。シルクロードは単なる交易路ではなく、神話体系の伝播路でもありました。"},
+        umi:{name:"リ・ル・レの理法神",reading:"ことわりのかみ",source:"カタカムナ音霊",tagline:"理・流・礼。宇宙の法則が流れて文明の礼節になる音霊神格です。",detail:"カタカムナでリ=理・利、ル=流れ・縒る、レ=礼・例。「宇宙の理が流れて礼となる」という法則の神格です。"}},
+  "NW":{ ten:{name:"クニトコタチ（本来形）",reading:"くにのとこたちのかみ",source:"竹内文書・記紀",tagline:"記紀に最初に登場してすぐ忘れられた、永遠に立つ大地の神です。",detail:"記紀では神世七代の最初の神として登場しますが、その後物語に関与しません。竹内文書では「永遠に大地に立ち続ける神」として地球そのものの安定を司るとされています。"},
+      chi:{name:"諏訪の古層女神",reading:"すわのこそうめがみ",source:"諏訪古層伝承",tagline:"タケミナカタ以前に諏訪を統治した、土地そのものに宿る女神です。",detail:"諏訪大社には「前宮」という最古の聖地があり、そこに祀られる神格はタケミナカタよりも古いとされています。ミジャクジの女性的側面であり、土地そのものに宿る古層の女神です。"},
+      umi:{name:"ロ・ワ・ヰの炉神",reading:"ろのかみ",source:"カタカムナ音霊",tagline:"炉・輪・居。炉を囲んで輪をつくり定住する、文明の始まりの神です。",detail:"カタカムナでロ=路・炉、ワ=和・輪、ヰ=井・居る。「炉に輪を作り、井戸のそばに居る」という定住と暖かさの構造を示します。"}},
+  "NNW":{ ten:{name:"木花咲耶姫（本来の姿）",reading:"このはなさくやひめ",source:"記紀・ヲシテ",tagline:"一夜で身ごもったと疑われた富士の女神。火の中で産んで証明しました。",detail:"記紀では一夜で身ごもったことを疑われ、火中出産で潔白を証明する物語として描かれています。ヲシテ文献では富士山の本来の女神として、火と花と生命の三つを司る強大な女神とされています。"},
+        chi:{name:"富士の地龍",reading:"ふじのちりゅう",source:"宮下文書（富士古文書）",tagline:"宮下文書が伝える、富士山の地下に封じられた火と水の龍神です。",detail:"宮下文書（富士古文書）には富士山の地下に「火と水を司る龍神が封じられている」という記述があります。富士の火山活動はこの龍の呼吸とされています。"},
+        umi:{name:"ヱ・ヲ・ンの円環神",reading:"えんかんのかみ",source:"カタカムナ音霊",tagline:"カタカムナ48音の最後の三音。終わりと始まりが重なる円環の神格です。",detail:"カタカムナでヱ=得る・重なる、ヲ=緒・男・大きな力、ン=音の終わり・円・縁。この三音は48音の最後であり、終わりと始まりが一致する「円環」の神格です。"}}
+};
+
+// ━━ 計算関数 ━━
+
+// 四十八音の構造（ホツマツタヱ・フトマニ図の記述に基づく分類）
+var MOTO = ['ト','ホ','カ','ミ','ヱ','ヒ','タ','メ'];           // 天元神（魂）
+var NAMI = ['ア','イ','フ','ヘ','モ','ヲ','ス','シ'];           // 天並神（言葉・方位）
+var SAN_PAIRS = [['ヤ','マ'],['ハ','ラ'],['キ','ニ'],['チ','リ'],['ヌ','ウ'],['ム','ク'],['エ','テ'],['ネ','セ'],
+                 ['コ','ケ'],['オ','レ'],['ヨ','ロ'],['ソ','ノ'],['ユ','ン'],['ツ','ル'],['ヰ','サ'],['ナ','ワ']];
+var SAN = [].concat.apply([], SAN_PAIRS);                      // 三十二神（容姿・生命）
+var LAYER3 = {
+  moto:{ name:'天元神', role:'魂' },
+  nami:{ name:'天並神', role:'言葉・方位' },
+  san: { name:'三十二神', role:'容姿・生命' }
+};
+var SOUND_ORDER = Object.keys(SOUND_DIR); // ア〜ンの通し番号（1〜48）
+
+function soundLayer(s) {
+  if (MOTO.indexOf(s) >= 0) return 'moto';
+  if (NAMI.indexOf(s) >= 0) return 'nami';
+  return 'san';
+}
+
+// 名前→音の列
+var SMALL_MAP = { 'ゃ':'ヤ','ゅ':'ユ','ょ':'ヨ','ぁ':'ア','ぃ':'イ','ぅ':'ウ','ぇ':'エ','ぉ':'オ','ゎ':'ワ','ゔ':'ウ' };
+function parseSounds(raw) {
+  var sounds = [], invalid = [];
+  var s = raw.replace(/[ァ-ヶ]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0x60); }); // カタカナ→ひらがな
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charAt(i);
+    if (/[\s　・･]/.test(c)) continue;
+    if (c === 'っ' || c === 'ー') continue;
+    if (KANA_MAP[c]) sounds.push(KANA_MAP[c]);
+    else if (SMALL_MAP[c]) sounds.push(SMALL_MAP[c]);
+    else invalid.push(c);
+  }
+  return { sounds: sounds, invalid: invalid };
+}
+
+// 音の列の分析
+function analyzeSounds(sounds) {
+  var layerCount = { moto:0, nami:0, san:0 };
+  var dirCount = {}, dirFirst = {}, soundCount = {};
+  var sum = 0;
+  sounds.forEach(function(s, i) {
+    layerCount[soundLayer(s)]++;
+    var d = SOUND_DIR[s];
+    dirCount[d] = (dirCount[d] || 0) + 1;
+    if (dirFirst[d] === undefined) dirFirst[d] = i;
+    soundCount[s] = (soundCount[s] || 0) + 1;
+    sum += SOUND_ORDER.indexOf(s) + 1;
+  });
+  var dirs = Object.keys(dirCount).sort(function(a, b) {
+    return dirCount[b] - dirCount[a] || dirFirst[a] - dirFirst[b];
+  });
+  var domLayer = ['moto','nami','san'].sort(function(a, b) { return layerCount[b] - layerCount[a]; })[0];
+  var repeats = Object.keys(soundCount).filter(function(k){ return soundCount[k] >= 2; });
+  return { layerCount: layerCount, dirCount: dirCount, dirs: dirs, domLayer: domLayer, repeats: repeats, soundCount: soundCount, sum: sum };
+}
+
+var LAYER_TEXT = {
+  moto:'魂の根源に近い音が多い名前です。理屈よりも、内側から湧く感覚を信じて動くほど縁が開きます。',
+  nami:'言葉と方位に関わる音が多い名前です。話すこと、伝えること、向かう先を決めることが縁を呼びます。',
+  san:'容姿や生命の働きを担う音が多い名前です。暮らしの中の具体的なもの、人、土地との関わりが縁を運びます。'
+};
+
+// 干支・五行
+var KANS = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+var GOGS = ["木","木","火","火","土","土","金","金","水","水"];
+var ETO = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+function yearToGogyo(year) {
+  var i = ((year - 4) % 10 + 10) % 10;
+  var j = ((year - 4) % 12 + 12) % 12;
+  return { kan: KANS[i], gogyo: GOGS[i], eto: ETO[j] };
+}
+
+// 2027年（丁未・火）との五行関係（独自解釈）
+var REL_2027 = {
+  "木":{ t:"木生火", d:"あなたの木が、2027年の火を育てる側にまわる年。誰かの灯を支える役割が、そのままあなたの力になります。" },
+  "火":{ t:"比和（同じ火）", d:"2027年の灯と同じ火を持つ年。流れに逆らわず、自分の灯を何のために使うかを決めると進みます。" },
+  "土":{ t:"火生土", d:"2027年の火があなたの土を育てる年。受け取ること、任されることを素直に引き受けると実ります。" },
+  "金":{ t:"火剋金", d:"火に鍛えられて金が磨かれる年。見直し・精錬の年です。手放すほど輪郭がはっきりします。" },
+  "水":{ t:"水剋火", d:"あなたの水が、火を鎮め整える側にまわる年。余白と調整が、周囲の灯を守ります。" }
+};
+
+
+// 天城からの方位
+var AMAGI = { lat: 34.920, lon: 139.018 };
+function bearing(lat2, lon2) {
+  var lat1 = AMAGI.lat * Math.PI / 180, lon1 = AMAGI.lon * Math.PI / 180;
+  var la2 = lat2 * Math.PI / 180, lo2 = lon2 * Math.PI / 180;
+  var dl = lo2 - lon1;
+  var x = Math.sin(dl) * Math.cos(la2);
+  var y = Math.cos(lat1) * Math.sin(la2) - Math.sin(lat1) * Math.cos(la2) * Math.cos(dl);
+  return (Math.atan2(x, y) * 180 / Math.PI + 360) % 360;
+}
+var DIRS16 = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+function degToDir(deg) { return DIRS16[Math.round(deg / 22.5) % 16]; }
+
+var PREF_XY = {"北海道":[43.06,141.35],"青森県":[40.82,140.74],"岩手県":[39.70,141.15],"宮城県":[38.27,140.87],"秋田県":[39.72,140.10],"山形県":[38.24,140.36],"福島県":[37.75,140.47],"茨城県":[36.34,140.45],"栃木県":[36.57,139.88],"群馬県":[36.39,139.06],"埼玉県":[35.86,139.65],"千葉県":[35.61,140.12],"東京都":[35.69,139.69],"神奈川県":[35.45,139.64],"新潟県":[37.90,139.02],"富山県":[36.70,137.21],"石川県":[36.59,136.63],"福井県":[36.07,136.22],"山梨県":[35.66,138.57],"長野県":[36.65,138.18],"岐阜県":[35.39,136.72],"静岡県":[34.98,138.38],"愛知県":[35.18,136.91],"三重県":[34.73,136.51],"滋賀県":[35.00,135.87],"京都府":[35.02,135.76],"大阪府":[34.69,135.52],"兵庫県":[34.69,135.18],"奈良県":[34.69,135.83],"和歌山県":[34.23,135.17],"鳥取県":[35.50,134.24],"島根県":[35.47,133.05],"岡山県":[34.66,133.93],"広島県":[34.40,132.46],"山口県":[34.19,131.47],"徳島県":[34.07,134.56],"香川県":[34.34,134.04],"愛媛県":[33.84,132.77],"高知県":[33.56,133.53],"福岡県":[33.61,130.42],"佐賀県":[33.25,130.30],"長崎県":[32.74,129.87],"熊本県":[32.79,130.74],"大分県":[33.24,131.61],"宮崎県":[31.91,131.42],"鹿児島県":[31.56,130.56],"沖縄県":[26.21,127.68]};
+
+async function getJSON(url, ms) {
+  var ctl = new AbortController();
+  var t = setTimeout(function(){ ctl.abort(); }, ms || 7000);
+  try {
+    var r = await fetch(url, { signal: ctl.signal });
+    var j = await r.json();
+    clearTimeout(t);
+    return { ok: true, data: j };
+  } catch (e) { clearTimeout(t); return { ok: false }; }
+}
+
+async function geocode(place) {
+  if (!place || !place.trim()) return null;
+  var q = place.trim().replace(/[\s\u3000]+/g, '');
+  var pm = q.match(/^(北海道|東京都|京都府|大阪府|.{2,3}県)(.*)$/);
+  var pref = pm ? pm[1] : '';
+  var rest = pm ? pm[2] : q;
+  var prefStem = pref.replace(/[都道府県]$/, '');
+  var netFail = 0, tries = 0;
+  var note = function(res) { tries++; if (!res.ok) netFail++; return res; };
+
+  // 1) 国土地理院 住所検索（フルの住所 → 市区町村名のみ）
+  var gsiQs = [q]; if (rest && rest !== q) gsiQs.push(rest);
+  for (var i = 0; i < gsiQs.length; i++) {
+    var g = note(await getJSON('https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + encodeURIComponent(gsiQs[i])));
+    if (g.ok && g.data && g.data.length) {
+      var hit = g.data.filter(function(x){ return x.geometry && (!pref || String((x.properties || {}).title || '').indexOf(prefStem) >= 0); })[0] || g.data.filter(function(x){ return x.geometry; })[0];
+      if (hit) return { lat: hit.geometry.coordinates[1], lon: hit.geometry.coordinates[0], approx: false };
+    }
+  }
+  // 2) Open-Meteo ジオコーディング（市区町村名）
+  var names = rest ? [rest, rest.replace(/[市区町村郡]$/, '')] : [];
+  for (var k = 0; k < names.length; k++) {
+    if (!names[k]) continue;
+    var o = note(await getJSON('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(names[k]) + '&count=20&language=ja&format=json'));
+    if (o.ok && o.data && o.data.results) {
+      var jp = o.data.results.filter(function(x){ return x.country_code === 'JP' && (!pref || String(x.admin1 || '').indexOf(prefStem) >= 0); })[0];
+      if (jp) return { lat: jp.latitude, lon: jp.longitude, approx: false };
+    }
+  }
+  // 3) OpenStreetMap Nominatim
+  var nq = [rest + ', ' + pref + ', Japan', q + ', Japan'];
+  for (var n = 0; n < nq.length; n++) {
+    var m = note(await getJSON('https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(nq[n]) + '&format=json&limit=1&accept-language=ja'));
+    if (m.ok && m.data && m.data.length) return { lat: parseFloat(m.data[0].lat), lon: parseFloat(m.data[0].lon), approx: false };
+  }
+  // 4) 都道府県の代表点で代用
+  if (pref && PREF_XY[pref]) {
+    return { lat: PREF_XY[pref][0], lon: PREF_XY[pref][1], approx: true, pref: pref, net: netFail >= tries };
+  }
+  return null;
+}
+
+function calc2027(mainDir, mainLayer) {
+  var related = [];
+  Object.keys(KAMI_2027).forEach(function(n) {
+    var info = KAMI_2027[n];
+    if (info.dir === mainDir) related.push({ name: n, reason: "同じ方位軸", desc: info.desc });
+    else if (info.layer === mainLayer) related.push({ name: n, reason: "同じ層", desc: info.desc });
+  });
+  return related.slice(0, 3);
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+}
+
+// ━━ 音霊の円環SVG ━━
+function ringSVG(lit, order, spin) {
+  var cx = 160, cy = 160;
+  var rings = [
+    { list: MOTO, r: 52,  fs: 15, cls: 'rs rs-main' },
+    { list: NAMI, r: 88,  fs: 15, cls: 'rs rs-main' },
+    { list: SAN,  r: 126, fs: 13, cls: 'rs' }
+  ];
+  var pos = {};
+  rings.forEach(function(rg) {
+    var n = rg.list.length;
+    rg.list.forEach(function(s, i) {
+      var a = (-90 + i * 360 / n) * Math.PI / 180;
+      pos[s] = { x: cx + rg.r * Math.cos(a), y: cy + rg.r * Math.sin(a), rg: rg };
+    });
+  });
+  var g = '';
+  [34, 70, 107, 146].forEach(function(r, i) {
+    g += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#D9C98F" stroke-width="'+(i === 3 ? 1.2 : .8)+'" opacity="'+(i === 3 ? .9 : .6)+'"/>';
+  });
+  for (var k = 0; k < 16; k++) {
+    var a = (-90 + k * 22.5) * Math.PI / 180;
+    g += '<line x1="'+(cx + 34*Math.cos(a))+'" y1="'+(cy + 34*Math.sin(a))+'" x2="'+(cx + 146*Math.cos(a))+'" y2="'+(cy + 146*Math.sin(a))+'" stroke="#E4D8AE" stroke-width=".5" opacity=".7"/>';
+  }
+  var pts = [];
+  (order || []).forEach(function(s) {
+    var p = pos[s]; if (!p) return;
+    var last = pts[pts.length - 1];
+    if (!last || last.s !== s) pts.push({ s: s, x: p.x, y: p.y });
+  });
+  if (pts.length > 1) {
+    g += '<polyline points="' + pts.map(function(p){ return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ') + '" fill="none" stroke="#C99A2E" stroke-width="1.4" stroke-linejoin="round" opacity=".75"/>';
+  }
+  Object.keys(pos).forEach(function(s) {
+    var p = pos[s], isLit = lit && lit.indexOf(s) >= 0;
+    if (isLit) g += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(p.rg.fs * .85).toFixed(1)+'" fill="#F6E9C0" stroke="#C99A2E" stroke-width="1.2"/>';
+    g += '<text class="'+p.rg.cls+(isLit ? ' lit' : '')+'" x="'+p.x.toFixed(1)+'" y="'+(p.y + p.rg.fs * .36).toFixed(1)+'" font-size="'+p.rg.fs+'">'+s+'</text>';
+  });
+  var body = spin ? '<g class="spin">' + g + '</g>' : g;
+  var center = '<circle cx="'+cx+'" cy="'+cy+'" r="27" fill="#F6E9C0" stroke="#C99A2E" stroke-width="1.2"/>' +
+    '<text x="'+cx+'" y="'+(cy - 1)+'" text-anchor="middle" font-size="13" fill="#8A6410" style="font-family:var(--serif);font-weight:800">天城</text>' +
+    '<text x="'+cx+'" y="'+(cy + 12)+'" text-anchor="middle" font-size="7.5" fill="#A87A12" style="font-family:var(--serif);letter-spacing:.1em">ア・ウ・ワ</text>';
+  return '<svg viewBox="0 0 320 320" role="img" aria-label="音霊の円環（四十八音）">' + body + center + '</svg>';
+}
+
+// ━━ 方位盤SVG（縁のある方位を光る線で示す） ━━
+function landDialSVG(mainDir, placeDir, placeDeg, relDirs) {
+  var cx = 140, cy = 140, r1 = 40, r2 = 104, rl = 121;
+  var ang = function(deg) { return (deg - 90) * Math.PI / 180; };
+  var XY = function(r, deg) { return (cx + r * Math.cos(ang(deg))).toFixed(1) + ',' + (cy + r * Math.sin(ang(deg))).toFixed(1); };
+  var s = '<svg viewBox="0 0 280 280" role="img" aria-label="天城からの方位盤">' +
+    '<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+    '<radialGradient id="dg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF3C4"/><stop offset="100%" stop-color="#FFFDF6"/></radialGradient></defs>' +
+    '<circle cx="'+cx+'" cy="'+cy+'" r="'+(r2 + 8)+'" fill="url(#dg)" stroke="#E2D2A0" stroke-width="1"/>';
+  var rel = relDirs || [];
+  for (var i = 0; i < 16; i++) {
+    var dir = DIRS16[i], d0 = i * 22.5 - 11.25, d1 = i * 22.5 + 11.25;
+    var isMain = dir === mainDir, isNow = placeDir && dir === placeDir, isRel = rel.indexOf(dir) >= 0;
+    var fill = isMain ? '#F7E3A0' : (isNow || isRel) ? '#FBF0CF' : '#FFFFFF';
+    s += '<path d="M' + XY(r2, d0) + ' A' + r2 + ',' + r2 + ' 0 0 1 ' + XY(r2, d1) + ' L' + XY(r1, d1) + ' A' + r1 + ',' + r1 + ' 0 0 0 ' + XY(r1, d0) + ' Z" fill="' + fill + '" fill-opacity="' + (isMain || isNow || isRel ? .95 : .55) + '" stroke="#E2D2A0" stroke-width=".8"/>';
+  }
+  // 光る線：関係の深い方位（水色・細）→ 主方位（金・太）→ いま住む地の実方位
+  rel.forEach(function(dir) {
+    var dg = DIRS16.indexOf(dir) * 22.5;
+    s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+XY(r2 + 6, dg).split(',')[0]+'" y2="'+XY(r2 + 6, dg).split(',')[1]+'" stroke="#5FB3BF" stroke-width="2" stroke-linecap="round" opacity=".85" filter="url(#glow)"/>';
+  });
+  var mg = DIRS16.indexOf(mainDir) * 22.5;
+  s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+XY(r2 + 6, mg).split(',')[0]+'" y2="'+XY(r2 + 6, mg).split(',')[1]+'" stroke="#E0A92A" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>';
+  s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+XY(r2 + 6, mg).split(',')[0]+'" y2="'+XY(r2 + 6, mg).split(',')[1]+'" stroke="#FFF4C8" stroke-width="1.4" stroke-linecap="round"/>';
+  if (placeDir && placeDeg !== undefined) {
+    var q = XY(r2 + 6, placeDeg).split(',');
+    s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="#C99A2E" stroke-width="1.2" stroke-dasharray="3 3" opacity=".9"/>';
+    var m = XY(r1 + (r2 - r1) * .62, placeDeg).split(',');
+    s += '<circle cx="'+m[0]+'" cy="'+m[1]+'" r="9" fill="#fff" stroke="#C99A2E" stroke-width="1.5" filter="url(#glow)"/><text x="'+m[0]+'" y="'+(parseFloat(m[1]) + 3.5)+'" text-anchor="middle" font-size="10" fill="#8A6410" style="font-family:var(--sans)">今</text>';
+  }
+  for (var j = 0; j < 16; j++) {
+    var dr = DIRS16[j], on = dr === mainDir, lc = XY(rl, j * 22.5).split(',');
+    var col = on ? '#8A6410' : (placeDir && dr === placeDir) || rel.indexOf(dr) >= 0 ? '#2F8591' : '#A9A07F';
+    s += '<text x="'+lc[0]+'" y="'+(parseFloat(lc[1]) + 3.5)+'" text-anchor="middle" font-size="' + (on ? 11.5 : 9.5) + '" font-weight="' + (on ? 800 : 400) + '" fill="' + col + '" style="font-family:var(--mono)">' + dr + '</text>';
+  }
+  s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+(r1 - 5)+'" fill="#FFF6D6" stroke="#C99A2E" stroke-width="1.2"/>';
+  s += '<text x="'+cx+'" y="'+(cy - 2)+'" text-anchor="middle" fill="#8A6410" font-size="11.5" style="font-family:var(--serif);font-weight:800;letter-spacing:.1em">天城</text>';
+  s += '<text x="'+cx+'" y="'+(cy + 9)+'" text-anchor="middle" fill="#A87A12" font-size="6.5" style="font-family:var(--mono)">AMAGI</text>';
+  return s + '</svg>';
+}
+
+function sacredItemHTML(item) {
+  var tagLabels = { shrine:"神社", nature:"自然", ruin:"遺跡", power:"聖地" };
+  return '<div class="sacred-item"><span class="sacred-tag ' + item.tag + '">' + (tagLabels[item.tag] || item.tag) + '</span>' +
+    '<div class="sacred-info"><div class="sacred-name">' + item.name + '</div><div class="sacred-place">' + item.place + '</div><div class="sacred-desc">' + item.desc + '</div></div></div>';
+}
+
+
+var ADVICE_GOGYO = {
+  "木":["立春（2月上旬）までに、やりたいことを一つ決めて、小さく始める。","覚えたこと・持っているものを誰かに教える、分ける。与えるほど木が育つ。"],
+  "火":["「今年、自分の灯を何のために使うか」を一文で書き出して、見える所に貼る。","夜は照明を落として、静かに過ごす時間を週に一度つくる。"],
+  "土":["任されたこと・頼まれたことを一つ引き受け、最後までやりきる。","食事・睡眠・掃除など、暮らしの型を整える。土台が整うほど実る年です。"],
+  "金":["手放すものを三つ決める（物・予定・付き合いのどれでも）。","磨きたいことを一つに絞り、他は思い切って減らす。"],
+  "水":["予定に余白をつくる。毎日10分、何もせず静かに考える時間をとる。","流れを止めているものを一つ流す（古い書類、溜めた連絡、言えずにいた言葉）。"]
+};
+var ADVICE_LAYER = {
+  moto:"朝、自分の名前を一音ずつ、声に出してゆっくり唱える。内側から湧く感覚を信じて決める。",
+  nami:"大切なことは言葉にして、誰かに伝える。向かう先を声に出して宣言すると縁が開く。",
+  san:"暮らしの中の具体的なもの（部屋、器、身につけるもの、土地）を整える。形が整うと縁が運ばれる。"
+};
+function adviceHTML(d) {
+  var gg = ADVICE_GOGYO[d.gogyo];
+  var sp = d.sacredList[0];
+  var items = [
+    ['五行の行い', gg[0]], ['', gg[1]],
+    ['名前の音の行い', ADVICE_LAYER[d.an.domLayer]],
+    ['方位の行い', sp ? 'あなたの' + d.mainDir + '方位の聖地「' + sp.name + '」（' + sp.place + '）を、2027年のうちに一度訪ねる。遠ければ、その方角に向かって手を合わせるだけでも構いません。' : 'あなたの' + d.mainDir + '方位に向かって、手を合わせる。'],
+    ['フトマニの行い', '第' + d.iwato.num + '首「' + d.iwato.title + '」（' + d.iwato.theme + '）：' + d.iwato.action]
+  ];
+  var h = '<div class="r-sec advice"><p class="r-sec-label">ADVICE · 2027</p><p class="r-sec-title">今年の運命を開くための行い<span class="basis l3">L3 独自解釈</span></p><div class="r-sec-body">';
+  h += '<p class="adv-lead">' + d.guardian.name + 'の導きは、ひとことで言うと――<b>' + { "木":"始めて、分け与える","火":"灯す理由を決める","土":"引き受けて、整える","金":"手放して、磨く","水":"余白をつくり、流す" }[d.gogyo] + '</b>こと。</p><ol class="adv-list">';
+  items.forEach(function(it) { h += '<li>' + (it[0] ? '<em>' + it[0] + '</em>' : '') + it[1] + '</li>'; });
+  h += '</ol><p class="r-note">未来を言い当てるものではなく、神話と五行から導いた「今年やってみる行い」の提案です。</p></div></div>';
+  return h;
+}
+
+var FUTOMANI = [["アヤマ","山・中心","自分の原点に帰り、閉じていた扉を内側から確かめる。","今日、自分が大切にしたい原点を一言書き出す。"],["アハラ","神々の集い・社会","ひとりで抱えず、仲間と集うことで岩戸が開く。","声をかけたい人に、集まりの誘いを一つ送る。"],["アキニ","東風・春","もう一度はじめ直す。再出発の扉が開く。","もう一度始めたいことを、5分だけ再開する。"],["アチリ","花・移ろい","変わっていくことを受け入れると、扉が開く。","手放す・変わることを一つ、受け入れる言葉にして書く。"],["アヌウ","三輪・鹿・恵み","すでにある恵みを受け取ることで扉が開く。","すでに受け取っている恵みを三つ書き出す。"],["アムク","高い望み","理想と現実の間に橋をかけると扉が開く。","理想と現実の間に、今日できる小さな橋を一つかける。"],["アエテ","冬・務め","寒い時期の地道な努力が、扉の鍵になる。","寒い・つらい時期でも続けていることを一つ数える。"],["アネセ","事代主・釣り・禊","静けさの中で心身を整えると、答えが見える。","静かな時間を10分とり、深呼吸して心身を整える。"],["アコケ","車の巡り","停滞を、巡りの一部として転換する。","止まっていることを一つ、別のやり方で動かしてみる。"],["アオレ","言葉・戒め","自分の言葉を省みることで扉が開く。","最近の自分の言葉を振り返り、一つ言い直す。"],["アヨロ","星・喜び","足りているものに気づくと、安定の扉が開く。","足りているものに気づき、「ありがとう」を声に出す。"],["アソノ","男女・楽しみ","人との結びつきと、楽しむことが扉を開く。","人と会う・楽しむ時間を一つ予定に入れる。"],["アユン","柊・山","境界を決め、守るものを定めると扉が開く。","守りたいものを一つ決め、境界線（時間・場所）を引く。"],["アツル","位・技の継承","手渡し、譲ることで次の扉が開く。","教えられることを一つ、誰かに手渡す。"],["アヰサ","君臣・親子・宝","受け継がれてきたものを、あらためて見つめる。","家や家族に伝わるものを一つ見直す。"],["アナワ","男女の仲・強弱","強さと柔らかさの調和が扉を開く。","強く出る所と、ゆるめる所を一つずつ決める。"],["イヤマ","謙虚","高く伸びる木ほど風を受ける。","人の助言を一つ聞く。"],["イハラ","育成","種を育てるように未来を育てよう。","続けたい習慣を一つ始める。"],["イキニ","対立","争いの風が強いときは舟をつなごう。","結論を急がず双方の話を聞く。"],["イチリ","調停","境界を争うより調和を探そう。","共通の目的を書き出す。"],["イヌウ","節度","華やかな衣にもほころびは生じる。","生活の無駄を一つ見直す。"],["イムク","過熱","熱意には静かな歯止めも必要だ。","予定に休息を入れる。"],["イエテ","技の熟成","時間をかけて技を磨けば味が出る。","得意な技を練習する。"],["イネセ","役割","任せることと見守ることを両立しよう。","分担を確認する。"],["イコケ","怒り","怒りを育てず別の力に変えよう。","感情を書き出して整理する。"],["イオレ","猿田彦・勇気","恐れに向き合う道を探そう。","苦手なことを小さく試す。"],["イヨロ","再起","弱さの中にも新しい力は育つ。","中断したことを一つ再開する。"],["イソノ","柔軟","風に揺れる枝のようにしなやかに。","相手の提案を検討する。"],["イユン","嫉妬","人の花を折らず自分の花を育てよう。","比較をやめ自分の目標を記す。"],["イツル","執着","過ぎたことに心を縛られないように。","手放したい思いを整理する。"],["イヰサ","助言・音楽","柔らかな言葉は心を動かす。","穏やかに意見を伝える。"],["イナワ","仲介","言葉を交わせば隔たりは縮まる。","連絡を取り直す。"],["フヤマ","準備","飛び立つ前に足元を確かめよう。","計画の不足を確認する。"],["フハラ","開拓","恵みを分ければ土地は豊かになる。","知識や道具を分かち合う。"],["フキニ","公平","争いには双方の理がある。","異なる立場から考える。"],["フチリ","分配","蓄えるだけでなく巡らせよう。","使わない物を譲る。"],["フヌウ","修復","ほころびは早いうちに繕おう。","小さな不具合を直す。"],["フムク","倹約","華やかさより暮らしの土台を守ろう。","支出を見直す。"],["フエテ","責任","得たものの陰にある負担を見よう。","周囲への影響を確認する。"],["フネセ","誠実","見えないところでも正しくあろう。","約束や記録を確認する。"],["フコケ","先人の知恵","新しい道にも古い知恵は役立つ。","経験者に相談する。"],["フオレ","慎重","薄氷を踏むような時は歩幅を小さく。","危険や無理を点検する。"],["フヨロ","継承","育てた仕事を次の人へ渡そう。","手順を記録する。"],["フソノ","大国主・養蚕","育てたものを丁寧に形にしよう。","手仕事を楽しむ。"],["フユン","保食神・守り","日々の糧を守る工夫をしよう。","食材を無駄なく使う。"],["フツル","引き際","役割を終えることも次への準備だ。","終えるべき仕事を整理する。"],["フヰサ","鍛錬","硬い金属も鍛え方で姿を変える。","指摘を改善に生かす。"],["フナワ","和解","まっすぐな心で人を結ぼう。","誤解を一つ解く。"],["ヘヤマ","待つ力","松の種にも育つ時がある。","長期目標を見直す。"],["ヘハラ","種・始まり","新しい営みには小さな種がいる。","最初の一歩を決める。"],["ヘキニ","縁・良材","思いがけない縁にも耳を傾けよう。","新しい提案を聞く。"],["ヘチリ","偏り","一つの思いに偏ると枝が折れる。","別の視点を取り入れる。"],["ヘヌウ","責務","任された役割を丁寧に果たそう。","担当を明確にする。"],["ヘムク","鏡・矛・玉","鏡のように自分の心を見つめよう。","判断の理由を振り返る。"],["ヘエテ","過剰","水もあふれれば田を傷める。","やり過ぎていることを減らす。"],["ヘネセ","休息","力が滞るときは暮らしを整えよう。","睡眠時間を確保する。"],["ヘコケ","大己貴・試行","変化には丁寧な手順が必要だ。","作業手順を点検する。"],["ヘオレ","節制","欲に流されず大切な関係を守ろう。","優先順位を確認する。"],["ヘヨロ","苦労と実り","苦い経験にも学びの種がある。","経験から得たことを記す。"],["ヘソノ","潤い","乾いた園に雨を届けるように支えよう。","困っている人に声をかける。"],["ヘユン","欲の節度","放った矢は戻らない。","大きな決断の前に確認する。"],["ヘツル","大己貴・鈴","熱くなった心を静めよう。","静かな時間を取る。"],["ヘヰサ","謙遜","飾りよりも中身を大切にしよう。","見栄による出費を控える。"],["ヘナワ","事代主・釣り","相手に合った働きかけを選ぼう。","伝え方を工夫する。"],["モヤマ","住吉・道","砂の数ほど学びの道は広がる。","学びたいことを一つ調べる。"],["モハラ","源流","源を整えれば流れも整う。","問題の原因を探る。"],["モキニ","原点","変える前に受け継いだ知恵を確かめよう。","昔の記録を読む。"],["モチリ","次世代","花が散る前に種を残そう。","経験を誰かに伝える。"],["モヌウ","身の丈","飾り過ぎず自分に合う姿を選ぼう。","持ち物を整理する。"],["モムク","目的","山頂を目指す理由を忘れないように。","目標の意味を再確認する。"],["モエテ","親・星","受け継いだ恵みに目を向けよう。","感謝を言葉にする。"],["モネセ","大己貴・稲・酒","実りには育つ時間が必要だ。","成果を急がず作業を続ける。"],["モコケ","恩","受けた恩を忘れないように。","助けてくれた人に礼を伝える。"],["モオレ","慎み","人の悪口より自分の行いを整えよう。","不要な噂から離れる。"],["モヨロ","鏡・配慮","一人の曇りにも目を向けよう。","取り残された人がいないか考える。"],["モソノ","保食神・田","暮らしの糧を育てる仕事を大切に。","食事や家事を丁寧にする。"],["モユン","弓・琴","争う力を調和の力に変えよう。","音楽や創作を楽しむ。"],["モツル","終わりと始まり","終わった季節を追わず次の春を待とう。","新しい計画を立てる。"],["モヰサ","諫め","危うさに気づいたら進路を改めよう。","信頼できる人に相談する。"],["モナワ","祖先・継承","昔の知恵を今の暮らしにつなごう。","家族や地域の歴史を調べる。"],["ヲヤマ","正直","偽らない言葉が道を整える。","率直に気持ちを伝える。"],["ヲハラ","平和","剣を収めて不足を補おう。","対立より解決策を選ぶ。"],["ヲキニ","公平な判断","立場の高さで正しさを決めない。","少数意見を聞く。"],["ヲチリ","争いの収束","火が広がる前に争いを鎮めよう。","冷静に話す時間を設ける。"],["ヲヌウ","繕い","小さなほころびを見逃さない。","共同作業の問題を確認する。"],["ヲムク","鏡と剣","優しさと規律をともに持とう。","判断基準を明確にする。"],["ヲエテ","育む徳","思いやりは信頼を育てる。","相手に必要な支援を聞く。"],["ヲネセ","主体性","任せきりにせず自分の目も持とう。","重要なことを自分で確認する。"],["ヲコケ","方向転換","迷った道は選び直してよい。","今の方法を再検討する。"],["ヲオレ","鏡・点検","曇った鏡を磨くように心を整えよう。","思い込みを点検する。"],["ヲヨロ","心と行い","心のあり方は日々の行いに表れる。","小さな親切をする。"],["ヲソノ","資源","限られた恵みを大切に使おう。","食品や資源の無駄を減らす。"],["ヲユン","調和","力で押さえるより調和を育てよう。","対話の機会を作る。"],["ヲツル","緩和","厳し過ぎる決まりは見直そう。","不要な制約を一つ減らす。"],["ヲヰサ","速度","急ぐほど道の障害を見落とす。","予定に余裕を持たせる。"],["ヲナワ","猿田彦・道案内","道を示す者こそ謙虚であろう。","誰かの道案内をする。"],["スヤマ","山神・森","森を育てることは未来を育てること。","身近な自然を大切にする。"],["スハラ","寛容","ゆとりのある心が安心を育てる。","人の失敗に寛容になる。"],["スキニ","役割分担","異なる実りには異なる役目がある。","互いの得意分野を生かす。"],["スチリ","静けさ","揺らぐときこそ足元を整えよう。","防災用品を点検する。"],["スヌウ","祈り・生命","命を敬う心を日々の行いに移そう。","生き物や自然に配慮する。"],["スムク","奢り","一時の華やかさに流されないように。","生活の基盤を見直す。"],["スエテ","火・交流","小さな火を守り交流を育てよう。","人と知恵を交換する。"],["スネセ","習慣","大切にしていた営みを思い出そう。","忘れていた習慣を再開する。"],["スコケ","住まい","環境を変える前に原点を確かめよう。","住まいを整える。"],["スオレ","清め","乱れに気づいたら改めればよい。","身近な場所を掃除する。"],["スヨロ","祝祭","節目を喜び次の力にしよう。","小さな達成を祝う。"],["スソノ","桃・長寿","受け取った恵みを分け合おう。","季節の食べ物を楽しむ。"],["スユン","守り","不安に備える工夫を持とう。","安心のための準備をする。"],["スツル","冬から春","寒さの先には次の季節がある。","無理せず続けられる計画を作る。"],["スヰサ","山木・柱","自然の恵みを敬い使おう。","長く使える物を選ぶ。"],["スナワ","太陽・星","大きな巡りの中で自分の道を考えよう。","夜空を眺め目標を思い出す。"],["シヤマ","食・祭り","実りを支える日々の営みに感謝しよう。","食事を丁寧に味わう。"],["シハラ","月・慈しみ","静かな慈しみが暮らしの礎になる。","身近な人を気遣う。"],["シキニ","公正","争いの中でも公平さを失わない。","事実と意見を分ける。"],["シチリ","大物主・噂","噂に流されず信頼を守ろう。","情報の出所を確かめる。"],["シヌウ","供え物・多様性","異なる恵みを合わせて豊かさを作ろう。","多様な意見を取り入れる。"],["シムク","光・忍耐","長い時間の先に光が見えることもある。","小さな進歩を記録する。"],["シエテ","海宮・釣り","失ったつながりを結び直そう。","疎遠な人に無理なく連絡する。"],["シネセ","月の欠け","心が曇る日は無理をしない。","休息と相談の時間を作る。"],["シコケ","変化","変わり目には丁寧に備えよう。","変化に伴う課題を整理する。"],["シオレ","日月","光と影の両方を見つめよう。","自分の判断を振り返る。"],["シヨロ","祖先・祭祀","亡き人の記憶を大切にしよう。","思い出を記録する。"],["シソノ","月・農耕","実りを支える働きに感謝しよう。","生産者や支える人に感謝する。"],["シユン","弓・備え","新しい場所には安心できる備えを。","生活環境の安全を確認する。"],["シツル","月の満ち欠け","小さな積み重ねが満月へ向かう。","毎日できることを一つ続ける。"],["シヰサ","諫め・夫婦","親しい人の忠告にも耳を傾けよう。","反論する前に話を聞く。"],["シナワ","注連縄・境界","大切なものを守る境界を整えよう。","自分の時間と空間を確保する。"]];
+
+// フトマニ128首：歌名は 天並神8音(ア・イ・フ・ヘ・モ・ヲ・ス・シ)×三十二神16組。引き方は名前の音の合計と生まれ年から決める（同じ入力なら同じ首）
+function drawFutomani(sum, year) {
+  var idx = (sum * 37 + year * 11) % 128;
+  var f = FUTOMANI[idx];
+  return { num: idx + 1, title: f[0], theme: f[1], voice: f[2], action: f[3] };
+}
+
+// ━━ 結果HTML組み立て ━━
+function buildResultHTML(d) {
+  var layerName = LAYER_NAMES[d.mainLayer];
+  var an = d.an;
+  var chips = d.sounds.map(function(s, i) {
+    return '<div class="chip' + (i === 0 ? ' first' : '') + '"><b>' + s + '</b><span>' + (SOUND_MEANINGS[s] || '') + '</span></div>';
+  }).join('');
+
+  var total = d.sounds.length || 1;
+  var pct = function(k) { return (an.layerCount[k] * 100 / total).toFixed(1); };
+
+  var landRows = '';
+  if (d.placeVal) {
+    landRows = d.geoResult
+      ? '<div class="land-row"><span class="land-kind">いま住む地</span><span class="land-name">' + esc(d.placeVal) + '</span><span class="land-deg">' + d.placeDeg.toFixed(1) + '°</span><span class="land-dir">' + d.placeDir + '</span></div>'
+      : '<div class="land-row"><span class="land-kind">いま住む地</span><span class="land-name">' + esc(d.placeVal) + '</span><span class="land-miss">位置を特定できませんでした（名前の入口の音の方位を使用）</span></div>';
+  }
+
+  var why = d.geoResult
+    ? 'いま住む地は天城から見て<b>' + d.placeDir + '方位（' + d.placeDeg.toFixed(1) + '°）</b>。この方位が主軸です。' + (d.geoResult.approx ? '（' + (d.geoResult.net ? '位置検索サービスに接続できなかったため' : '市区町村が検索で見つからなかったため') + '、' + d.geoResult.pref + 'の代表点で計算しています）' : '')
+    : (d.placeVal ? '「' + esc(d.placeVal) + '」の位置を特定できなかったため、' : '土地の入力がないため、') + '名前の入口の音「' + d.entry + '」の方位<b>' + d.entryDir + '</b>を主軸にしました。';
+  var matchTxt = (d.geoResult && d.entryDir === d.mainDir)
+    ? '名前の入口の音「' + d.entry + '」も同じ' + d.mainDir + '方位を指しています。名前と土地が同じ神を示す、はっきりした重なりです。'
+    : '名前の入口の音「' + d.entry + '」は' + d.entryDir + '方位を指しています。';
+
+  // つながる神々
+  var kamiRows = '<div class="kami-row"><span class="kami-role">主となる神様</span><span class="kami-name">' + d.guardian.name + '<small>' + d.guardian.reading + '</small></span><span class="kami-dir">' + d.mainDir + '・' + layerName.replace(/（.*/, '') + '</span></div>';
+  d.related.forEach(function(r, i) {
+    kamiRows += '<div class="kami-row"><span class="kami-role">' + (i === 0 ? '関係の深い神様' : '補助的に現れる神様') + '</span><span class="kami-name">' + r.k.name + '<small>名前の音「' + r.sounds.join('・') + '」が指す方位の神</small></span><span class="kami-dir">' + r.dir + '・' + layerName.replace(/（.*/, '') + '</span></div>';
+  });
+
+  var rel = REL_2027[d.gogyo];
+  var y27 = '<div class="year2027"><div class="year2027-header"><span class="year2027-label">2027</span><span class="year2027-title">神々の動きと、あなたの五行</span></div>' +
+    '<div class="year2027-body">2027年は丁未（ひのとひつじ）。陰の火、暗がりを照らす灯の年です。</div>' +
+    '<div class="y-rel"><b>' + d.kan + '（' + d.gogyo + '）の年生まれ × 2027年の火：' + rel.t + '</b><span class="basis l3">L3 独自解釈</span><br><span style="font-family:var(--sans);font-size:.85rem">' + rel.d + '</span></div>';
+  if (d.related2027.length) {
+    d.related2027.forEach(function(r) {
+      y27 += '<div class="year2027-kami"><div class="year2027-kami-label">' + r.reason + '</div><div class="year2027-match"><b>' + r.name + '</b> — ' + r.desc + '</div></div>';
+    });
+  } else {
+    y27 += '<div class="year2027-body" style="margin-top:1rem">2027年に特に動く方位は S（瀬織津姫）・WSW（事代主）・ENE（ニギハヤヒ）。あなたの方位（' + d.mainDir + '）からそれらへ向かう巡礼も、ひとつの選択です。</div>';
+  }
+  y27 += '</div>';
+
+  var sacred = d.sacredList.length
+    ? '<div class="sacred-sec"><div class="sacred-title-bar"><span class="sacred-label">SACRED SITES</span><span class="sacred-title">' + d.mainDir + '方位のお勧め聖地</span></div>' + d.sacredList.map(sacredItemHTML).join('') + '</div>'
+    : '';
+
+  var h = '';
+  // 音霊
+  h += '<div class="r-sec"><p class="r-sec-label">01 — OTODAMA</p><p class="r-sec-title">あなたの名前の音霊<span class="basis l1">L1 文献の四十八音</span></p>';
+  h += '<div class="ring-stage">' + ringSVG(d.sounds, d.sounds, false) + '</div>';
+  h += '<div class="chips">' + chips + '</div>';
+  h += '<div class="r-sec-body" style="padding-top:0"><p class="r-note" style="margin-top:0">金色の線は、名前の音がたどる順番です。内側から、天元神（魂）8音・天並神（言葉）8音・三十二神（容姿・生命）32音。意味はカタカムナ等の音霊解釈による象徴です。</p></div></div>';
+
+  // 守護神
+  h += '<p class="reveal-lead">— ' + d.mainDir + '方位 × ' + layerName + ' —</p>';
+  h += '<div class="guardian"><p class="guardian-label">YOUR GUARDIAN KAMI</p><h2 class="guardian-name">' + d.guardian.name + '</h2><p class="guardian-reading">' + d.guardian.reading + '</p><p class="guardian-source">典拠：' + d.guardian.source + '</p><p class="guardian-tagline">' + d.guardian.tagline + '</p>';
+  h += '<div class="guardian-meta"><span class="g-chip">方位 ' + d.mainDir + '</span><span class="g-chip">層 ' + layerName + '</span><span class="g-chip">五行 ' + d.gogyo + '</span></div></div>';
+
+  // なぜ
+  h += '<div class="r-sec"><p class="r-sec-label">02 — WHY</p><p class="r-sec-title">なぜ、この神様なのか<span class="basis l3">L3 天城モデル</span></p><div class="r-sec-body">';
+  h += why + '<br>' + d.kan + d.eto + '（' + d.kan + '）年の五行は<b>' + d.gogyo + '</b>で、<b>' + layerName + '</b>の層にあたります。' + LAYER_DESC[d.mainLayer] + '<br><br>' + matchTxt + '<br><br>' + d.guardian.detail;
+  h += '<p class="r-note">「この神の生まれ変わり」「この神の子孫」と断定するものではありません。名前・生まれ年・土地が重なる象徴的なご縁を読む占いです。</p></div></div>';
+
+  // 音の読み
+  h += '<div class="r-sec"><p class="r-sec-label">03 — NAME</p><p class="r-sec-title">名前の音の読み</p><table class="attr">';
+  h += '<tr><th>入口の音</th><td>「' + d.entry + '」— ' + (SOUND_MEANINGS[d.entry] || '') + '。方位は<span class="v-mono">' + d.entryDir + '</span>。</td></tr>';
+  h += '<tr><th>音の流れ</th><td>' + d.sounds.join('・') + '（' + d.sounds.length + '音）</td></tr>';
+  h += '<tr><th>音の層</th><td><div class="bar"><i class="b-moto" style="width:' + pct('moto') + '%"></i><i class="b-nami" style="width:' + pct('nami') + '%"></i><i class="b-san" style="width:' + pct('san') + '%"></i></div>' +
+       '<div class="legend"><em>■ 魂 ' + an.layerCount.moto + '</em><em>■ 言葉 ' + an.layerCount.nami + '</em><em>■ 容姿・生命 ' + an.layerCount.san + '</em></div>' +
+       '<div style="margin-top:.4rem">' + LAYER_TEXT[an.domLayer] + '</div></td></tr>';
+  h += '<tr><th>繰り返す音</th><td>' + (an.repeats.length ? an.repeats.map(function(s){ return '「' + s + '」×' + an.soundCount[s]; }).join('、') + '。繰り返される音は、その働きが強く出る印です。' : '繰り返される音はありません。一音ずつが異なる働きを担う名前です。') + '</td></tr>';
+  h += '<tr><th>数霊の合計</th><td><span class="v-mono">' + an.sum + '</span>（あいうえお順の通し番号1〜48の合計）<span class="basis l3">L3 独自計算</span></td></tr>';
+  h += '</table></div>';
+
+  // つながる神々
+  h += '<div class="r-sec"><p class="r-sec-label">04 — CONNECTION</p><p class="r-sec-title">つながる神々</p><div class="kami-list">' + kamiRows + '</div></div>';
+
+  // 土地
+  h += '<div class="r-sec"><p class="r-sec-label">05 — LAND</p><p class="r-sec-title">土地との縁</p><div class="land-dial">' + landDialSVG(d.mainDir, d.placeDir, d.placeDeg, d.related.map(function(r){ return r.dir; })) + '</div><div class="dial-legend"><span><i style="background:#E0A92A"></i>主となる方位（' + d.mainDir + '）</span>' + (d.related.length ? '<span><i style="background:#5FB3BF"></i>名前の音が指す方位</span>' : '') + (d.placeDir ? '<span><i style="background:repeating-linear-gradient(90deg,#C99A2E 0 3px,transparent 3px 6px)"></i>いま住む地の実方位</span>' : '') + '</div>';
+  if (landRows) h += '<div class="land-rows">' + landRows + '</div>';
+  else h += '<div class="r-sec-body">土地の入力がないため、名前の入口の音の方位（' + d.entryDir + '）を使っています。</div>';
+  h += '</div>';
+
+  var iw = d.iwato;
+  h += '<div class="god-voice"><p class="god-voice-label">神 か ら の こ と ば — FUTOMANI</p>';
+  h += '<p class="fm-num">フトマニ　第' + iw.num + '首 / 128</p><p class="iwato-song">' + iw.title + '</p>';
+  h += '<p class="iwato-theme">主題：' + iw.theme + '</p><p class="god-voice-text">' + iw.voice + '</p>';
+  h += '<p class="fm-action"><em>岩戸を開く行い</em>' + iw.action + '</p>';
+  h += '<p class="r-note">あなたの名前の音と生まれ年から、128首の中の一首を決めています（同じ入力なら同じ首）。言葉と行いは、フトマニの歌に着想を得た<b>独自の暫定解釈</b>で、歌の現代語訳ではありません。原文は<a href="https://ja.wikisource.org/wiki/%E3%83%95%E3%83%88%E3%83%9E%E3%83%8B" target="_blank" rel="noopener" style="color:var(--gold)">Wikisource「フトマニ」</a>で読めます。</p></div>';
+
+  h += y27 + sacred;
+
+  h += '<div class="cta"><p class="cta-title">なぜこの神様が、あなたなのか。</p><p class="cta-desc">無料鑑定はここまでです。神様の系譜と神話、関係する神々、あなたの土地に実際に残る神社や伝承まで、さらに深く読む個別鑑定もご用意しています。</p><a href="https://coconala.com/services/4130557" class="btn-cta" target="_blank" rel="noopener">詳しい鑑定を依頼する</a><p class="cta-sub"><a href="amagi-48-shin.html">四十八神の全体像を読む →</a></p></div>';
+  h += '<button class="reset-btn" id="resetBtn">もう一度ひらく</button>';
+  return h;
+}
+
+// ━━ 鑑定本体（DOMなし・同じ入力なら同じ結果） ━━
+function computeReading(sounds, year, geo) {
+  var an = analyzeSounds(sounds);
+  var entry = sounds[0], entryDir = SOUND_DIR[entry];
+  var gg = yearToGogyo(year);
+  var mainLayer = GOGYO_LAYER[gg.gogyo];
+  var placeDeg, placeDir, mainDir = entryDir;
+  if (geo) { placeDeg = bearing(geo.lat, geo.lon); placeDir = degToDir(placeDeg); mainDir = placeDir; }
+  var related = an.dirs.filter(function(x){ return x !== mainDir; }).slice(0, 2).map(function(dir) {
+    return { dir: dir, k: KAMI_DATA[dir][mainLayer], sounds: sounds.filter(function(s){ return SOUND_DIR[s] === dir; }).filter(function(s, i, a){ return a.indexOf(s) === i; }) };
+  });
+  return {
+    sounds: sounds, an: an, entry: entry, entryDir: entryDir,
+    kan: gg.kan, eto: gg.eto, gogyo: gg.gogyo, mainLayer: mainLayer,
+    placeDeg: placeDeg, placeDir: placeDir, mainDir: mainDir,
+    guardian: KAMI_DATA[mainDir][mainLayer], related: related,
+    related2027: calc2027(mainDir, mainLayer),
+    sacredList: (SACRED_PLACES[mainDir] && SACRED_PLACES[mainDir][mainLayer]) || [],
+    iwato: drawFutomani(an.sum, year)
+  };
+}
+
+// ━━ メイン処理 ━━
+async function startReading() {
+  var nameVal = document.getElementById('nameInput').value.trim();
+  var yearVal = parseInt(document.getElementById('byear').value, 10);
+  var placeVal = document.getElementById('placeInput').value.trim();
+  var errEl = document.getElementById('errMsg');
+  var parsed = parseSounds(nameVal);
+
+  if (!nameVal || parsed.sounds.length === 0) { errEl.textContent = "お名前をひらがなで入力してください。"; errEl.classList.add('on'); return; }
+  if (parsed.invalid.length) { errEl.textContent = "「" + parsed.invalid.join('') + "」は読めません。ひらがな（またはカタカナ）で入力してください。"; errEl.classList.add('on'); return; }
+  if (!yearVal || yearVal < 1900 || yearVal > 2020) { errEl.textContent = "生まれ年を選んでください。"; errEl.classList.add('on'); return; }
+  errEl.classList.remove('on');
+
+  document.getElementById('formCard').style.display = 'none';
+  document.getElementById('loading').classList.add('on');
+  var resultEl = document.getElementById('result');
+  resultEl.classList.remove('on'); resultEl.innerHTML = '';
+
+  var geo = placeVal ? await geocode(placeVal) : null;
+  var d = computeReading(parsed.sounds, yearVal, geo);
+  d.placeVal = placeVal; d.geoResult = geo;
+
+  document.getElementById('loading').classList.remove('on');
+  resultEl.innerHTML = buildResultHTML(d);
+  resultEl.classList.add('on');
+  document.getElementById('resetBtn').addEventListener('click', function() {
+    resultEl.classList.remove('on'); resultEl.innerHTML = '';
+    document.getElementById('formCard').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+document.getElementById('invokeBtn').addEventListener('click', startReading);
+
+</script>
+<p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-09f</p>
+</body>
+</html>

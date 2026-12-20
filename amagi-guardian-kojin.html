@@ -258,7 +258,7 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 
     <div class="field">
       <label class="field-label">土地</label>
-      <p class="field-desc">いま住んでいる地（都道府県＋市区町村）。省略可。入れると、その土地の天城からの方位で守護神が決まります。</p>
+      <p class="field-desc">いま住んでいる地（都道府県＋市区町村）。省略可。入れると、その土地の天城からの方位で守護神が決まります。<br>※位置を調べるため、入力した地名のみ外部の地名検索サービスに送信されます（名前・生年月日は送信・保存されません）。</p>
       <div class="place-group">
         <div class="place-group-title">いま住んでいる地<span class="p-sub">今ともに動く神</span></div>
         <input type="text" id="placeInput" placeholder="例：千葉県習志野市" autocomplete="off">
@@ -928,7 +928,7 @@ function buildResultHTML(d) {
   h += '<div class="r-sec"><p class="r-sec-label">01 — OTODAMA</p><p class="r-sec-title">あなたの名前の音霊<span class="basis l1">L1 文献の四十八音</span></p>';
   h += '<div class="ring-stage">' + ringSVG(d.sounds, d.sounds, false) + '</div>';
   h += '<div class="chips">' + chips + '</div>';
-  h += '<div class="r-sec-body" style="padding-top:0"><p class="r-note" style="margin-top:0">金色の線は、名前の音がたどる順番です。内側から、天元神（魂）8音・天並神（言葉）8音・三十二神（容姿・生命）32音。意味はカタカムナ等の音霊解釈による象徴です。</p></div></div>';
+  h += '<div class="r-sec-body" style="padding-top:0"><p class="r-note" style="margin-top:0">金色の線は、名前の音がたどる順番です。内側から、天元神8音・天並神8音・三十二神32音の三層です。各音の意味づけは、岩戸開き占い独自の象徴的な読み解きです。</p></div></div>';
 
   // 守護神
   h += '<p class="reveal-lead">— ' + d.mainDir + '方位 × ' + layerName + ' —</p>';
@@ -945,7 +945,7 @@ function buildResultHTML(d) {
   h += '<tr><th>入口の音</th><td>「' + d.entry + '」— ' + (SOUND_MEANINGS[d.entry] || '') + '。方位は<span class="v-mono">' + d.entryDir + '</span>。</td></tr>';
   h += '<tr><th>音の流れ</th><td>' + d.sounds.join('・') + '（' + d.sounds.length + '音）</td></tr>';
   h += '<tr><th>音の層</th><td><div class="bar"><i class="b-moto" style="width:' + pct('moto') + '%"></i><i class="b-nami" style="width:' + pct('nami') + '%"></i><i class="b-san" style="width:' + pct('san') + '%"></i></div>' +
-       '<div class="legend"><em>■ 魂 ' + an.layerCount.moto + '</em><em>■ 言葉 ' + an.layerCount.nami + '</em><em>■ 容姿・生命 ' + an.layerCount.san + '</em></div>' +
+       '<div class="legend"><em>■ 魂 ' + an.layerCount.moto + '</em><em>■ 天並神 ' + an.layerCount.nami + '</em><em>■ 三十二神 ' + an.layerCount.san + '</em></div>' +
        '<div style="margin-top:.4rem">' + LAYER_TEXT[an.domLayer] + '</div></td></tr>';
   h += '<tr><th>繰り返す音</th><td>' + (an.repeats.length ? an.repeats.map(function(s){ return '「' + s + '」×' + an.soundCount[s]; }).join('、') + '。繰り返される音は、その働きが強く出る印です。' : '繰り返される音はありません。一音ずつが異なる働きを担う名前です。') + '</td></tr>';
   h += '<tr><th>数霊の合計</th><td><span class="v-mono">' + an.sum + '</span>（あいうえお順の通し番号1〜48の合計）<span class="basis l3">L3 独自計算</span></td></tr>';
@@ -1032,6 +1032,6 @@ async function startReading() {
 document.getElementById('invokeBtn').addEventListener('click', startReading);
 
 </script>
-<p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-09f</p>
+<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-09g</p>
 </body>
 </html>
