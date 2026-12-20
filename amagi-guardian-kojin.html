@@ -216,7 +216,7 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 .reset-btn{display:block;width:fit-content;margin:1.8rem auto 0;padding:.65rem 2.4rem;background:transparent;border:1px solid var(--line2);border-radius:4px;color:var(--dim);font-family:var(--serif);font-size:.85rem;letter-spacing:.35em;cursor:pointer;transition:all .2s}
 .reset-btn:hover{border-color:var(--gold2);color:var(--gold)}
 
-.print-cover{display:none}
+.print-cover,.print-close{display:none}
 .pdf-btn{display:block;margin:1.2rem auto 0;padding:.9rem 1.6rem;border:1px solid var(--gold);background:#fff;color:var(--gold);border-radius:8px;font-family:inherit;font-size:.95rem;letter-spacing:.12em;cursor:pointer}
 @media print{
   @page{size:A4;margin:14mm}
@@ -228,6 +228,10 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
   .print-cover .pc-meta{font-size:.9rem;color:#555;line-height:1.9}
   .result{display:block !important;max-width:none !important;padding:0 !important}
   .r-sec{break-inside:avoid;box-shadow:none}
+  .print-close{display:block;break-before:page;border:1px solid #C9A85A;border-radius:8px;padding:1.4rem 1.6rem;margin-top:1rem;line-height:1.9;color:#1B2540}
+  .print-close h3{text-align:center;font-size:1.15rem;margin:0 0 .8rem;letter-spacing:.12em}
+  .print-close p{font-size:.9rem;margin:.4rem 0}
+  .print-close .pc-note{font-size:.75rem;color:#666;margin-top:1rem}
 }
 </style>
 </head>
@@ -1036,7 +1040,12 @@ async function startReading() {
   document.getElementById('loading').classList.remove('on');
   var now = new Date();
   var cover = '<div class="print-cover"><p class="pc-en">IWATO-HIRAKI REPORT 2027</p><p class="pc-title">岩戸開き占い　鑑定レポート</p><p class="pc-meta">お名前：' + esc(nameVal) + '　／　生まれ年：' + yearVal + '年' + (placeVal ? '　／　いま住む地：' + esc(placeVal) : '') + '<br>作成日：' + now.getFullYear() + '年' + (now.getMonth()+1) + '月' + now.getDate() + '日</p></div>';
-  resultEl.innerHTML = cover + buildResultHTML(d);
+  var closing = '<div class="print-close"><h3>2027年、ひらく岩戸のまとめ</h3>' +
+    '<p>守護神：<b>' + esc(d.guardian.name || '') + '</b></p>' +
+    '<p>神からのことば（フトマニ第' + d.iwato.num + '首「' + esc(d.iwato.title) + '」）：' + esc(d.iwato.voice) + '</p>' +
+    '<p>今年の行い：<b>' + esc(d.iwato.action) + '</b></p>' +
+    '<p class="pc-note">この鑑定は、ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。<br>ご購入ありがとうございます。この一年が、あなたらしく開かれますように。</p></div>';
+  resultEl.innerHTML = cover + buildResultHTML(d) + closing;
   resultEl.classList.add('on');
   document.getElementById('pdfBtn').addEventListener('click', function() { window.print(); });
   document.getElementById('resetBtn').addEventListener('click', function() {
@@ -1050,6 +1059,6 @@ async function startReading() {
 document.getElementById('invokeBtn').addEventListener('click', startReading);
 
 </script>
-<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-20b</p>
+<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-20c</p>
 </body>
 </html>
