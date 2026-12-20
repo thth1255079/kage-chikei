@@ -920,7 +920,7 @@ function buildResultHTML(d) {
   y27 += '</div>';
 
   var sacred = d.sacredList.length
-    ? '<div class="sacred-sec"><div class="sacred-title-bar"><span class="sacred-label">SACRED SITES</span><span class="sacred-title">' + d.mainDir + '方位のお勧め聖地</span></div>' + d.sacredList.map(sacredItemHTML).join('') + '</div>'
+    ? '<div class="sacred-sec"><div class="sacred-title-bar"><span class="sacred-label">SACRED SITES</span><span class="sacred-title">' + d.mainDir + '方位のお勧め聖地</span></div><p class="r-note" style="margin:.2rem 0 .6rem">この方位・層にちなんで選んだ、岩戸開き占い独自の聖地案内です。由緒やご参拝の案内は、各社寺の公式情報でご確認ください。</p>' + d.sacredList.map(sacredItemHTML).join('') + '</div>'
     : '';
 
   var h = '';
@@ -969,7 +969,7 @@ function buildResultHTML(d) {
 
   h += y27 + sacred;
 
-  h += '<div class="cta"><p class="cta-title">なぜこの神様が、あなたなのか。</p><p class="cta-desc">無料鑑定はここまでです。神様の系譜と神話、関係する神々、あなたの土地に実際に残る神社や伝承まで、さらに深く読む個別鑑定もご用意しています。</p><a href="https://coconala.com/services/4130557" class="btn-cta" target="_blank" rel="noopener">詳しい鑑定を依頼する</a><p class="cta-sub"><a href="amagi-48-shin.html">四十八神の全体像を読む →</a></p></div>';
+  h += '<div class="cta"><p class="cta-title">なぜこの神様が、あなたなのか。</p><p class="cta-desc">無料鑑定はここまでです。神様の系譜と神話、関係する神々、あなたの土地に実際に残る神社や伝承まで、さらに深く読む個別鑑定もご用意しています。</p><a href="https://coconala.com/services/4130557" class="btn-cta" target="_blank" rel="noopener">詳しい鑑定を依頼する</a><p class="cta-sub"><a href="amagi-48-shin.html">四十八神の整理（天城モデル）を読む →</a></p></div>';
   h += '<button class="reset-btn" id="resetBtn">もう一度ひらく</button>';
   return h;
 }
@@ -1032,6 +1032,6 @@ async function startReading() {
 document.getElementById('invokeBtn').addEventListener('click', startReading);
 
 </script>
-<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-09g</p>
+<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-20a</p>
 </body>
 </html>
