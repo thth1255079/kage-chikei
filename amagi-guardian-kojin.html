@@ -126,6 +126,7 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 .guardian-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.6em;color:rgba(246,239,216,.5);margin-bottom:1.5rem}
 .guardian-name{font-family:var(--serif);font-weight:800;font-size:clamp(2.2rem,8vw,3.2rem);letter-spacing:.22em;line-height:1.3;margin-bottom:.6rem;color:#F3DFA0;text-shadow:0 0 22px rgba(243,223,160,.45)}
 .guardian-reading{font-size:.82rem;letter-spacing:.35em;color:rgba(246,239,216,.65);margin-bottom:.5rem}
+.guardian-note{font-size:.66rem;color:rgba(246,239,216,.5);margin:.2rem 0 1rem;letter-spacing:.06em}
 .guardian-source{font-family:var(--mono);font-size:.62rem;color:rgba(246,239,216,.4);letter-spacing:.12em;margin-bottom:1.4rem}
 .guardian-tagline{font-family:var(--serif);font-size:.95rem;line-height:2.3;color:rgba(246,239,216,.85);max-width:28em;margin:0 auto;letter-spacing:.04em}
 .guardian-meta{margin-top:1.6rem;display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap}
@@ -554,7 +555,7 @@ const KAMI_DATA = {
   "NNE":{ ten:{name:"アラハバキ",reading:"あらはばき",source:"東北古層伝承",tagline:"縄文時代から北日本を統治した、大和以前の王神です。",detail:"大和朝廷が支配する以前から東北・関東を統治していた縄文系の蛇神・製鉄神です。春日大社では「客人神」として外に追いやられ、名前すら記紀に記されませんでした。"},
         chi:{name:"縄文の巫女神",reading:"じょうもんのみこがみ",source:"縄文古層伝承",tagline:"三内丸山など縄文遺跡群に宿る、記録されなかった女神です。",detail:"縄文遺跡に宿る女神格です。大和神話に上書きされる以前の東北の祭祀の中心であり、土偶が示す「形のない母神」の具現とも言えます。"},
         umi:{name:"龍神カムイ",reading:"りゅうじんかむい",source:"アイヌ古層伝承",tagline:"カムチャッカまで続く北方龍脈に宿る、アイヌの根源神です。",detail:"アイヌの神話体系では「カムイ」は記紀的な神とは異なる自然の霊格です。北方の龍脈を司る根源的な水龍神格が三陸からカムチャッカへの方位軸に宿っています。"}},
-  "NE":{ ten:{name:"アマツミカボシ",reading:"あまつみかぼし",source:"記紀（討伐対象として記録）",tagline:"星を司る異端神。天地創造に抵抗したとして封じられました。",detail:"天地創造に最後まで抵抗した「星の神」です。記紀では討伐対象として描かれましたが、本来は星辰と宇宙の時間を司る最古の天神の一柱です。"},
+  "NE":{ ten:{name:"アマツミカボシ",reading:"あまつみかぼし",source:"日本書紀（従わない星の神として記載）",tagline:"星の神として日本書紀に名が見える、従わない神。",detail:"日本書紀には、天津甕星（別名・天香香背男）という星の神が、従わない神として登場し、のちに平定されたと記されています。この占いでは、その「星」と「従わなさ」から、自分の道を星のように静かに貫く力を読み取ります。"},
        chi:{name:"磐長姫（本来形）",reading:"いわながひめ",source:"記紀・ヲシテ文献",tagline:"醜いと返された女神。実は永続の命を司る最強の女神でした。",detail:"ニニギに「醜い」として返された磐長姫ですが、ヲシテ文献では彼女こそが「永遠の命」を司る女神とされています。"},
        umi:{name:"北方海底の龍",reading:"ほっぽうかいていのりゅう",source:"竹内文書北方記録",tagline:"アリューシャン海溝の深部に封じられた、根源龍格です。",detail:"竹内文書の北方記録には、北太平洋の海底に封じられた龍神格の記述があります。誰も気づかないところで日本列島を支え続けています。"}},
   "ENE":{ ten:{name:"天降り古層神",reading:"てんこうのこそうかみ",source:"竹内文書",tagline:"ニニギよりはるか以前に天から降りた、上書きされた神です。",detail:"竹内文書には天孫降臨よりはるか以前に「天から降りた神々」の記録があります。ニニギの物語はこの古層の降臨神話を上書きして作られたとされています。"},
@@ -581,7 +582,7 @@ const KAMI_DATA = {
   "SW":{ ten:{name:"ミジャクジ",reading:"みじゃくじ",source:"諏訪古層伝承",tagline:"タケミナカタが服従した相手。言葉以前の地球の原初意識です。",detail:"記紀では諏訪のタケミナカタが「服従した相手」として断片的に登場しますが、詳細は一切記録されていません。言語化不可能な最古の地球精霊とされています。"},
       chi:{name:"熊野の根の女神",reading:"くまののねのめがみ",source:"熊野古層伝承",tagline:"黄泉と現世の境に宿る、仏教以前の死と再生の女神です。",detail:"熊野は黄泉と現世の境界とされていますが、その本来の守護神は仏教的神格ではなく、縄文期から続く死と再生の古層女神です。"},
       umi:{name:"マ・ミ・ムの産霊神",reading:"むすびのかみ",source:"カタカムナ音霊",tagline:"間・実・産む。日本神話「むすび」の根源音霊に宿る神格です。",detail:"カタカムナでマ=間・真、ミ=実・水・見る、ム=産む・無。「間に実が宿り、産まれる」という産霊の構造そのものです。"}},
-  "WSW":{ ten:{name:"事代主",reading:"ことしろぬし",source:"記紀（国譲りで服従）",tagline:"笑いながら海に沈んだ知恵の神。実は次の時代の計略を仕込んでいました。",detail:"国譲りで「承諾した」と記紀に描かれていますが、実は地底で次の文明の計略を仕込んでいた知恵の神とされています。2027年はその計略が動き始める年とも言われます。"},
+  "WSW":{ ten:{name:"事代主",reading:"ことしろぬし",source:"記紀（国譲りで承諾）",tagline:"国譲りの場面で、父に代わって答える神。",detail:"古事記・日本書紀では、国譲りの場面で、大国主の子として天つ神の求めに答える神として描かれます。この占いでは、その場面から、迷う場で言葉を選び、流れを受け入れる力を読み取ります。"},
         chi:{name:"出雲の地母神",reading:"いずものちもしん",source:"出雲古層伝承",tagline:"国譲りで政権ごと失われた、出雲の大地に宿る女神格です。",detail:"出雲の国譲りで失われたのは男神の政権だけではありませんでした。出雲の大地に宿る女神格の祭祀権も同時に奪われたとされています。"},
         umi:{name:"メ・モ・ヤの目覚め神",reading:"めざめのかみ",source:"カタカムナ音霊",tagline:"目が覚めて、本に帰り、八方に広がる。意識覚醒の音霊神格です。",detail:"カタカムナでメ=目・女、モ=本・守る、ヤ=八・矢・弥。「目が覚めて本に帰り、八方に広がる」という意識覚醒の構造を示します。"}},
   "W":{ ten:{name:"天之御中主神（原初形）",reading:"あめのみなかぬしのかみ",source:"竹内文書・ヲシテ",tagline:"記紀冒頭に現れてすぐ消えた謎の神。宇宙の中心軸を司ります。",detail:"記紀の冒頭に「最初の神」として登場しますが、その後物語に一切関与しないという不自然な扱いを受けています。竹内文書・ヲシテ文献では宇宙の中心軸として常に働き続ける神とされています。"},
@@ -953,7 +954,7 @@ function buildResultHTML(d) {
   // 守護神
   h += '<p class="reveal-lead">— ' + d.mainDir + '方位 × ' + layerName + ' —</p>';
   if (KAMI_ART[d.guardian.name]) h += '<div class="guardian-art"><img src="' + KAMI_ART[d.guardian.name] + '" alt="' + esc(d.guardian.name) + 'のイメージ" loading="lazy"><p>※岩戸開き占いのための想像上のイメージ画です</p></div>';
-  h += '<div class="guardian"><p class="guardian-label">YOUR GUARDIAN KAMI</p><h2 class="guardian-name">' + d.guardian.name + '</h2><p class="guardian-reading">' + d.guardian.reading + '</p><p class="guardian-source">典拠：' + d.guardian.source + '</p><p class="guardian-tagline">' + d.guardian.tagline + '</p>';
+  h += '<div class="guardian"><p class="guardian-label">YOUR GUARDIAN KAMI</p><h2 class="guardian-name">' + d.guardian.name + '</h2><p class="guardian-reading">' + d.guardian.reading + '</p><p class="guardian-source">着想：' + d.guardian.source + '</p><p class="guardian-tagline">' + d.guardian.tagline + '</p><p class="guardian-note">※神様の紹介は、伝承や諸説に着想を得た岩戸開き占い独自の読み物です。</p>';
   h += '<div class="guardian-meta"><span class="g-chip">方位 ' + d.mainDir + '</span><span class="g-chip">層 ' + layerName + '</span><span class="g-chip">五行 ' + d.gogyo + '</span></div></div>';
 
   // なぜ
@@ -1062,6 +1063,6 @@ async function startReading() {
 document.getElementById('invokeBtn').addEventListener('click', startReading);
 
 </script>
-<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-21d</p>
+<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-21e</p>
 </body>
 </html>
