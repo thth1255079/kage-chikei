@@ -218,6 +218,23 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 .reset-btn:hover{border-color:var(--gold2);color:var(--gold)}
 
 .guardian-art{margin:0 0 1.2rem;text-align:center}.guardian-art img{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}.guardian-art p{font-size:.68rem;color:#8A8470;margin:.4rem 0 0}
+
+.nm-lead{font-size:.87rem;color:var(--ink2);line-height:1.9;margin:.2rem 0 .8rem}
+.nm-legend{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.72rem;color:var(--dim);margin-bottom:.4rem}
+.nm-legend i{display:inline-block;width:.9rem;height:.5rem;border-radius:2px;margin-right:.3rem;vertical-align:middle}
+.nm-svg{width:100%;height:auto;display:block}
+.nm-sum{font-size:.85rem;line-height:1.9;margin:.6rem 0}
+.nm-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:.8rem 0 .6rem}
+.nm-tab{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:6px;padding:.4rem .7rem;font-family:inherit;font-size:.8rem;cursor:pointer}
+.nm-tab.on{background:var(--gold-soft);border-color:var(--gold2);color:var(--gold);font-weight:700}
+.nm-card{display:none;border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;background:var(--card2);margin-bottom:.6rem}
+.nm-card.on{display:block}
+.nm-h{font-size:.95rem;margin:0 0 .5rem}.nm-h small{color:var(--dim);font-size:.7rem}
+.nm-t{font-size:.84rem;line-height:1.9;margin:.3rem 0;color:var(--ink2)}
+.nm-ph{display:flex;align-items:center;gap:.6rem;font-size:.8rem;margin:.3rem 0}
+.nm-ph b{width:2.4rem}.nm-ph em{font-style:normal;color:var(--dim);width:3rem}
+.nm-bar{display:inline-block;height:.5rem;border-radius:3px;background:linear-gradient(90deg,#E7CB80,#5FB3BF);max-width:60%}
+.nm-tip{font-size:.85rem;line-height:1.9;margin:.6rem 0 0;padding:.6rem .8rem;background:#fff;border-left:3px solid var(--gold2);border-radius:4px}
 .print-cover,.print-close{display:none}
 .pdf-btn{display:block;margin:1.2rem auto 0;padding:.9rem 1.6rem;border:1px solid var(--gold);background:#fff;color:var(--gold);border-radius:8px;font-family:inherit;font-size:.95rem;letter-spacing:.12em;cursor:pointer}
 @media print{
@@ -230,6 +247,9 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
   .print-cover .pc-meta{font-size:.9rem;color:#555;line-height:1.9}
   .result{display:block !important;max-width:none !important;padding:0 !important}
   .r-sec{break-inside:avoid;box-shadow:none}
+  .nami{break-inside:auto}
+  .nm-tabs{display:none}
+  .nm-card{display:block !important;break-inside:avoid}
   .print-close{display:block;break-before:page;border:1px solid #C9A85A;border-radius:8px;padding:1.4rem 1.6rem;margin-top:1rem;line-height:1.9;color:#1B2540}
   .print-close h3{text-align:center;font-size:1.15rem;margin:0 0 .8rem;letter-spacing:.12em}
   .print-close p{font-size:.9rem;margin:.4rem 0}
@@ -989,12 +1009,127 @@ function buildResultHTML(d) {
   h += '<p class="fm-action"><em>岩戸を開く行い</em>' + iw.action + '</p>';
   h += '<p class="r-note">あなたの名前の音と生まれ年から、128首の中の一首を決めています（同じ入力なら同じ首）。言葉と行いは、フトマニの歌に着想を得た<b>独自の暫定解釈</b>で、歌の現代語訳ではありません。原文は<a href="https://ja.wikisource.org/wiki/%E3%83%95%E3%83%88%E3%83%9E%E3%83%8B" target="_blank" rel="noopener" style="color:var(--gold)">Wikisource「フトマニ」</a>で読めます。</p></div>';
 
-  h += y27 + sacred;
+  h += y27 + namiHTML(d) + sacred;
 
   h += '<div class="cta"><p class="cta-title">なぜこの神様が、あなたなのか。</p><p class="cta-desc">無料鑑定はここまでです。神様の系譜と神話、関係する神々、あなたの土地に実際に残る神社や伝承まで、さらに深く読む個別鑑定もご用意しています。</p><a href="https://coconala.com/services/4130557" class="btn-cta" target="_blank" rel="noopener">詳しい鑑定を依頼する</a><p class="cta-sub"><a href="amagi-48-shin.html">四十八神の整理（天城モデル）を読む →</a></p></div>';
   h += '<button class="pdf-btn" id="pdfBtn">レポートをPDFで保存</button>';
   h += '<button class="reset-btn" id="resetBtn">もう一度ひらく</button>';
   return h;
+}
+
+// ━━ 2027年の波（バイオリズム）— 独自の読み物 ━━
+var NAMI_STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+var NAMI_STEM_EL = ['木','木','火','火','土','土','金','金','水','水'];
+var NAMI_BR = ['寅','卯','辰','巳','午','未','申','酉','戌','亥','子','丑'];
+var NAMI_BR_EL = ['木','木','土','火','火','土','金','金','土','水','水','土'];
+var NAMI_MONTH_LABEL = ['2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月','1月'];
+var NAMI_MONTH_FROM = ['立春(2/4頃)〜','啓蟄(3/6頃)〜','清明(4/5頃)〜','立夏(5/6頃)〜','芒種(6/6頃)〜','小暑(7/7頃)〜','立秋(8/7頃)〜','白露(9/8頃)〜','寒露(10/8頃)〜','立冬(11/7頃)〜','大雪(12/7頃)〜','小寒(1/5頃)〜'];
+var DIR_EL = {"N":"水","NNE":"水","NE":"土","ENE":"木","E":"木","ESE":"木","SE":"木","SSE":"火","S":"火","SSW":"火","SW":"土","WSW":"金","W":"金","WNW":"金","NW":"金","NNW":"水"};
+var EL_SHEN = {"木":"火","火":"土","土":"金","金":"水","水":"木"};   // 相生
+var EL_KOKU = {"木":"土","土":"水","水":"火","火":"金","金":"木"};   // 相剋
+// 自分の五行 y と 月の五行 m の関係 → 波の高さ(-2〜+2)
+function namiScore(y, m) {
+  if (EL_SHEN[m] === y) return 2;      // 月があなたを育てる
+  if (m === y) return 1;               // 同調
+  if (EL_SHEN[y] === m) return 0;      // あなたが出す月
+  if (EL_KOKU[y] === m) return 1;      // 動かす月
+  return -2;                           // 月に試される
+}
+var NAMI_REL_TXT = {
+  2:"追い風の月。まわりの流れがあなたを後押しします。受け取ることが力になります。",
+  1:"歩調のそろう月。自分から動くほど、手応えが返ってきます。",
+  0:"出す月。与える・手伝う・形にして手放すことで、あとから巡ってきます。",
+  "-2":"試される月。無理に押さず、整える・休む・見直すことに向く月です。"
+};
+var NAMI_EL_TXT = {
+  "木":"芽吹き・始まりの気配。新しいことの種まきに向きます。",
+  "火":"表に出る・伝える気配。灯すように発信すると届きます。",
+  "土":"整える・受け止める気配。足元を固めるほど安定します。",
+  "金":"切り分ける・決める気配。区切りや断捨離がはかどります。",
+  "水":"ためる・めぐらせる気配。休息と準備が次の力になります。"
+};
+function namiTrend(a, b) { return b > a ? '↑' : (b < a ? '↓' : '→'); }
+function namiCompute(d) {
+  var gEl = DIR_EL[d.mainDir] || '土', yEl = d.gogyo, out = [];
+  for (var i = 0; i < 12; i++) {
+    var st = (8 + i) % 10, st2 = (8 + i + 1) % 10;
+    var el = NAMI_STEM_EL[st], brEl = NAMI_BR_EL[i], nextEl = NAMI_STEM_EL[st2];
+    out.push({
+      label: NAMI_MONTH_LABEL[i], from: NAMI_MONTH_FROM[i], gz: NAMI_STEMS[st] + NAMI_BR[i],
+      el: el, you: namiScore(yEl, el), god: namiScore(gEl, el),
+      phases: [
+        { name:'上旬', s: namiScore(yEl, el) },
+        { name:'中旬', s: namiScore(yEl, brEl) },
+        { name:'下旬', s: namiScore(yEl, nextEl) }
+      ]
+    });
+  }
+  return { gEl: gEl, yEl: yEl, months: out };
+}
+function namiTip(m) {
+  if (m.god >= 1 && m.you >= 1) return '神様の波とあなたの波が重なる月。大事なことを動かすなら、この月です。';
+  if (m.god >= 1 && m.you < 1) return '神様の波は上向き、あなたの波は低め。無理に前へ出ず、神様の流れに身をあずけて、小さな行いを積みましょう。';
+  if (m.god < 1 && m.you >= 1) return 'あなたの波は上向き、神様の波は静か。自分の力で進められる月です。決めたことを一つ進めましょう。';
+  return '二つの波が静かな月。休む・整える・振り返ることが、次の波に乗る準備になります。';
+}
+function namiMonthCard(m, idx) {
+  var ph = m.phases.map(function(p, i) {
+    var nx = m.phases[i + 1] ? m.phases[i + 1].s : p.s;
+    return '<div class="nm-ph"><b>' + p.name + '</b><span class="nm-bar" style="width:' + (50 + p.s * 12) + '%"></span><em>' + (p.s >= 1 ? '高め' : (p.s === 0 ? 'ふつう' : '低め')) + '</em></div>';
+  }).join('');
+  return '<div class="nm-card" data-m="' + idx + '"><p class="nm-h"><b>' + m.label + '</b>　' + m.gz + '（' + m.el + '）の月<small>　' + m.from + '</small></p>' +
+    '<p class="nm-t">' + NAMI_EL_TXT[m.el] + '</p>' +
+    '<p class="nm-t">あなたの波：' + NAMI_REL_TXT[m.you] + '</p>' +
+    '<div class="nm-ph-wrap">' + ph + '</div>' +
+    '<p class="nm-tip">波に乗るコツ：' + namiTip(m) + '</p></div>';
+}
+function namiChartSVG(data) {
+  var W = 640, H = 230, L = 40, R = 16, T = 22, B = 36, n = 12, xs = (W - L - R) / (n - 1);
+  function X(i) { return L + i * xs; }
+  function Y(v) { return T + (2 - v) * ((H - T - B) / 4); }
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="nm-svg" role="img" aria-label="2027年の神様の波とあなたの波">';
+  data.months.forEach(function(m, i) {
+    if (m.god >= 1 && m.you >= 1) s += '<rect x="' + (X(i) - xs / 2) + '" y="' + T + '" width="' + xs + '" height="' + (H - T - B) + '" fill="#F6E9C0" opacity=".7"/>';
+  });
+  [-2, 0, 2].forEach(function(v) { s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#E7E1CC" stroke-width="1"' + (v === 0 ? ' stroke-dasharray="4 4"' : '') + '/>'; });
+  s += '<text x="6" y="' + (Y(2) + 4) + '" font-size="10" fill="#8A8470">高</text><text x="6" y="' + (Y(-2) + 4) + '" font-size="10" fill="#8A8470">低</text>';
+  function path(key, color) {
+    var d = data.months.map(function(m, i) { return (i ? 'L' : 'M') + X(i) + ' ' + Y(m[key]); }).join(' ');
+    return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+      data.months.map(function(m, i) { return '<circle cx="' + X(i) + '" cy="' + Y(m[key]) + '" r="3.4" fill="' + color + '"/>'; }).join('');
+  }
+  s += path('god', '#C99A2E') + path('you', '#5FB3BF');
+  data.months.forEach(function(m, i) { s += '<text x="' + X(i) + '" y="' + (H - 14) + '" font-size="11" text-anchor="middle" fill="#4A4A55">' + m.label.replace('月', '') + '</text>'; });
+  s += '</svg>';
+  return s;
+}
+function namiHTML(d) {
+  var data = namiCompute(d);
+  var best = data.months.filter(function(m){ return m.god >= 1 && m.you >= 1; }).map(function(m){ return m.label; });
+  var h = '<div class="r-sec nami"><p class="r-sec-label">06 — NAMI 2027</p><p class="r-sec-title">2027年の波<span class="basis l3">L3 独自解釈</span></p><div class="r-sec-body">' +
+    '<p class="nm-lead">2027年は丁未（火）の年。神様の波（' + esc(d.guardian.name) + '・' + data.gEl + 'の気）と、あなたの波（生まれ年・' + data.yEl + '）を、月ごとの五行に重ねました。</p>' +
+    '<div class="nm-legend"><span><i style="background:#C99A2E"></i>神様の波</span><span><i style="background:#5FB3BF"></i>あなたの波</span><span><i style="background:#F6E9C0;border:1px solid #E7CB80"></i>二つが重なる月</span></div>' +
+    namiChartSVG(data) +
+    '<p class="nm-sum">' + (best.length ? '二つの波が重なる月：<b>' + best.join('・') + '</b>。大事なことは、この月に合わせると進めやすくなります。' : '二つの波が大きく重なる月はありません。小さな行いを、毎月こつこつ積む一年です。') + '</p>' +
+    '<p class="r-note">月は、立春から数える暦の月（節月）です。月の変わり目の日付は、年によって前後します。</p>' +
+    '<div class="nm-tabs">' + data.months.map(function(m, i){ return '<button type="button" class="nm-tab" data-m="' + i + '">' + m.label + '</button>'; }).join('') + '</div>' +
+    '<div class="nm-cards">' + data.months.map(namiMonthCard).join('') + '</div>' +
+    '<p class="r-note">※波の高さは、五行の相生・相剋にもとづく、岩戸開き占い独自の読み方です。予言ではなく、1年の流れを考える目安としてお使いください。</p>' +
+    '</div></div>';
+  return h;
+}
+function namiWire() {
+  var tabs = document.querySelectorAll('.nm-tab'), cards = document.querySelectorAll('.nm-card');
+  if (!tabs.length) return;
+  function show(i) {
+    tabs.forEach(function(t){ t.classList.toggle('on', +t.dataset.m === i); });
+    cards.forEach(function(c){ c.classList.toggle('on', +c.dataset.m === i); });
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ show(+t.dataset.m); }); });
+  var now = new Date(), start = 0;
+  if (now.getFullYear() === 2027) { var mo = now.getMonth() + 1; start = mo >= 2 ? mo - 2 : 11; }
+  else if (now.getFullYear() === 2028 && now.getMonth() === 0) start = 11;
+  show(start);
 }
 
 // ━━ 鑑定本体（DOMなし・同じ入力なら同じ結果） ━━
@@ -1051,6 +1186,7 @@ async function startReading() {
     '<p class="pc-note">この鑑定は、ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。<br>ご購入ありがとうございます。この一年が、あなたらしく開かれますように。</p></div>';
   resultEl.innerHTML = cover + buildResultHTML(d) + closing;
   resultEl.classList.add('on');
+  namiWire();
   document.getElementById('pdfBtn').addEventListener('click', function() { window.print(); });
   document.getElementById('resetBtn').addEventListener('click', function() {
     resultEl.classList.remove('on'); resultEl.innerHTML = '';
@@ -1063,6 +1199,6 @@ async function startReading() {
 document.getElementById('invokeBtn').addEventListener('click', startReading);
 
 </script>
-<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-21e</p>
+<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-22a</p>
 </body>
 </html>
