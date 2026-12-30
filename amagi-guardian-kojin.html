@@ -277,7 +277,7 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 .travel-form button{padding:.7rem 1.1rem;border:0;border-radius:8px;background:var(--gold2);color:#fff;font-weight:700;font-size:.95rem;cursor:pointer}
 .travel-res{margin-top:.8rem;padding:.8rem .9rem;border-radius:8px;background:var(--gold-soft)}
 .travel-god{display:flex;gap:.8rem;align-items:center;margin:.8rem 0;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:#FBF8F0}.travel-god img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 14%;flex:none}.travel-god p{margin:0}.travel-god-t{font-size:.7rem;color:var(--dim)}.travel-god-n{font-size:1.02rem;font-weight:bold}.travel-god-s{font-size:.78rem;color:var(--dim);margin-top:.2rem!important;line-height:1.6}
-.trip-map{text-align:center;margin:.8rem 0}.trip-dial{width:220px;max-width:70%}.trip3{margin:.8rem 0;padding:.7rem .9rem;border-left:3px solid #B5543A;background:#FBF8F0}.trip3-t{margin:0 0 .3rem;font-size:.78rem;color:var(--dim)}.trip-sites{margin:.8rem 0}.ts-item{margin:.5rem 0;padding:.6rem .8rem;border:1px solid var(--line);border-radius:8px;background:#FBF8F0}.ts-item b{font-size:.95rem}.ts-item span{display:block;font-size:.72rem;color:var(--dim);margin:.1rem 0}.ts-item p{margin:.2rem 0 0;font-size:.84rem;line-height:1.7}.trip3-q{display:inline-block;margin:.2rem 0;color:#6b5a3a;font-size:.82rem}.trip3 ol{margin:0;padding-left:1.3rem;font-size:.88rem;line-height:1.8}
+.trip-map{text-align:center;margin:.8rem 0}.trip-dial{width:220px;max-width:70%}.trip3{margin:.8rem 0;padding:.7rem .9rem;border-left:3px solid #B5543A;background:#FBF8F0}.trip3-t{margin:0 0 .3rem;font-size:.78rem;color:var(--dim)}.trip-sites{margin:.8rem 0}.ts-item{margin:.5rem 0;padding:.6rem .8rem;border:1px solid var(--line);border-radius:8px;background:#FBF8F0}.ts-item b{font-size:.95rem}.ts-item span{display:block;font-size:.72rem;color:var(--dim);margin:.1rem 0}.ts-item p{margin:.2rem 0 0;font-size:.84rem;line-height:1.7}.lucky-trip{display:flex;gap:.6rem;margin:.8rem 0 .2rem}.lt-item{flex:1;display:flex;gap:.5rem;align-items:center;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:#FBF8F0}.lt-item small{display:block;font-size:.68rem;color:var(--dim)}.lt-item b{font-size:.92rem}.lt-sw{width:26px;height:26px;border-radius:50%;border:1px solid #C8C0A8;flex:none}.lt-ic{width:26px;height:26px;line-height:26px;text-align:center;color:#B5543A;font-size:1.1rem;flex:none}.trip3-q{display:inline-block;margin:.2rem 0;color:#6b5a3a;font-size:.82rem}.trip3 ol{margin:0;padding-left:1.3rem;font-size:.88rem;line-height:1.8}
 .travel-head{margin:0;font-family:var(--sans);font-size:1rem}.travel-head span{margin-left:.6rem;font-size:.78rem;color:var(--dim)}
 .travel-kind{margin:.5rem 0 .3rem;font-family:var(--sans);font-size:1.05rem;font-weight:700;color:var(--gold)}
 .save-row{display:flex;gap:.5rem;align-items:flex-start;margin-top:1rem;font-size:.78rem;color:var(--dim);line-height:1.7}
@@ -1037,15 +1037,19 @@ function tripDialSVG(dir, km, name) {
     '<line x1="110" y1="110" x2="' + px + '" y2="' + py + '" stroke="#B5543A" stroke-width="1.6"/><circle cx="110" cy="110" r="5" fill="#2A2A2A"/><text x="110" y="128" text-anchor="middle" font-size="9" fill="#555">天城</text>' +
     '<circle cx="' + px + '" cy="' + py + '" r="6" fill="#B5543A"/><text x="' + lx + '" y="' + (py - 9) + '" text-anchor="' + anchor + '" font-size="10" fill="#B5543A">' + esc(name) + '</text></svg>';
 }
-function trip3HTML(el, place, gk, site) {
-  var L = TRIP3[el]; if (!L) return '';
-  var tg = gk ? gk.tagline : '';
-  var li = [
-    '旅の前：' + (gk ? esc(gk.name) + 'について、次の一行を読んでおく。<br><span class="trip3-q">' + esc(tg) + '</span><br>さらに、' : '') + esc(place) + L[0],
-    '着いたら：' + (site ? esc(site.n) + '（' + (site.km < 30 ? 'すぐ近く' : '約' + site.km + 'km') + '）に行ける日があるか、予定を見る。行けなければ、' : '') + esc(place) + L[1],
-    '帰ったら：' + (tg ? 'この神様の一行に重ねて、この旅で始まったこと・終わったことを、一言書く' : 'この旅で始まったこと・終わったことを、一言書く')
-  ];
-  return '<div class="trip3"><p class="trip3-t">旅の三つの扉（岩戸が閉じて、開いて、光を持ち帰る）</p><ol>' + li.map(function(x) { return '<li>' + x + '</li>'; }).join('') + '</ol></div>';
+var LUCKY_TRIP = {
+  "木": { colors: [["みどり","#6FA36B"],["やわらかい緑","#9CC48F"]], items: ["木のしおり","緑色のポーチ","植物の絵はがき"] },
+  "火": { colors: [["あか","#D1584A"],["オレンジ","#E89A4B"]], items: ["赤いペン","オレンジ色の小物","小さな手鏡"] },
+  "土": { colors: [["きいろ","#E2C25A"],["ベージュ","#CDB892"]], items: ["ベージュのスカーフ","素焼きのカップ","小さな石"] },
+  "金": { colors: [["しろ","#F3F1EA"],["ゴールド","#C9A84C"]], items: ["白いハンカチ","金色のアクセサリー","小さな鈴"] },
+  "水": { colors: [["こん（紺）","#2F4A7A"],["くろ","#333333"]], items: ["紺色のペン","マイボトル","貝がらの小物"] }
+};
+function trip3HTML(el, place, gk, site, seed) {
+  var L = LUCKY_TRIP[el]; if (!L) return '';
+  var h = 0, str = String(seed || place); for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 9973;
+  var c = L.colors[h % L.colors.length], it = L.items[(h >> 1) % L.items.length];
+  return '<div class="lucky-trip"><div class="lt-item"><span class="lt-sw" style="background:' + c[1] + '"></span><div><small>ラッキーカラー</small><b>' + c[0] + '</b></div></div><div class="lt-item"><span class="lt-ic">★</span><div><small>ラッキーアイテム</small><b>' + it + '</b></div></div></div>' +
+    '<p class="first-note">' + esc(place) + 'へ行くときに、身につけたり、持っていったりしてみてください。</p>';
 }
 var WORLD_CITIES = [
 ["ホノルル","Honolulu","HNL",21.319,-157.922],["ハワイ","Hawaii","",21.319,-157.922],["ロサンゼルス","Los Angeles","LAX",33.942,-118.408],["サンフランシスコ","San Francisco","SFO",37.619,-122.375],
@@ -1113,7 +1117,7 @@ async function travelCore(d, place, dateStr, out) {
     '<p class="travel-kind">' + T[0] + '</p><p class="first-body">' + T[1] + '</p>' +
     '<p class="first-body"><b>この旅先でやると良いこと</b><br>' + TRAVEL_BY_EL[el] + '</p>' +
     '<div class="trip-map">' + tripDialSVG(gDir, Math.round(distKm(AMAGI.lat, AMAGI.lon, g.lat, g.lon)), g.label || place) + '<p class="first-note">天城（伊豆）を中心にした、行き先の向きの図です。中心に近いほど近く、外ほど遠い旅先です。</p></div>' +
-    godHTML + sitesH.html + trip3HTML(el, g.label || place, gk, sitesH.first) +
+    godHTML + sitesH.html + trip3HTML(el, g.label || place, gk, sitesH.first, (g.label || place) + (dateStr || '')) +
     '<p class="first-note">旅に向いている月：<b>' + months + '</b>' + (km > 3000 ? '　※遠い旅先は、飛行機の航路（最短ルート）の出発の向きで見ています。' : '') + (g.approx ? '　※場所が大まかなため、向きと距離は目安です。' : '') + '</p></div>';
 }
 async function runTravel() {
