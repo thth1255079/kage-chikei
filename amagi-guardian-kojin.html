@@ -278,6 +278,14 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 .travel-res{margin-top:.8rem;padding:.8rem .9rem;border-radius:8px;background:var(--gold-soft)}
 .travel-head{margin:0;font-family:var(--sans);font-size:1rem}.travel-head span{margin-left:.6rem;font-size:.78rem;color:var(--dim)}
 .travel-kind{margin:.5rem 0 .3rem;font-family:var(--sans);font-size:1.05rem;font-weight:700;color:var(--gold)}
+.save-row{display:flex;gap:.5rem;align-items:flex-start;margin-top:1rem;font-size:.78rem;color:var(--dim);line-height:1.7}
+.save-row input{margin-top:.3rem}
+.quick-travel{margin-top:1rem}
+.qt-row{display:flex;gap:.5rem;margin-top:.6rem}
+.qt-row input[type=text],.qt-row input[type=date],.travel-form input[type=date]{flex:1;min-width:0;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;font-size:1rem;font-family:var(--sans)}
+.qt-row button{padding:.7rem 1.2rem;border:0;border-radius:8px;background:var(--gold2);color:#fff;font-weight:700;font-size:.95rem;cursor:pointer}
+.travel-day{margin:.6rem 0;padding:.6rem .8rem;border-radius:8px;background:#fff}
+.travel-day .travel-kind{margin:.3rem 0}
 .first-note{margin:.5rem 0 0;font-family:var(--sans);font-size:.72rem;color:var(--dim);line-height:1.7}
 details.more{margin:1rem 0}
 details.more>summary{list-style:none;cursor:pointer;text-align:center;padding:.95rem 1rem;border:1px solid var(--gold);border-radius:8px;background:#fff;color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:.95rem}
@@ -352,15 +360,25 @@ details.more[open]>summary::after{content:'（閉じる）'}
 
     <div class="field">
       <label class="field-label">土地</label>
-      <p class="field-desc">いま住んでいる地（都道府県＋市区町村）。省略可。入れると、その土地の天城からの方位で守護神が決まります。<br>※位置を調べるため、入力した地名のみ外部の地名検索サービスに送信されます（名前・生年月日は送信・保存されません）。</p>
+      <p class="field-desc">いま住んでいる地（都道府県＋市区町村）。省略可。入れると、その土地の天城からの方位で守護神が決まります。<br>※位置を調べるため、入力した地名のみ外部の地名検索サービスに送信されます（名前・生年月日は送信されません。保存を選んだ場合も、この端末の中だけです）。</p>
       <div class="place-group">
         <div class="place-group-title">いま住んでいる地<span class="p-sub">今ともに動く神</span></div>
         <input type="text" id="placeInput" placeholder="例：東京都港区" autocomplete="off">
       </div>
     </div>
 
+    <label class="save-row"><input type="checkbox" id="saveChk"> この端末に保存する（名前・生年月日・住まいは、この端末の中だけに残り、外には送られません）</label>
     <button class="invoke-btn" id="invokeBtn">岩 戸 を ひ ら く</button>
     <p class="err" id="errMsg"></p>
+  </div>
+
+  <div class="form-card quick-travel" id="quickTravel" style="display:none">
+    <p class="first-title">旅先の占い</p>
+    <p class="first-body">保存した内容で、行き先と日にちだけ入れて占えます。</p>
+    <div class="qt-row"><input id="qtInput" type="text" placeholder="行き先　例：ホノルル／LAX／札幌市" autocomplete="off"></div>
+    <div class="qt-row"><input id="qtDate" type="date"><button type="button" id="qtBtn">占う</button></div>
+    <div id="qtOut"></div>
+    <p class="first-note"><a href="#" id="clearSave" style="color:inherit">保存した内容を消す</a></p>
   </div>
 
   <div class="loading" id="loading">
@@ -1019,10 +1037,20 @@ function travelLookup(raw) {
   }
   return null;
 }
-async function runTravel() {
-  var d = window.__d, out = document.getElementById('travelOut'), inp = document.getElementById('travelInput');
-  if (!d || !out || !inp) return;
-  var place = inp.value.trim();
+function travelDayHTML(d, dateStr, dirEl) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || '');
+  if (!m) return '';
+  var y = +m[1], mo = +m[2], dd = +m[3];
+  if (!validDate(y, mo, dd)) return '';
+  var me = d.dayEl || d.gogyo, q = dayPillar(y, mo, dd), ds = namiScore(me, q.stEl);
+  var comb = ds + namiScore(me, q.brEl) + namiScore(me, dirEl);
+  var st = Math.max(1, Math.min(5, Math.round(3 + comb / 3)));
+  var v = ['', 'ゆっくり過ごす日', 'ゆっくり過ごす日', 'ふつうの日', '良い日', 'とても良い日'][st];
+  var tip = { 2: '力をもらえる日です。まわりの親切や景色を、素直に受け取りましょう。', 1: '歩調の合う日です。自分から動くほど、進みます。', 0: '力を出す日です。人に親切にすると、巡りが良くなります。', '-2': '無理をしない日です。予定は少なめに、休む時間を多めにしましょう。' }[ds];
+  return '<div class="travel-day"><p class="travel-head"><b>' + mo + '月' + dd + '日（' + '日月火水木金土'.charAt(new Date(y, mo - 1, dd).getDay()) + '）</b><span class="luck-stars">' + '★★★★★'.slice(0, st) + '<i>' + '★★★★★'.slice(st) + '</i></span></p>' +
+    '<p class="travel-kind">' + v + '</p><p class="first-body">' + tip + '</p></div>';
+}
+async function travelCore(d, place, dateStr, out) {
   if (!place) { out.innerHTML = '<p class="first-note">行き先の地名を入れてください。（例：札幌市、ホノルル、LAX）</p>'; return; }
   if (!d.geoResult) { out.innerHTML = '<p class="first-note">旅先との相性を見るには、住まいの地名を入れて、もう一度占ってください。</p>'; return; }
   out.innerHTML = '<p class="first-note">調べています…</p>';
@@ -1035,10 +1063,63 @@ async function runTravel() {
   var T = TRAVEL_BY_REL[namiScore(me, el)];
   var months = namiTopMonths(namiCompute(d), NAMI_PURPOSES[8]).map(function(m) { return m.label; }).join('・');
   out.innerHTML = '<div class="travel-res"><p class="travel-head"><b>' + esc(g.label || place) + '</b><span>お住まいから' + (DIR_JA[dir] || dir) + 'の向き・約' + km + 'km</span></p>' +
+    travelDayHTML(d, dateStr, el) +
     '<p class="travel-kind">' + T[0] + '</p><p class="first-body">' + T[1] + '</p>' +
     '<p class="first-body"><b>この旅先でやると良いこと</b><br>' + TRAVEL_BY_EL[el] + '</p>' +
     '<p class="first-note">旅に向いている月：<b>' + months + '</b>' + (km > 3000 ? '　※遠い旅先は、飛行機の航路（最短ルート）の出発の向きで見ています。' : '') + (g.approx ? '　※場所が大まかなため、向きと距離は目安です。' : '') + '</p></div>';
 }
+async function runTravel() {
+  var d = window.__d, out = document.getElementById('travelOut'), inp = document.getElementById('travelInput'), dt = document.getElementById('travelDate');
+  if (!d || !out || !inp) return;
+  await travelCore(d, inp.value.trim(), dt ? dt.value : '', out);
+}
+// ━━ この端末への保存（外には送らない） ━━
+var PF_KEY = 'iwato-profile-v1';
+function loadProfile() { try { var r = localStorage.getItem(PF_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+function saveProfile() {
+  try {
+    if (document.getElementById('saveChk').checked) {
+      localStorage.setItem(PF_KEY, JSON.stringify({ name: document.getElementById('nameInput').value.trim(), year: document.getElementById('byear').value, month: document.getElementById('bmonth').value, day: document.getElementById('bday').value, place: document.getElementById('placeInput').value.trim() }));
+    } else { localStorage.removeItem(PF_KEY); }
+  } catch (e) {}
+  var q = document.getElementById('quickTravel'); if (q) q.style.display = loadProfile() ? 'block' : 'none';
+}
+function applyProfile() {
+  var pf = loadProfile(); if (!pf) return;
+  document.getElementById('nameInput').value = pf.name || '';
+  document.getElementById('byear').value = pf.year || '';
+  document.getElementById('bmonth').value = pf.month || '';
+  document.getElementById('bday').value = pf.day || '';
+  document.getElementById('placeInput').value = pf.place || '';
+  document.getElementById('saveChk').checked = true;
+  document.getElementById('quickTravel').style.display = 'block';
+}
+var __qtD = null, __qtKey = '';
+async function quickTravelRun() {
+  var pf = loadProfile(), out = document.getElementById('qtOut');
+  if (!pf) { out.innerHTML = '<p class="first-note">保存した内容がありません。</p>'; return; }
+  var key = JSON.stringify(pf);
+  if (__qtKey !== key) {
+    out.innerHTML = '<p class="first-note">調べています…</p>';
+    var parsed = parseSounds(pf.name), year = parseInt(pf.year, 10);
+    if (!parsed.sounds.length || !year) { out.innerHTML = '<p class="first-note">保存した内容が読めませんでした。もう一度占って保存し直してください。</p>'; return; }
+    var geo = pf.place ? await geocode(pf.place) : null;
+    var d = computeReading(parsed.sounds, year, geo); d.placeVal = pf.place; d.geoResult = geo;
+    var bm = parseInt(pf.month, 10), bd = parseInt(pf.day, 10);
+    if (validDate(year, bm, bd)) d.dayEl = dayPillar(year, bm, bd).stEl;
+    __qtD = d; __qtKey = key;
+  }
+  await travelCore(__qtD, document.getElementById('qtInput').value.trim(), document.getElementById('qtDate').value, out);
+}
+document.addEventListener('click', function(e) {
+  var t = e.target;
+  if (t && t.id === 'qtBtn') quickTravelRun();
+  if (t && t.id === 'clearSave') {
+    e.preventDefault();
+    try { localStorage.removeItem(PF_KEY); } catch (x) {}
+    document.getElementById('saveChk').checked = false; document.getElementById('quickTravel').style.display = 'none'; __qtKey = '';
+  }
+});
 document.addEventListener('click', function(e) { if (e.target.closest && e.target.closest('#travelBtn')) runTravel(); });
 document.addEventListener('keydown', function(e) { if (e.key === 'Enter' && e.target && e.target.id === 'travelInput') runTravel(); });
 
@@ -1110,7 +1191,7 @@ function firstScreenHTML(d) {
     }).join('') + '<p class="first-note">くわしくは、各社寺の公式情報でご確認ください。</p></div>';
   }
   h += '<div class="first-sec"><p class="first-title">旅先との相性</p><p class="first-body">行き先を入れると、その旅がどんな旅向きか、旅先でやると良いことが分かります。国内の地名のほか、主な海外の都市名や空港コード（HNL、LAX など）も使えます。</p>' +
-    '<div class="travel-form"><input id="travelInput" type="text" placeholder="例：札幌市／ホノルル／LAX"><button type="button" id="travelBtn">調べる</button></div>' +
+    '<div class="travel-form"><input id="travelInput" type="text" placeholder="例：札幌市／ホノルル／LAX"></div><div class="travel-form"><input id="travelDate" type="date" aria-label="出発日"><button type="button" id="travelBtn">調べる</button></div><p class="first-note" style="margin-top:.3rem">日にちを入れると、その日の運も分かります（省略できます）。</p>' +
     '<p class="first-note" style="margin-top:.4rem">※国内の地名だけ、位置を調べるサービスに送ります。主な海外の都市・空港コードは、送らず、画面の中で調べます。名前・生年月日は送りません。</p><div id="travelOut"></div></div>';
   h += '<p class="first-note">※占いの読み物です。予言ではなく、目安としてお楽しみください。</p></div>';
   return h;
@@ -1479,8 +1560,9 @@ async function startReading() {
   if (parsed.invalid.length) { errEl.textContent = "「" + parsed.invalid.join('') + "」は読めません。ひらがな（またはカタカナ）で入力してください。"; errEl.classList.add('on'); return; }
   if (!yearVal || yearVal < 1900 || yearVal > 2020) { errEl.textContent = "生まれ年を選んでください。"; errEl.classList.add('on'); return; }
   errEl.classList.remove('on');
+  saveProfile();
 
-  document.getElementById('formCard').style.display = 'none';
+  document.getElementById('formCard').style.display = 'none'; var __qt = document.getElementById('quickTravel'); if (__qt) __qt.style.display = 'none';
   document.getElementById('loading').classList.add('on');
   var resultEl = document.getElementById('result');
   resultEl.classList.remove('on'); resultEl.innerHTML = '';
@@ -1509,6 +1591,7 @@ async function startReading() {
   document.getElementById('resetBtn').addEventListener('click', function() {
     resultEl.classList.remove('on'); resultEl.innerHTML = '';
     document.getElementById('formCard').style.display = 'block';
+    var qt = document.getElementById('quickTravel'); if (qt) qt.style.display = loadProfile() ? 'block' : 'none';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1516,7 +1599,8 @@ async function startReading() {
 
 document.getElementById('invokeBtn').addEventListener('click', startReading);
 
+applyProfile();
 </script>
-<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-30g</p>
+<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-30h</p>
 </body>
 </html>
