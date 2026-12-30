@@ -246,6 +246,26 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 .y27-help b{color:var(--ink)}
 .y27-row{display:flex;gap:.8rem;align-items:center}
 .y27-art{flex:0 0 64px;width:64px;height:64px;object-fit:cover;object-position:50% 14%;border-radius:50%;border:1px solid var(--line)}
+.first{margin:1rem 0}
+.first-sec{margin:0 0 1.1rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:10px;background:#fff}
+.first-title{margin:0 0 .6rem;font-size:1rem;font-weight:700;color:var(--gold);letter-spacing:.08em}
+.first-body{margin:0 0 .6rem;font-family:var(--sans);font-size:.95rem;line-height:1.95;color:var(--ink)}
+.first-key{margin:.2rem 0 0;font-family:var(--sans);font-size:.95rem;color:var(--ink)}
+.first-key b{color:var(--gold)}
+.first-row{display:flex;gap:.8rem;align-items:baseline;padding:.45rem 0;border-top:1px solid var(--line);font-family:var(--sans);font-size:.92rem}
+.first-row:first-of-type{border-top:0}
+.first-row b{flex:0 0 3.2em;font-size:1.05rem;color:var(--gold)}
+.first-site{padding:.55rem 0;border-top:1px solid var(--line);font-family:var(--sans)}
+.first-site:first-of-type{border-top:0}
+.first-site b{font-size:1rem}
+.first-site span{margin-left:.6rem;font-size:.82rem;color:var(--dim)}
+.first-site small{display:block;margin-top:.2rem;font-size:.78rem;color:var(--dim);line-height:1.7}
+.first-note{margin:.5rem 0 0;font-family:var(--sans);font-size:.72rem;color:var(--dim);line-height:1.7}
+details.more{margin:1rem 0}
+details.more>summary{list-style:none;cursor:pointer;text-align:center;padding:.95rem 1rem;border:1px solid var(--gold);border-radius:8px;background:#fff;color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:.95rem}
+details.more>summary::-webkit-details-marker{display:none}
+details.more[open]>summary{margin-bottom:1rem}
+details.more[open]>summary::after{content:'（閉じる）'}
 .np-foot{margin:0;padding:.6rem .9rem;border-top:1px solid var(--line);font-size:.68rem;color:var(--dim);line-height:1.7}
 .sacred-compat{margin-top:.5rem;padding:.5rem .7rem;border-left:3px solid var(--gold2);background:var(--gold-soft);font-size:.78rem;line-height:1.65}
 .sacred-compat small{color:var(--dim)}
@@ -935,6 +955,58 @@ function drawFutomani(sum, year) {
 }
 
 // ━━ 結果HTML組み立て ━━
+
+// ━━ 最初の画面（やさしい要約） ━━
+var YEAR27_PLAIN = {
+  "木":["あなたは、人を支えたり、育てたりする役まわりが力になる年です。","誰かの「やってみたい」を手伝うことが、そのままあなたの追い風になります。","手伝う"],
+  "火":["あなたは、今年の流れとよく合う年です。","流れにさからわず、「自分の灯を何のために使うか」を決めると、まっすぐ進めます。","灯の使い道を決める"],
+  "土":["あなたは、受け取る年です。","任されたことや、まわってきた役を素直に引き受けると、じわじわ実っていきます。","引き受ける"],
+  "金":["あなたは、見直して磨く年です。","いらないものを手放すほど、本当に大事なものがはっきりしてきます。","手放す"],
+  "水":["あなたは、まわりを整えて守る役の年です。","余白をつくって調整役にまわると、周りの人の灯が消えずにすみます。","余白をつくる"]
+};
+var GOD_PLAIN = {
+  2: "守護神も、今年は力を受け取りやすい年です。後押しを、素直にもらいましょう。",
+  1: "守護神とも、歩調の合う年です。",
+  0: "守護神は、今年は力を外に出す年です。感謝を返す気持ちが、巡りを良くします。",
+  '-2': "守護神にとっては、少し試される年です。焦らず、小さく試しながら進めましょう。"
+};
+var MONTH_PLAIN = {
+  "木": "新しく始めるのに",
+  "火": "人に見せる・発信するのに",
+  "土": "暮らしや身のまわりを整えるのに",
+  "金": "決める・手放すのに",
+  "水": "休んで、次の準備をするのに"
+};
+function firstScreenHTML(d) {
+  var nm = namiCompute(d), yp = YEAR27_PLAIN[d.gogyo];
+  var h = '<div class="first">';
+  // 2027年
+  h += '<div class="first-sec"><p class="first-title">2027年は、どんな一年か</p>' +
+    '<p class="first-body">2027年は、静かな灯をともす年です。派手に目立つより、足もとを照らして、少しずつ前へ進む一年になります。</p>' +
+    '<p class="first-body">' + yp[0] + yp[1] + '</p>' +
+    '<p class="first-body">' + GOD_PLAIN[namiScore(nm.gEl, '火')] + '</p>' +
+    '<p class="first-key">今年の心がけ：<b>' + yp[2] + '</b></p></div>';
+  // 動きやすい月
+  var byScore = function(a, b) { return (b.you + b.god) - (a.you + a.god) || a.i - b.i; };
+  var all = nm.months.map(function(m, i) { m.i = i; return m; });
+  var act = all.filter(function(m) { return m.el !== '水'; }).sort(byScore);
+  var rest = all.filter(function(m) { return m.el === '水'; }).sort(byScore);
+  var top3 = act.concat(rest).slice(0, 3).sort(function(a, b) { return a.i - b.i; });
+  h += '<div class="first-sec"><p class="first-title">動きやすい月</p>' + top3.map(function(m) {
+    return '<div class="first-row"><b>' + m.label + '</b><span>' + MONTH_PLAIN[m.el] + '、向いている月です。</span></div>';
+  }).join('') + '</div>';
+  // 聖地
+  if (d.sacredList.length) {
+    h += '<div class="first-sec"><p class="first-title">おすすめの神社・聖地</p>' + d.sacredList.slice(0, 3).map(function(it) {
+      var c = it.compat;
+      return '<div class="first-site"><b>' + it.name + '</b><span>' + it.place + '</span>' +
+        '<small>あなたの守護神（' + d.mainDir + '方位）にちなんだ場所' + (c ? '。お住まいから約' + c.km + 'km（相性：' + ({'◎':'とても良い','○':'良い','△':'お礼参りに向く','▲':'無理のない日程で'}[c.mark] || '') + '）' : '') + '</small></div>';
+    }).join('') + '<p class="first-note">くわしくは、各社寺の公式情報でご確認ください。</p></div>';
+  }
+  h += '<p class="first-note">※占いの読み物です。予言ではなく、目安としてお楽しみください。</p></div>';
+  return h;
+}
+
 function buildResultHTML(d) {
   var layerName = LAYER_NAMES[d.mainLayer];
   var an = d.an;
@@ -991,7 +1063,7 @@ function buildResultHTML(d) {
     ? '<div class="sacred-sec"><div class="sacred-title-bar"><span class="sacred-label">SACRED SITES</span><span class="sacred-title">' + d.mainDir + '方位のお勧め聖地</span></div><p class="r-note" style="margin:.2rem 0 .6rem">この方位・層にちなんで選んだ、岩戸開き占い独自の聖地案内です。由緒やご参拝の案内は、各社寺の公式情報でご確認ください。</p>' + d.sacredList.map(sacredItemHTML).join('') + '</div>'
     : '';
 
-  var h = '';
+  var h = '', top = '';
   // 音霊
   h += '<div class="r-sec"><p class="r-sec-label">01 — OTODAMA</p><p class="r-sec-title">あなたの名前の音霊<span class="basis l1">L1 文献の四十八音</span></p>';
   h += '<div class="ring-stage">' + ringSVG(d.sounds, d.sounds, false) + '</div>';
@@ -1000,9 +1072,10 @@ function buildResultHTML(d) {
 
   // 守護神
   h += '<p class="reveal-lead">— ' + d.mainDir + '方位 × ' + layerName + ' —</p>';
-  if (KAMI_ART[d.guardian.name]) h += '<div class="guardian-art"><img src="' + KAMI_ART[d.guardian.name] + '" alt="' + esc(d.guardian.name) + 'のイメージ" loading="lazy"><p>※岩戸開き占いのための想像上のイメージ画です</p></div>';
-  h += '<div class="guardian"><p class="guardian-label">YOUR GUARDIAN KAMI</p><h2 class="guardian-name">' + d.guardian.name + '</h2><p class="guardian-reading">' + d.guardian.reading + '</p><p class="guardian-source">着想：' + d.guardian.source + '</p><p class="guardian-tagline">' + d.guardian.tagline + '</p><p class="guardian-note">※神様の紹介は、伝承や諸説に着想を得た岩戸開き占い独自の読み物です。</p>';
-  h += '<div class="guardian-meta"><span class="g-chip">方位 ' + d.mainDir + '</span><span class="g-chip">層 ' + layerName + '</span><span class="g-chip">五行 ' + d.gogyo + '</span></div></div>';
+  if (KAMI_ART[d.guardian.name]) top += '<div class="guardian-art"><img src="' + KAMI_ART[d.guardian.name] + '" alt="' + esc(d.guardian.name) + 'のイメージ" loading="lazy"><p>※岩戸開き占いのための想像上のイメージ画です</p></div>';
+  top += '<div class="guardian"><p class="guardian-label">YOUR GUARDIAN KAMI</p><h2 class="guardian-name">' + d.guardian.name + '</h2><p class="guardian-reading">' + d.guardian.reading + '</p><p class="guardian-source">着想：' + d.guardian.source + '</p><p class="guardian-tagline">' + d.guardian.tagline + '</p><p class="guardian-note">※神様の紹介は、伝承や諸説に着想を得た岩戸開き占い独自の読み物です。</p>';
+  top += '</div>';
+  h += '<div class="guardian-meta" style="margin:.8rem 0"><span class="g-chip">方位 ' + d.mainDir + '</span><span class="g-chip">層 ' + layerName + '</span><span class="g-chip">五行 ' + d.gogyo + '</span></div>';
 
   // なぜ
   h += '<div class="r-sec"><p class="r-sec-label">02 — WHY</p><p class="r-sec-title">なぜ、この神様なのか<span class="basis l3">L3 天城モデル</span></p><div class="r-sec-body">';
@@ -1037,6 +1110,8 @@ function buildResultHTML(d) {
   h += '<p class="r-note">あなたの名前の音と生まれ年から、128首の中の一首を決めています（同じ入力なら同じ首）。言葉と行いは、フトマニの歌に着想を得た<b>独自の暫定解釈</b>で、歌の現代語訳ではありません。原文は<a href="https://ja.wikisource.org/wiki/%E3%83%95%E3%83%88%E3%83%9E%E3%83%8B" target="_blank" rel="noopener" style="color:var(--gold)">Wikisource「フトマニ」</a>で読めます。</p></div>';
 
   h += y27 + namiHTML(d) + sacred;
+
+  h = top + firstScreenHTML(d) + '<details class="more" id="moreBox"><summary>もっと詳しく見る</summary>' + h + '</details>';
 
   h += '<div class="cta"><p class="cta-title">なぜこの神様が、あなたなのか。</p><p class="cta-desc">無料鑑定はここまでです。神様の系譜と神話、関係する神々、あなたの土地に実際に残る神社や伝承まで、さらに深く読む個別鑑定もご用意しています。</p><a href="https://coconala.com/services/4130557" class="btn-cta" target="_blank" rel="noopener">詳しい鑑定を依頼する</a><p class="cta-sub"><a href="amagi-48-shin.html?kami=' + encodeURIComponent(d.guardian.name || '') + '">あなたの守護神を、四十八神の整理（天城モデル）で読む →</a></p></div>';
   h += '<button class="pdf-btn" id="pdfBtn">レポートをPDFで保存</button>';
@@ -1318,7 +1393,9 @@ async function startReading() {
   resultEl.innerHTML = cover + buildResultHTML(d) + closing;
   resultEl.classList.add('on');
   namiWire();
-  document.getElementById('pdfBtn').addEventListener('click', function() { window.print(); });
+  function openMore() { var m = document.getElementById('moreBox'); if (m) m.open = true; }
+  window.addEventListener('beforeprint', openMore);
+  document.getElementById('pdfBtn').addEventListener('click', function() { openMore(); window.print(); });
   document.getElementById('resetBtn').addEventListener('click', function() {
     resultEl.classList.remove('on'); resultEl.innerHTML = '';
     document.getElementById('formCard').style.display = 'block';
@@ -1330,6 +1407,6 @@ async function startReading() {
 document.getElementById('invokeBtn').addEventListener('click', startReading);
 
 </script>
-<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-23b</p>
+<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-30b</p>
 </body>
 </html>
