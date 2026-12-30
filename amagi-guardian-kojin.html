@@ -270,6 +270,14 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 .luck-txt{margin:.5rem 0 0;font-size:.92rem;line-height:1.85;color:var(--ink)}
 .luck-best{margin:.4rem 0 0;font-size:.82rem;color:var(--dim)}
 .luck-best b{font-size:.95rem;color:var(--gold)}
+.land-help{margin:0 0 1rem;padding:.8rem 1rem;border-radius:8px;background:var(--gold-soft);font-family:var(--sans);font-size:.85rem;line-height:1.85;color:var(--ink)}
+.land-help p{margin:0 0 .4rem}.land-help p:last-child{margin:0}
+.travel-form{display:flex;gap:.5rem;margin-top:.6rem}
+.travel-form input{flex:1;min-width:0;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;font-size:1rem;font-family:var(--sans)}
+.travel-form button{padding:.7rem 1.1rem;border:0;border-radius:8px;background:var(--gold2);color:#fff;font-weight:700;font-size:.95rem;cursor:pointer}
+.travel-res{margin-top:.8rem;padding:.8rem .9rem;border-radius:8px;background:var(--gold-soft)}
+.travel-head{margin:0;font-family:var(--sans);font-size:1rem}.travel-head span{margin-left:.6rem;font-size:.78rem;color:var(--dim)}
+.travel-kind{margin:.5rem 0 .3rem;font-family:var(--sans);font-size:1.05rem;font-weight:700;color:var(--gold)}
 .first-note{margin:.5rem 0 0;font-family:var(--sans);font-size:.72rem;color:var(--dim);line-height:1.7}
 details.more{margin:1rem 0}
 details.more>summary{list-style:none;cursor:pointer;text-align:center;padding:.95rem 1rem;border:1px solid var(--gold);border-radius:8px;background:#fff;color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:.95rem}
@@ -759,6 +767,7 @@ function bearing(lat2, lon2) {
   var y = Math.cos(lat1) * Math.sin(la2) - Math.sin(lat1) * Math.cos(la2) * Math.cos(dl);
   return (Math.atan2(x, y) * 180 / Math.PI + 360) % 360;
 }
+var DIR_JA = {N:"北",NNE:"北北東",NE:"北東",ENE:"東北東",E:"東",ESE:"東南東",SE:"南東",SSE:"南南東",S:"南",SSW:"南南西",SW:"南西",WSW:"西南西",W:"西",WNW:"西北西",NW:"北西",NNW:"北北西"};
 var DIRS16 = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
 function degToDir(deg) { return DIRS16[Math.round(deg / 22.5) % 16]; }
 
@@ -921,7 +930,7 @@ function sacredItemHTML(item) {
   var tagLabels = { shrine:"神社", nature:"自然", ruin:"遺跡", power:"聖地" };
   return '<div class="sacred-item"><span class="sacred-tag ' + item.tag + '">' + (tagLabels[item.tag] || item.tag) + '</span>' +
     '<div class="sacred-info"><div class="sacred-name">' + item.name + '</div><div class="sacred-place">' + item.place + '</div><div class="sacred-desc">' + item.desc + '</div>' +
-    (item.compat ? '<div class="sacred-compat"><b>' + item.compat.mark + ' 相性：お住まいから' + item.compat.dir + '方位（' + item.compat.el + '）・約' + item.compat.km + 'km</b><br>' + item.compat.txt + (item.compat.approx ? '<br><small>※住所が大まかなため、方位・距離は目安です。</small>' : '') + '</div>' : '') + '</div></div>';
+    (item.compat ? '<div class="sacred-compat"><b>' + item.compat.mark + ' 相性：お住まいから' + (DIR_JA[item.compat.dir] || item.compat.dir) + 'の向き（' + item.compat.el + '）・約' + item.compat.km + 'km</b><br>' + item.compat.txt + (item.compat.approx ? '<br><small>※住所が大まかなため、方位・距離は目安です。</small>' : '') + '</div>' : '') + '</div></div>';
 }
 
 
@@ -965,6 +974,73 @@ function drawFutomani(sum, year) {
 }
 
 // ━━ 結果HTML組み立て ━━
+
+
+// ━━ 旅先との相性（住まいからの向き） ━━
+var TRAVEL_BY_REL = {
+  2: ['受け取る旅','見る・学ぶ・感じることを大切に。景色や、その土地の話を、ゆっくり味わいましょう。'],
+  1: ['動く旅','自分の足で歩くほど手応えがあります。気になる場所へ、自分から出かけましょう。'],
+  0: ['お礼の旅','日ごろの感謝を伝える旅です。参拝や、お世話になった人へのごあいさつに向いています。'],
+  '-2': ['ゆっくり過ごす旅','予定を詰めこまず、体調を優先して。散歩や小さな参拝で、気持ちを整える旅にしましょう。']
+};
+var TRAVEL_BY_EL = {
+  "木": "自然の中を歩く／新しいことを一つ始めてみる",
+  "火": "人に会う／おいしいものを食べる／写真や言葉で発信する",
+  "土": "温泉やその土地の名物で、体を休める／地に足をつけて過ごす",
+  "金": "お守りや記念になるものを一つだけ選ぶ／いらないものを手放す",
+  "水": "海や川、水辺で過ごす／ゆっくり休んで、次の準備をする"
+};
+var WORLD_CITIES = [
+["ホノルル","Honolulu","HNL",21.319,-157.922],["ハワイ","Hawaii","",21.319,-157.922],["ロサンゼルス","Los Angeles","LAX",33.942,-118.408],["サンフランシスコ","San Francisco","SFO",37.619,-122.375],
+["シアトル","Seattle","SEA",47.449,-122.309],["ラスベガス","Las Vegas","LAS",36.080,-115.152],["ニューヨーク","New York","JFK",40.641,-73.778],["ボストン","Boston","BOS",42.364,-71.005],
+["ワシントン","Washington","IAD",38.953,-77.456],["アトランタ","Atlanta","ATL",33.640,-84.428],["シカゴ","Chicago","ORD",41.978,-87.904],["ダラス","Dallas","DFW",32.897,-97.038],
+["バンクーバー","Vancouver","YVR",49.195,-123.184],["トロント","Toronto","YYZ",43.677,-79.631],["メキシコシティ","Mexico City","MEX",19.436,-99.072],["サンパウロ","Sao Paulo","GRU",-23.435,-46.473],
+["ロンドン","London","LHR",51.470,-0.454],["パリ","Paris","CDG",49.010,2.548],["フランクフルト","Frankfurt","FRA",50.038,8.562],["ミュンヘン","Munich","MUC",48.354,11.786],
+["アムステルダム","Amsterdam","AMS",52.309,4.764],["ブリュッセル","Brussels","BRU",50.901,4.484],["チューリッヒ","Zurich","ZRH",47.458,8.548],["ウィーン","Vienna","VIE",48.110,16.570],
+["プラハ","Prague","PRG",50.101,14.260],["ローマ","Rome","FCO",41.800,12.239],["ミラノ","Milan","MXP",45.630,8.723],["バルセロナ","Barcelona","BCN",41.297,2.078],
+["マドリード","Madrid","MAD",40.472,-3.561],["リスボン","Lisbon","LIS",38.774,-9.134],["ダブリン","Dublin","DUB",53.421,-6.270],["コペンハーゲン","Copenhagen","CPH",55.618,12.656],
+["ストックホルム","Stockholm","ARN",59.650,17.919],["ヘルシンキ","Helsinki","HEL",60.317,24.963],["アテネ","Athens","ATH",37.936,23.945],["イスタンブール","Istanbul","IST",41.262,28.742],
+["モスクワ","Moscow","SVO",55.973,37.415],["ドバイ","Dubai","DXB",25.253,55.366],["アブダビ","Abu Dhabi","AUH",24.433,54.651],["ドーハ","Doha","DOH",25.273,51.608],
+["カイロ","Cairo","CAI",30.122,31.406],["ナイロビ","Nairobi","NBO",-1.319,36.927],["ヨハネスブルグ","Johannesburg","JNB",-26.139,28.246],["デリー","Delhi","DEL",28.556,77.100],
+["ムンバイ","Mumbai","BOM",19.089,72.868],["シンガポール","Singapore","SIN",1.364,103.992],["バンコク","Bangkok","BKK",13.690,100.750],["プーケット","Phuket","HKT",8.113,98.317],
+["クアラルンプール","Kuala Lumpur","KUL",2.746,101.710],["ジャカルタ","Jakarta","CGK",-6.126,106.656],["バリ","Bali","DPS",-8.748,115.167],["ホーチミン","Ho Chi Minh","SGN",10.819,106.652],
+["ハノイ","Hanoi","HAN",21.221,105.807],["マニラ","Manila","MNL",14.509,121.020],["セブ","Cebu","CEB",10.307,123.979],["香港","Hong Kong","HKG",22.309,113.915],
+["台北","Taipei","TPE",25.078,121.233],["ソウル","Seoul","ICN",37.469,126.451],["北京","Beijing","PEK",40.080,116.585],["上海","Shanghai","PVG",31.144,121.808],
+["グアム","Guam","GUM",13.484,144.797],["サイパン","Saipan","SPN",15.119,145.729],["シドニー","Sydney","SYD",-33.940,151.177],["メルボルン","Melbourne","MEL",-37.673,144.843],
+["ブリスベン","Brisbane","BNE",-27.384,153.117],["オークランド","Auckland","AKL",-37.008,174.792]
+];
+function travelLookup(raw) {
+  var q = String(raw || '').replace(/[\s\u3000・]+/g, '').toLowerCase();
+  if (!q) return null;
+  for (var i = 0; i < WORLD_CITIES.length; i++) {
+    var c = WORLD_CITIES[i];
+    if (q === c[0].toLowerCase() || q === c[1].replace(/\s/g, '').toLowerCase() || (c[2] && q === c[2].toLowerCase()) || (c[0].length >= 3 && q.indexOf(c[0].toLowerCase()) >= 0))
+      return { lat: c[3], lon: c[4], approx: false, label: c[0] };
+  }
+  return null;
+}
+async function runTravel() {
+  var d = window.__d, out = document.getElementById('travelOut'), inp = document.getElementById('travelInput');
+  if (!d || !out || !inp) return;
+  var place = inp.value.trim();
+  if (!place) { out.innerHTML = '<p class="first-note">行き先の地名を入れてください。（例：札幌市、ホノルル、LAX）</p>'; return; }
+  if (!d.geoResult) { out.innerHTML = '<p class="first-note">旅先との相性を見るには、住まいの地名を入れて、もう一度占ってください。</p>'; return; }
+  out.innerHTML = '<p class="first-note">調べています…</p>';
+  var g = travelLookup(place);
+  if (!g) { try { g = await geocode(place); } catch (e) {} }
+  if (!g) { out.innerHTML = '<p class="first-note">場所が見つかりませんでした。県名や市の名前も入れてみてください。</p>'; return; }
+  var home = d.geoResult, me = d.dayEl || d.gogyo;
+  var deg = bearingFrom(home.lat, home.lon, g.lat, g.lon), dir = degToDir(deg), el = DIR_EL[dir];
+  var km = Math.round(distKm(home.lat, home.lon, g.lat, g.lon));
+  var T = TRAVEL_BY_REL[namiScore(me, el)];
+  var months = namiTopMonths(namiCompute(d), NAMI_PURPOSES[8]).map(function(m) { return m.label; }).join('・');
+  out.innerHTML = '<div class="travel-res"><p class="travel-head"><b>' + esc(g.label || place) + '</b><span>お住まいから' + (DIR_JA[dir] || dir) + 'の向き・約' + km + 'km</span></p>' +
+    '<p class="travel-kind">' + T[0] + '</p><p class="first-body">' + T[1] + '</p>' +
+    '<p class="first-body"><b>この旅先でやると良いこと</b><br>' + TRAVEL_BY_EL[el] + '</p>' +
+    '<p class="first-note">旅に向いている月：<b>' + months + '</b>' + (km > 3000 ? '　※遠い旅先は、飛行機の航路（最短ルート）の出発の向きで見ています。' : '') + (g.approx ? '　※場所が大まかなため、向きと距離は目安です。' : '') + '</p></div>';
+}
+document.addEventListener('click', function(e) { if (e.target.closest && e.target.closest('#travelBtn')) runTravel(); });
+document.addEventListener('keydown', function(e) { if (e.key === 'Enter' && e.target && e.target.id === 'travelInput') runTravel(); });
 
 // ━━ 最初の画面（やさしい要約） ━━
 var YEAR27_PLAIN = {
@@ -1030,14 +1106,18 @@ function firstScreenHTML(d) {
     h += '<div class="first-sec"><p class="first-title">おすすめの神社・聖地</p>' + d.sacredList.slice(0, 3).map(function(it) {
       var c = it.compat;
       return '<div class="first-site"><b>' + it.name + '</b><span>' + it.place + '</span>' +
-        '<small>あなたの守護神（' + d.mainDir + '方位）にちなんだ場所' + (c ? '。お住まいから約' + c.km + 'km（相性：' + ({'◎':'とても良い','○':'良い','△':'お礼参りに向く','▲':'無理のない日程で'}[c.mark] || '') + '）' : '') + '</small></div>';
+        '<small>あなたの守護神（' + (DIR_JA[d.mainDir] || d.mainDir) + 'の向き）にちなんだ場所' + (c ? '。お住まいから約' + c.km + 'km（相性：' + ({'◎':'とても良い','○':'良い','△':'お礼参りに向く','▲':'無理のない日程で'}[c.mark] || '') + '）' : '') + '</small></div>';
     }).join('') + '<p class="first-note">くわしくは、各社寺の公式情報でご確認ください。</p></div>';
   }
+  h += '<div class="first-sec"><p class="first-title">旅先との相性</p><p class="first-body">行き先を入れると、その旅がどんな旅向きか、旅先でやると良いことが分かります。国内の地名のほか、主な海外の都市名や空港コード（HNL、LAX など）も使えます。</p>' +
+    '<div class="travel-form"><input id="travelInput" type="text" placeholder="例：札幌市／ホノルル／LAX"><button type="button" id="travelBtn">調べる</button></div>' +
+    '<p class="first-note" style="margin-top:.4rem">※国内の地名だけ、位置を調べるサービスに送ります。主な海外の都市・空港コードは、送らず、画面の中で調べます。名前・生年月日は送りません。</p><div id="travelOut"></div></div>';
   h += '<p class="first-note">※占いの読み物です。予言ではなく、目安としてお楽しみください。</p></div>';
   return h;
 }
 
 function buildResultHTML(d) {
+  window.__d = d;
   var layerName = LAYER_NAMES[d.mainLayer];
   var an = d.an;
   var chips = d.sounds.map(function(s, i) {
@@ -1127,7 +1207,7 @@ function buildResultHTML(d) {
   h += '<div class="r-sec"><p class="r-sec-label">04 — CONNECTION</p><p class="r-sec-title">つながる神々</p><div class="kami-list">' + kamiRows + '</div></div>';
 
   // 土地
-  h += '<div class="r-sec"><p class="r-sec-label">05 — LAND</p><p class="r-sec-title">土地との縁</p><div class="land-dial">' + landDialSVG(d.mainDir, d.placeDir, d.placeDeg, d.related.map(function(r){ return r.dir; })) + '</div><div class="dial-legend"><span><i style="background:#E0A92A"></i>主となる方位（' + d.mainDir + '）</span>' + (d.related.length ? '<span><i style="background:#5FB3BF"></i>名前の音が指す方位</span>' : '') + (d.placeDir ? '<span><i style="background:repeating-linear-gradient(90deg,#C99A2E 0 3px,transparent 3px 6px)"></i>いま住む地の実方位</span>' : '') + '</div>';
+  h += '<div class="r-sec"><p class="r-sec-label">05 — LAND</p><p class="r-sec-title">土地との縁</p><div class="land-help"><p><b>向きの見かた</b></p><p>天城山（静岡・伊豆）から見て、あなたの住む場所が、どちらの向きにあるか。その向きが、あなたの守護神を決める軸です。</p><p>金色の線と水色の線が近いほど、名前と土地が同じ神様を指していて、ご縁が重なっています。離れていても、まちがいではありません。</p><p>旅行や出張で出かけても、守護神は変わりません。守護神は、暮らしの拠点（住まい）で決まります。</p></div><div class="land-dial">' + landDialSVG(d.mainDir, d.placeDir, d.placeDeg, d.related.map(function(r){ return r.dir; })) + '</div><div class="dial-legend"><span><i style="background:#E0A92A"></i>' + (d.geoResult ? 'あなたの住む場所の向き（' : '主となる向き（') + (DIR_JA[d.mainDir] || d.mainDir) + '）</span>' + (d.related.length ? '<span><i style="background:#5FB3BF"></i>名前の音が指す向き</span>' : '') + (d.placeDir ? '<span><i style="background:repeating-linear-gradient(90deg,#C99A2E 0 3px,transparent 3px 6px)"></i>住む場所の正確な向き</span>' : '') + '</div>';
   if (landRows) h += '<div class="land-rows">' + landRows + '</div>';
   else h += '<div class="r-sec-body">土地の入力がないため、名前の入口の音の方位（' + d.entryDir + '）を使っています。</div>';
   h += '</div>';
@@ -1437,6 +1517,6 @@ async function startReading() {
 document.getElementById('invokeBtn').addEventListener('click', startReading);
 
 </script>
-<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-30d</p>
+<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-30g</p>
 </body>
 </html>
