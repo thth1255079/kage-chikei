@@ -277,6 +277,7 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 .travel-form button{padding:.7rem 1.1rem;border:0;border-radius:8px;background:var(--gold2);color:#fff;font-weight:700;font-size:.95rem;cursor:pointer}
 .travel-res{margin-top:.8rem;padding:.8rem .9rem;border-radius:8px;background:var(--gold-soft)}
 .travel-god{display:flex;gap:.8rem;align-items:center;margin:.8rem 0;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:#FBF8F0}.travel-god img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 14%;flex:none}.travel-god p{margin:0}.travel-god-t{font-size:.7rem;color:var(--dim)}.travel-god-n{font-size:1.02rem;font-weight:bold}.travel-god-s{font-size:.78rem;color:var(--dim);margin-top:.2rem!important;line-height:1.6}
+.trip-map{text-align:center;margin:.8rem 0}.trip-dial{width:220px;max-width:70%}.trip3{margin:.8rem 0;padding:.7rem .9rem;border-left:3px solid #B5543A;background:#FBF8F0}.trip3-t{margin:0 0 .3rem;font-size:.78rem;color:var(--dim)}.trip3 ol{margin:0;padding-left:1.3rem;font-size:.88rem;line-height:1.8}
 .travel-head{margin:0;font-family:var(--sans);font-size:1rem}.travel-head span{margin-left:.6rem;font-size:.78rem;color:var(--dim)}
 .travel-kind{margin:.5rem 0 .3rem;font-family:var(--sans);font-size:1.05rem;font-weight:700;color:var(--gold)}
 .save-row{display:flex;gap:.5rem;align-items:flex-start;margin-top:1rem;font-size:.78rem;color:var(--dim);line-height:1.7}
@@ -1009,6 +1010,30 @@ var TRAVEL_BY_EL = {
   "金": "お守りや記念になるものを一つだけ選ぶ／いらないものを手放す",
   "水": "海や川、水辺で過ごす／ゆっくり休んで、次の準備をする"
 };
+var TRIP3 = {
+  "木": ["旅の前：行き先で歩く道を一本だけ決めておく","着いたら：まず外に出て、深呼吸をする","帰ったら：始めたいことを一つ書き出す"],
+  "火": ["旅の前：会いたい人や食べたいものを一つ決める","着いたら：写真を一枚撮って、誰かに送る","帰ったら：旅の話を誰かに話す"],
+  "土": ["旅の前：荷物を軽くして、予定を詰めすぎない","着いたら：まず座って、温かいものを飲む","帰ったら：足元の暮らしを整える"],
+  "金": ["旅の前：持ち物を見直して、一つ手放す","着いたら：記念になるものを一つだけ選ぶ","帰ったら：いらないものを一つ片づける"],
+  "水": ["旅の前：早めに寝て、体を休めておく","着いたら：水辺や静かな場所で、ぼんやりする","帰ったら：数日はゆっくり過ごして、次の準備をする"]
+};
+function tripDialSVG(dir, km, name) {
+  var i = DIRS16.indexOf(dir), cx = 110, cy = 110, R = 84;
+  var r = Math.max(22, Math.min(R, 22 + Math.log(Math.max(km, 10)) / Math.log(20000) * (R - 22)));
+  var a = (i * 22.5 - 90) * Math.PI / 180, px = cx + r * Math.cos(a), py = cy + r * Math.sin(a);
+  var t = '';
+  [['北',0],['東',90],['南',180],['西',270]].forEach(function(x) { var b = (x[1] - 90) * Math.PI / 180; t += '<text x="' + (cx + 100 * Math.cos(b)) + '" y="' + (cy + 100 * Math.sin(b) + 4) + '" text-anchor="middle" font-size="11" fill="#8A8470">' + x[0] + '</text>'; });
+  var ticks = '';
+  for (var k = 0; k < 16; k++) { var q = (k * 22.5 - 90) * Math.PI / 180; ticks += '<line x1="' + (cx + R * Math.cos(q)) + '" y1="' + (cy + R * Math.sin(q)) + '" x2="' + (cx + (R + 5) * Math.cos(q)) + '" y2="' + (cy + (R + 5) * Math.sin(q)) + '" stroke="#B9B196"/>'; }
+  var lx = px < cx ? px + 7 : px - 7, anchor = px < cx ? 'start' : 'end';
+  return '<svg viewBox="0 0 220 220" class="trip-dial" role="img" aria-label="天城から見た旅先の向き"><circle cx="110" cy="110" r="84" fill="#FBF8F0" stroke="#D8D0B8"/><circle cx="110" cy="110" r="53" fill="none" stroke="#E6E0CC" stroke-dasharray="3 3"/>' + ticks + t +
+    '<line x1="110" y1="110" x2="' + px + '" y2="' + py + '" stroke="#B5543A" stroke-width="1.6"/><circle cx="110" cy="110" r="5" fill="#2A2A2A"/><text x="110" y="128" text-anchor="middle" font-size="9" fill="#555">天城</text>' +
+    '<circle cx="' + px + '" cy="' + py + '" r="6" fill="#B5543A"/><text x="' + lx + '" y="' + (py - 9) + '" text-anchor="' + anchor + '" font-size="10" fill="#B5543A">' + esc(name) + '</text></svg>';
+}
+function trip3HTML(el) {
+  var L = TRIP3[el] || []; if (!L.length) return '';
+  return '<div class="trip3"><p class="trip3-t">旅の三つの扉（岩戸が閉じて、開いて、光を持ち帰る）</p><ol>' + L.map(function(x) { return '<li>' + x + '</li>'; }).join('') + '</ol></div>';
+}
 var WORLD_CITIES = [
 ["ホノルル","Honolulu","HNL",21.319,-157.922],["ハワイ","Hawaii","",21.319,-157.922],["ロサンゼルス","Los Angeles","LAX",33.942,-118.408],["サンフランシスコ","San Francisco","SFO",37.619,-122.375],
 ["シアトル","Seattle","SEA",47.449,-122.309],["ラスベガス","Las Vegas","LAS",36.080,-115.152],["ニューヨーク","New York","JFK",40.641,-73.778],["ボストン","Boston","BOS",42.364,-71.005],
@@ -1074,7 +1099,8 @@ async function travelCore(d, place, dateStr, out) {
     travelDayHTML(d, dateStr, el) +
     '<p class="travel-kind">' + T[0] + '</p><p class="first-body">' + T[1] + '</p>' +
     '<p class="first-body"><b>この旅先でやると良いこと</b><br>' + TRAVEL_BY_EL[el] + '</p>' +
-    godHTML +
+    '<div class="trip-map">' + tripDialSVG(gDir, Math.round(distKm(AMAGI.lat, AMAGI.lon, g.lat, g.lon)), g.label || place) + '<p class="first-note">天城（伊豆）を中心にした、行き先の向きの図です。中心に近いほど近く、外ほど遠い旅先です。</p></div>' +
+    godHTML + trip3HTML(el) +
     '<p class="first-note">旅に向いている月：<b>' + months + '</b>' + (km > 3000 ? '　※遠い旅先は、飛行機の航路（最短ルート）の出発の向きで見ています。' : '') + (g.approx ? '　※場所が大まかなため、向きと距離は目安です。' : '') + '</p></div>';
 }
 async function runTravel() {
