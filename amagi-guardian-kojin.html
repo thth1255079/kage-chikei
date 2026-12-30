@@ -260,6 +260,14 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 .first-site b{font-size:1rem}
 .first-site span{margin-left:.6rem;font-size:.82rem;color:var(--dim)}
 .first-site small{display:block;margin-top:.2rem;font-size:.78rem;color:var(--dim);line-height:1.7}
+.luck-row{padding:.6rem 0;border-top:1px solid var(--line);font-family:var(--sans)}
+.luck-row:first-of-type{border-top:0}
+.luck-head{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+.luck-head b{font-size:1rem}
+.luck-stars{color:var(--gold2);letter-spacing:.1em}
+.luck-stars i{font-style:normal;color:#e4dcc6}
+.luck-head small{margin-left:auto;font-size:.75rem;color:var(--dim)}
+.luck-row p{margin:.3rem 0 0;font-size:.88rem;line-height:1.8;color:var(--ink)}
 .first-note{margin:.5rem 0 0;font-family:var(--sans);font-size:.72rem;color:var(--dim);line-height:1.7}
 details.more{margin:1rem 0}
 details.more>summary{list-style:none;cursor:pointer;text-align:center;padding:.95rem 1rem;border:1px solid var(--gold);border-radius:8px;background:#fff;color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:.95rem}
@@ -977,6 +985,23 @@ var MONTH_PLAIN = {
   "金": "決める・手放すのに",
   "水": "休んで、次の準備をするのに"
 };
+var LUCK_DEF = [
+  ['仕事運', '火金', ['評価されやすい一年です。表に出る場面を、ためらわずに選びましょう。','着実に積み重ねる年です。目立たなくても、実績は残ります。','無理に広げず、いまの仕事を整える年です。']],
+  ['金運', '土水', ['お金の流れが良くなりやすい年です。使い道を決めて、ためる意識を持つと増えます。','大きくは動かない年です。入るお金と出るお金を、見える形にしておきましょう。','大きな支出や契約は、急がない年です。足もとの整理を先にしましょう。']],
+  ['恋愛運', '木火', ['出会いも、関係を深めることも、進みやすい年です。自分から一歩出ましょう。','ゆっくり育つ年です。気持ちを言葉にすると、進みます。','焦らず、自分を整える年です。無理に動かないほうが、うまくいきます。']]
+];
+function luckHTML(nm) {
+  var rows = LUCK_DEF.map(function(L) {
+    var ms = nm.months.map(function(m, i) { m.i = i; return m; }).filter(function(m) { return L[1].indexOf(m.el) >= 0; });
+    var avg = ms.reduce(function(a, m) { return a + m.you + m.god; }, 0) / (ms.length || 1);
+    var st = Math.max(1, Math.min(5, Math.round(3 + avg * 0.75)));
+    var best = ms.slice().sort(function(a, b) { return (b.you + b.god) - (a.you + a.god) || a.i - b.i; }).slice(0, 2)
+      .sort(function(a, b) { return a.i - b.i; }).map(function(m) { return m.label; }).join('・');
+    var txt = L[2][st >= 4 ? 0 : (st === 3 ? 1 : 2)];
+    return '<div class="luck-row"><div class="luck-head"><b>' + L[0] + '</b><span class="luck-stars">' + '★★★★★'.slice(0, st) + '<i>' + '★★★★★'.slice(st) + '</i></span><small>良い月：' + best + '</small></div><p>' + txt + '</p></div>';
+  }).join('');
+  return '<div class="first-sec"><p class="first-title">2027年の運勢</p>' + rows + '</div>';
+}
 function firstScreenHTML(d) {
   var nm = namiCompute(d), yp = YEAR27_PLAIN[d.gogyo];
   var h = '<div class="first">';
@@ -986,6 +1011,7 @@ function firstScreenHTML(d) {
     '<p class="first-body">' + yp[0] + yp[1] + '</p>' +
     '<p class="first-body">' + GOD_PLAIN[namiScore(nm.gEl, '火')] + '</p>' +
     '<p class="first-key">今年の心がけ：<b>' + yp[2] + '</b></p></div>';
+  h += luckHTML(nm);
   // 動きやすい月
   var byScore = function(a, b) { return (b.you + b.god) - (a.you + a.god) || a.i - b.i; };
   var all = nm.months.map(function(m, i) { m.i = i; return m; });
@@ -1407,6 +1433,6 @@ async function startReading() {
 document.getElementById('invokeBtn').addEventListener('click', startReading);
 
 </script>
-<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-30b</p>
+<p style="text-align:center;font-size:.7rem;color:#8A8470;padding:0 1.2rem .6rem;line-height:1.7">ホツマツタヱやフトマニに着想を得た、岩戸開き占い独自の解釈です。文献研究の進展に伴い、内容は随時更新されます。</p><p style="text-align:center;font-size:.66rem;color:#B5AE98;padding:0 0 1.6rem">v2026-12-30c</p>
 </body>
 </html>
