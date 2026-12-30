@@ -277,7 +277,7 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 .travel-form button{padding:.7rem 1.1rem;border:0;border-radius:8px;background:var(--gold2);color:#fff;font-weight:700;font-size:.95rem;cursor:pointer}
 .travel-res{margin-top:.8rem;padding:.8rem .9rem;border-radius:8px;background:var(--gold-soft)}
 .travel-god{display:flex;gap:.8rem;align-items:center;margin:.8rem 0;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:#FBF8F0}.travel-god img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 14%;flex:none}.travel-god p{margin:0}.travel-god-t{font-size:.7rem;color:var(--dim)}.travel-god-n{font-size:1.02rem;font-weight:bold}.travel-god-s{font-size:.78rem;color:var(--dim);margin-top:.2rem!important;line-height:1.6}
-.trip-map{text-align:center;margin:.8rem 0}.trip-dial{width:220px;max-width:70%}.trip3{margin:.8rem 0;padding:.7rem .9rem;border-left:3px solid #B5543A;background:#FBF8F0}.trip3-t{margin:0 0 .3rem;font-size:.78rem;color:var(--dim)}.trip3-q{display:inline-block;margin:.2rem 0;color:#6b5a3a;font-size:.82rem}.trip3 ol{margin:0;padding-left:1.3rem;font-size:.88rem;line-height:1.8}
+.trip-map{text-align:center;margin:.8rem 0}.trip-dial{width:220px;max-width:70%}.trip3{margin:.8rem 0;padding:.7rem .9rem;border-left:3px solid #B5543A;background:#FBF8F0}.trip3-t{margin:0 0 .3rem;font-size:.78rem;color:var(--dim)}.trip-sites{margin:.8rem 0}.ts-item{margin:.5rem 0;padding:.6rem .8rem;border:1px solid var(--line);border-radius:8px;background:#FBF8F0}.ts-item b{font-size:.95rem}.ts-item span{display:block;font-size:.72rem;color:var(--dim);margin:.1rem 0}.ts-item p{margin:.2rem 0 0;font-size:.84rem;line-height:1.7}.trip3-q{display:inline-block;margin:.2rem 0;color:#6b5a3a;font-size:.82rem}.trip3 ol{margin:0;padding-left:1.3rem;font-size:.88rem;line-height:1.8}
 .travel-head{margin:0;font-family:var(--sans);font-size:1rem}.travel-head span{margin-left:.6rem;font-size:.78rem;color:var(--dim)}
 .travel-kind{margin:.5rem 0 .3rem;font-family:var(--sans);font-size:1.05rem;font-weight:700;color:var(--gold)}
 .save-row{display:flex;gap:.5rem;align-items:flex-start;margin-top:1rem;font-size:.78rem;color:var(--dim);line-height:1.7}
@@ -1017,6 +1017,13 @@ var TRIP3 = {
   "金": ["で買いたい記念の品の候補を一つ決めて、予算も決めておく","で、記念の品を一つだけ選ぶ（買う前に10分考える）"],
   "水": ["の水辺（川・海・池・噴水）を、地図で一つ探しておく","の水辺を一つ見つけて、5分だけ立ち止まる"]
 };
+var WORLD_SITES = [["ストーンヘンジ", "イギリス", 51.179, -1.826, "ストーンサークル", "約5000年前に造られた環状の巨石群。夏至と冬至の日の出・日の入りの方向と重なる配置だと、広く言われています。"], ["エーヴベリー", "イギリス", 51.429, -1.854, "ストーンサークル", "世界最大級の環状列石。村ごと石の輪の中に入っている、珍しい聖地です。"], ["カラニッシュ立石", "イギリス（スコットランド）", 58.198, -6.745, "ストーンサークル", "ルイス島にある、十字形に石が立つ環状列石。約5000年前のものとされます。"], ["ブロドガー環状列石", "イギリス（スコットランド）", 59.001, -3.23, "ストーンサークル", "オークニー諸島の、湖にはさまれた大きな石の輪。周辺には新石器時代の遺跡が集まります。"], ["ニューグレンジ", "アイルランド", 53.695, -6.476, "古代の墳墓", "約5200年前の石の墳墓。冬至の朝日が、奥の部屋まで差しこむように造られています。"], ["カルナック列石", "フランス（ブルターニュ）", 47.584, -3.079, "巨石群", "数千本の石が何列にも並ぶ、世界最大級の巨石群。新石器時代に立てられました。"], ["アルメンドレスの環状列石", "ポルトガル", 38.558, -8.06, "ストーンサークル", "イベリア半島で最大級の石の輪。約6000年前のものとされます。"], ["ゴゼック環状遺跡", "ドイツ", 51.195, 11.873, "古代の環状遺跡", "約7000年前の円形の遺跡。冬至の日の出・日の入りに合わせた入口があると考えられています。"], ["エクスターンシュタイネ", "ドイツ", 51.868, 8.917, "岩の聖地", "森の中にそびえる巨大な岩。古くから人が集まる場所とされ、岩に彫られた祭壇もあります。"], ["ガムラ・ウプサラ", "スウェーデン", 59.899, 17.633, "古墳と神殿の跡", "北欧の古い神々の祭祀の中心だったと伝えられる場所。大きな古墳が並びます。"], ["ハガール・イム神殿", "マルタ", 35.828, 14.442, "巨石神殿", "約5600年前に築かれた、石の神殿。ストーンヘンジより古いとされます。"], ["デルフォイ", "ギリシャ", 38.482, 22.501, "古代の神託所", "古代ギリシャで、人々が神のお告げを聞きに来た聖地。アポロン神殿の跡があります。"], ["エフェソス", "トルコ", 37.941, 27.342, "古代都市と神殿", "女神アルテミスの大神殿があった古代都市。神殿の一部の柱が、今も残ります。"], ["ギョベクリ・テペ", "トルコ", 37.223, 38.923, "埋もれた神殿", "約1万1千年前の、石柱が円形に並ぶ遺跡。人の手で埋め戻されたと考えられており、世界最古級の神殿とされます。"], ["ペトラ", "ヨルダン", 30.329, 35.444, "岩を彫った神殿都市", "赤い岩山を彫って造られた古代都市。聖なる場所として、岩に彫られた神殿が残ります。"], ["ギザのピラミッド", "エジプト", 29.979, 31.134, "古代の神殿・墓", "カイロ近くの三大ピラミッドとスフィンクス。太陽の神と深く結びついた場所です。"], ["カルナック神殿", "エジプト（ルクソール）", 25.719, 32.657, "古代の神殿", "古代エジプト最大級の神殿群。巨大な石柱が林のように並びます。"], ["アブ・シンベル神殿", "エジプト", 22.336, 31.626, "岩窟の神殿", "岩山を彫って造られた神殿。年に2回、朝日が奥の神像まで差すと言われます。"], ["ラリベラの岩窟教会", "エチオピア", 12.032, 39.047, "岩窟の聖地", "岩を上から掘り下げて造った教会群。今も巡礼の人が訪れます。"], ["グレート・ジンバブエ", "ジンバブエ", -20.267, 30.934, "石の都市遺跡", "石を積み上げた大きな遺跡。国の名前の由来になった場所です。"], ["カイラス山", "チベット（中国）", 31.068, 81.312, "聖山", "複数の宗教で聖なる山とされ、登らずに周りを巡礼します。"], ["ハンピ", "インド", 15.335, 76.46, "古代の寺院群", "巨石の丘に、寺院や遺跡が広がる世界遺産。"], ["コナーラクの太陽寺院", "インド", 19.888, 86.095, "太陽の神殿", "太陽神の馬車をかたどった石の寺院。車輪の彫刻が有名です。"], ["バガン", "ミャンマー", 21.172, 94.859, "仏教遺跡群", "平野に数千の寺院や仏塔が並ぶ聖地。朝日に染まる景色が知られます。"], ["アンコール・ワット", "カンボジア", 13.413, 103.867, "寺院", "12世紀に造られた、世界最大級の石の寺院。夜明けの参拝が人気です。"], ["ボロブドゥール", "インドネシア", -7.608, 110.204, "仏教寺院", "火山灰と森にうもれていたものを、19世紀に再発見した大きな石の寺院。"], ["石窟庵", "韓国", 35.795, 129.348, "石窟寺院", "山の中の石窟に、石の仏像がまつられている寺。8世紀の創建とされます。"], ["マウナ・ケア", "ハワイ", 19.821, -155.468, "聖山", "ハワイの人々にとって、天と地をつなぐ聖なる山。"], ["ウルル", "オーストラリア", -25.344, 131.037, "聖なる巨岩", "先住民アナングの人々にとって、大切な聖地。登ることは禁じられています。"], ["ラパ・ヌイのモアイ", "チリ（イースター島）", -27.113, -109.35, "石像の聖地", "島に点在する巨大な石像。先祖をかたどったとされます。"], ["ナン・マドール", "ミクロネシア", 6.845, 158.335, "海上の石の遺跡", "ポンペイ島の沖合に、石の人工島が連なる遺跡。"], ["テオティワカン", "メキシコ", 19.693, -98.844, "古代都市", "太陽と月のピラミッドで知られる、古代の聖なる都市。"], ["チチェン・イッツァ", "メキシコ", 20.684, -88.568, "マヤの神殿", "春分と秋分に、階段に蛇の影が現れると言われるピラミッド。"], ["ティカル", "グアテマラ", 17.222, -89.622, "マヤの神殿群", "密林の中にそびえるマヤの大神殿。"], ["カホキア墳丘群", "アメリカ", 38.655, -90.061, "古代の墳丘", "北米で最大級の、古い土の墳丘が並ぶ遺跡。"], ["マチュピチュ", "ペルー", -13.163, -72.545, "山上の聖地", "山の上に築かれた、インカの石の都市。太陽を測る石も残ります。"], ["ナスカの地上絵", "ペルー", -14.739, -75.13, "巨大な地上絵", "砂漠の大地に描かれた、巨大な絵。何のためかは、今も研究が続いています。"], ["ティワナク", "ボリビア", -16.555, -68.673, "古代の石の神殿", "標高約3800mの高原にある、古い石の神殿遺跡。太陽の門が有名です。"]];
+function sitesNearHTML(g) {
+  var L = WORLD_SITES.map(function(x) { return { n: x[0], c: x[1], k: x[4], t: x[5], km: Math.round(distKm(g.lat, g.lon, x[2], x[3])) }; }).filter(function(x) { return x.km <= 900; }).sort(function(a, b) { return a.km - b.km; }).slice(0, 3);
+  if (!L.length) return { html: '', first: null };
+  var h = '<div class="trip-sites"><p class="trip3-t">近くの、古い聖地</p>' + L.map(function(x) { return '<div class="ts-item"><b>' + x.n + '</b><span>' + x.c + '・' + (x.km < 30 ? 'すぐ近く' : '約' + x.km + 'km') + '・' + x.k + '</span><p>' + x.t + '</p></div>'; }).join('') + '<p class="first-note">一般に知られている範囲の紹介です。公開状況や行き方は、行く前に調べてください。</p></div>';
+  return { html: h, first: L[0] };
+}
 function tripDialSVG(dir, km, name) {
   var i = DIRS16.indexOf(dir), cx = 110, cy = 110, R = 84;
   var r = Math.max(22, Math.min(R, 22 + Math.log(Math.max(km, 10)) / Math.log(20000) * (R - 22)));
@@ -1030,12 +1037,12 @@ function tripDialSVG(dir, km, name) {
     '<line x1="110" y1="110" x2="' + px + '" y2="' + py + '" stroke="#B5543A" stroke-width="1.6"/><circle cx="110" cy="110" r="5" fill="#2A2A2A"/><text x="110" y="128" text-anchor="middle" font-size="9" fill="#555">天城</text>' +
     '<circle cx="' + px + '" cy="' + py + '" r="6" fill="#B5543A"/><text x="' + lx + '" y="' + (py - 9) + '" text-anchor="' + anchor + '" font-size="10" fill="#B5543A">' + esc(name) + '</text></svg>';
 }
-function trip3HTML(el, place, gk) {
+function trip3HTML(el, place, gk, site) {
   var L = TRIP3[el]; if (!L) return '';
   var tg = gk ? gk.tagline : '';
   var li = [
     '旅の前：' + (gk ? esc(gk.name) + 'について、次の一行を読んでおく。<br><span class="trip3-q">' + esc(tg) + '</span><br>さらに、' : '') + esc(place) + L[0],
-    '着いたら：' + esc(place) + L[1],
+    '着いたら：' + (site ? esc(site.n) + '（' + (site.km < 30 ? 'すぐ近く' : '約' + site.km + 'km') + '）に行ける日があるか、予定を見る。行けなければ、' : '') + esc(place) + L[1],
     '帰ったら：' + (tg ? 'この神様の一行に重ねて、この旅で始まったこと・終わったことを、一言書く' : 'この旅で始まったこと・終わったことを、一言書く')
   ];
   return '<div class="trip3"><p class="trip3-t">旅の三つの扉（岩戸が閉じて、開いて、光を持ち帰る）</p><ol>' + li.map(function(x) { return '<li>' + x + '</li>'; }).join('') + '</ol></div>';
@@ -1095,7 +1102,7 @@ async function travelCore(d, place, dateStr, out) {
   var T = TRAVEL_BY_REL[namiScore(me, el)];
   var months = namiTopMonths(namiCompute(d), NAMI_PURPOSES[8]).map(function(m) { return m.label; }).join('・');
   var gDir = degToDir(bearingFrom(AMAGI.lat, AMAGI.lon, g.lat, g.lon)), gk = KAMI_DATA[gDir] && KAMI_DATA[gDir][d.mainLayer];
-  var godHTML = '';
+  var sitesH = sitesNearHTML(g), godHTML = '';
   if (gk) {
     var gimg = KAMI_ART[gk.name] || KAMI_2027_ART[gk.name];
     godHTML = '<div class="travel-god">' + (gimg ? '<img src="' + gimg + '" alt="' + esc(gk.name) + '" loading="lazy">' : '') +
@@ -1106,7 +1113,7 @@ async function travelCore(d, place, dateStr, out) {
     '<p class="travel-kind">' + T[0] + '</p><p class="first-body">' + T[1] + '</p>' +
     '<p class="first-body"><b>この旅先でやると良いこと</b><br>' + TRAVEL_BY_EL[el] + '</p>' +
     '<div class="trip-map">' + tripDialSVG(gDir, Math.round(distKm(AMAGI.lat, AMAGI.lon, g.lat, g.lon)), g.label || place) + '<p class="first-note">天城（伊豆）を中心にした、行き先の向きの図です。中心に近いほど近く、外ほど遠い旅先です。</p></div>' +
-    godHTML + trip3HTML(el, g.label || place, gk) +
+    godHTML + sitesH.html + trip3HTML(el, g.label || place, gk, sitesH.first) +
     '<p class="first-note">旅に向いている月：<b>' + months + '</b>' + (km > 3000 ? '　※遠い旅先は、飛行機の航路（最短ルート）の出発の向きで見ています。' : '') + (g.approx ? '　※場所が大まかなため、向きと距離は目安です。' : '') + '</p></div>';
 }
 async function runTravel() {
