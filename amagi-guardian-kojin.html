@@ -276,6 +276,7 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 .travel-form input{flex:1;min-width:0;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;font-size:1rem;font-family:var(--sans)}
 .travel-form button{padding:.7rem 1.1rem;border:0;border-radius:8px;background:var(--gold2);color:#fff;font-weight:700;font-size:.95rem;cursor:pointer}
 .travel-res{margin-top:.8rem;padding:.8rem .9rem;border-radius:8px;background:var(--gold-soft)}
+.travel-god{display:flex;gap:.8rem;align-items:center;margin:.8rem 0;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:#FBF8F0}.travel-god img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 14%;flex:none}.travel-god p{margin:0}.travel-god-t{font-size:.7rem;color:var(--dim)}.travel-god-n{font-size:1.02rem;font-weight:bold}.travel-god-s{font-size:.78rem;color:var(--dim);margin-top:.2rem!important;line-height:1.6}
 .travel-head{margin:0;font-family:var(--sans);font-size:1rem}.travel-head span{margin-left:.6rem;font-size:.78rem;color:var(--dim)}
 .travel-kind{margin:.5rem 0 .3rem;font-family:var(--sans);font-size:1.05rem;font-weight:700;color:var(--gold)}
 .save-row{display:flex;gap:.5rem;align-items:flex-start;margin-top:1rem;font-size:.78rem;color:var(--dim);line-height:1.7}
@@ -1062,10 +1063,18 @@ async function travelCore(d, place, dateStr, out) {
   var km = Math.round(distKm(home.lat, home.lon, g.lat, g.lon));
   var T = TRAVEL_BY_REL[namiScore(me, el)];
   var months = namiTopMonths(namiCompute(d), NAMI_PURPOSES[8]).map(function(m) { return m.label; }).join('・');
+  var gDir = degToDir(bearingFrom(AMAGI.lat, AMAGI.lon, g.lat, g.lon)), gk = KAMI_DATA[gDir] && KAMI_DATA[gDir][d.mainLayer];
+  var godHTML = '';
+  if (gk) {
+    var gimg = KAMI_ART[gk.name] || KAMI_2027_ART[gk.name];
+    godHTML = '<div class="travel-god">' + (gimg ? '<img src="' + gimg + '" alt="' + esc(gk.name) + '" loading="lazy">' : '') +
+      '<div><p class="travel-god-t">この土地の神様</p><p class="travel-god-n">' + esc(gk.name) + '</p><p class="travel-god-s">天城から見て' + (DIR_JA[gDir] || gDir) + 'の向き・あなたの層（' + {ten:'天',chi:'地',umi:'海'}[d.mainLayer] + '）の神様です。旅の前に、心の中で挨拶をしてみてください。</p></div></div>';
+  }
   out.innerHTML = '<div class="travel-res"><p class="travel-head"><b>' + esc(g.label || place) + '</b><span>お住まいから' + (DIR_JA[dir] || dir) + 'の向き・約' + km + 'km</span></p>' +
     travelDayHTML(d, dateStr, el) +
     '<p class="travel-kind">' + T[0] + '</p><p class="first-body">' + T[1] + '</p>' +
     '<p class="first-body"><b>この旅先でやると良いこと</b><br>' + TRAVEL_BY_EL[el] + '</p>' +
+    godHTML +
     '<p class="first-note">旅に向いている月：<b>' + months + '</b>' + (km > 3000 ? '　※遠い旅先は、飛行機の航路（最短ルート）の出発の向きで見ています。' : '') + (g.approx ? '　※場所が大まかなため、向きと距離は目安です。' : '') + '</p></div>';
 }
 async function runTravel() {
