@@ -277,7 +277,7 @@ table.attr tr:last-child th,table.attr tr:last-child td{border-bottom:none}
 .travel-form button{padding:.7rem 1.1rem;border:0;border-radius:8px;background:var(--gold2);color:#fff;font-weight:700;font-size:.95rem;cursor:pointer}
 .travel-res{margin-top:.8rem;padding:.8rem .9rem;border-radius:8px;background:var(--gold-soft)}
 .travel-god{display:flex;gap:.8rem;align-items:center;margin:.8rem 0;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:#FBF8F0}.travel-god img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 14%;flex:none}.travel-god p{margin:0}.travel-god-t{font-size:.7rem;color:var(--dim)}.travel-god-n{font-size:1.02rem;font-weight:bold}.travel-god-s{font-size:.78rem;color:var(--dim);margin-top:.2rem!important;line-height:1.6}
-.trip-map{text-align:center;margin:.8rem 0}.trip-dial{width:220px;max-width:70%}.trip3{margin:.8rem 0;padding:.7rem .9rem;border-left:3px solid #B5543A;background:#FBF8F0}.trip3-t{margin:0 0 .3rem;font-size:.78rem;color:var(--dim)}.trip-sites{margin:.8rem 0}.ts-item{margin:.5rem 0;padding:.6rem .8rem;border:1px solid var(--line);border-radius:8px;background:#FBF8F0}.ts-item b{font-size:.95rem}.ts-item span{display:block;font-size:.72rem;color:var(--dim);margin:.1rem 0}.ts-item p{margin:.2rem 0 0;font-size:.84rem;line-height:1.7}.lucky-trip{display:flex;gap:.6rem;margin:.8rem 0 .2rem}.lt-item{flex:1;display:flex;gap:.5rem;align-items:center;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:#FBF8F0}.lt-item small{display:block;font-size:.68rem;color:var(--dim)}.lt-item b{font-size:.92rem}.lt-sw{width:26px;height:26px;border-radius:50%;border:1px solid #C8C0A8;flex:none}.lt-ic{width:26px;height:26px;line-height:26px;text-align:center;color:#B5543A;font-size:1.1rem;flex:none}.trip3-q{display:inline-block;margin:.2rem 0;color:#6b5a3a;font-size:.82rem}.trip3 ol{margin:0;padding-left:1.3rem;font-size:.88rem;line-height:1.8}
+.trip-map{text-align:center;margin:.8rem 0}.trip-dial{width:220px;max-width:70%}.trip3{margin:.8rem 0;padding:.7rem .9rem;border-left:3px solid #B5543A;background:#FBF8F0}.trip3-t{margin:0 0 .3rem;font-size:.78rem;color:var(--dim)}.trip-sites{margin:.8rem 0}.ts-item{margin:.5rem 0;padding:.6rem .8rem;border:1px solid var(--line);border-radius:8px;background:#FBF8F0}.ts-item b{font-size:.95rem}.ts-item span{display:block;font-size:.72rem;color:var(--dim);margin:.1rem 0}.ts-item p{margin:.2rem 0 0;font-size:.84rem;line-height:1.7}.lucky-trip{display:flex;gap:.6rem;margin:.8rem 0 .2rem}.lt-item{flex:1;display:flex;gap:.5rem;align-items:center;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:#FBF8F0}.lt-item small{display:block;font-size:.68rem;color:var(--dim)}.lt-item b{font-size:.92rem}.lt-sw{width:26px;height:26px;border-radius:50%;border:1px solid #C8C0A8;flex:none}.lt-ic{width:26px;height:26px;line-height:26px;text-align:center;color:#B5543A;font-size:1.1rem;flex:none}.kenkyu{font-style:normal;font-size:.62rem;color:#8A7040;border:1px solid #D8C58A;border-radius:3px;padding:0 .3rem;margin-left:.3rem;vertical-align:middle}.first-days{margin:.6rem 0 .2rem;padding:.5rem .7rem;background:#fff;border:1px dashed #D8C58A;border-radius:6px;font-size:.88rem;line-height:1.9}.when-how{margin:.3rem 0}.wh-row{display:flex;justify-content:space-between;gap:.6rem;padding:.4rem 0;border-bottom:1px solid var(--line);font-size:.9rem}.wh-row span{color:var(--dim)}.first-pick{background:#FBF4DF;border-color:#E7CB80}.first-pick-n{margin:.1rem 0 .4rem;font-size:1.25rem;font-weight:bold}.trip3-q{display:inline-block;margin:.2rem 0;color:#6b5a3a;font-size:.82rem}.trip3 ol{margin:0;padding-left:1.3rem;font-size:.88rem;line-height:1.8}
 .travel-head{margin:0;font-family:var(--sans);font-size:1rem}.travel-head span{margin-left:.6rem;font-size:.78rem;color:var(--dim)}
 .travel-kind{margin:.5rem 0 .3rem;font-family:var(--sans);font-size:1.05rem;font-weight:700;color:var(--gold)}
 .save-row{display:flex;gap:.5rem;align-items:flex-start;margin-top:1rem;font-size:.78rem;color:var(--dim);line-height:1.7}
@@ -1237,25 +1237,117 @@ function luckHTML(nm) {
   }).join('');
   return '<div class="first-sec"><p class="first-title">2027年の運勢</p><p class="first-note" style="margin:-.3rem 0 .6rem">仕事運・金運・恋愛運の3つを、星の数（5つが最高）で見ます。</p>' + rows + '</div>';
 }
+var SHRINE_LIST = [["出雲大社", "島根県出雲市", "縁", "大国主大神を祀り、男女だけでなく、あらゆるつながりの縁を結ぶ神様と案内されています。", "確認済み", "大国主大神", 1], ["東京大神宮", "東京都千代田区", "縁", "「東京のお伊勢さま」と呼ばれ、縁結びで知られます。神前結婚式を初めて行った神社です。", "確認済み", "", 0], ["赤坂氷川神社", "東京都港区", "縁", "素盞嗚尊と奇稲田姫命の夫婦神、大国主命を祀る、縁結びの神社です。", "一部確認", "", 0], ["川越氷川神社", "埼玉県川越市", "縁", "縁結びで知られる、川越の神社です。", "一部確認", "", 0], ["武蔵一宮氷川神社", "埼玉県さいたま市", "縁初", "大己貴命を祀り、白兎が八上比売との結婚を予言した物語が由緒にあります。初詣の人出も多い神社です。", "一部確認", "須佐之男命・稲田姫命・大己貴命", 0], ["玉前神社", "千葉県長生郡一宮町", "縁", "上総国一之宮。子授け、安産、縁結びで知られます。", "一部確認", "", 0], ["氣多大社", "石川県羽咋市", "縁", "縁結びで有名な、石川の神社です。", "一部確認", "", 0], ["熊野大社", "山形県南陽市", "縁", "縁結びで知られる、山形の神社です。", "一部確認", "", 0], ["八坂神社", "京都府京都市", "縁", "縁結びで有名な、京都の神社。ハート型の絵馬が知られます。", "一部確認", "", 0], ["下鴨神社", "京都府京都市", "縁", "縁結びで知られる、京都の神社です。", "一部確認", "", 0], ["江島神社", "神奈川県藤沢市", "縁", "関東の縁結びスポットとして紹介される神社です。", "一部確認", "", 0], ["日光二荒山神社", "栃木県日光市", "縁", "関東の縁結びスポットとして紹介される神社です。", "一部確認", "", 0], ["足利織姫神社", "栃木県足利市", "縁", "関東の縁結びスポットとして紹介される神社です。", "一部確認", "", 0], ["箱根神社", "神奈川県足柄下郡箱根町", "縁", "縁結びのパワースポットとして紹介される神社です。", "一部確認", "", 0], ["明治神宮", "東京都渋谷区", "初", "初詣の人出が、毎年、全国トップクラスの神社。例年の人出は約310万人です。", "", "", 0], ["鶴岡八幡宮", "神奈川県鎌倉市", "初", "鎌倉の神社。例年の人出は約250万人で、1月1日には歳旦祭があります。", "", "", 0], ["熱田神宮", "愛知県名古屋市", "初", "草薙神剣を祀る、名古屋の古社です。", "", "", 0], ["伏見稲荷大社", "京都府京都市", "初", "全国の稲荷社の総本宮。商売繁盛を祈願する神社です。", "", "", 0], ["住吉大社", "大阪府大阪市", "初", "全国の住吉神社の総本社です。", "", "", 0], ["太宰府天満宮", "福岡県太宰府市", "初", "菅原道真公の御墓所で、受験生の聖地です。", "", "", 0], ["橿原神宮", "奈良県橿原市", "初", "畝傍山の東南の麓にあり、神武天皇と皇后を祀ります。", "", "", 0], ["千葉神社", "千葉県千葉市", "初", "「千葉の妙見さま」と親しまれ、厄除開運・八方除の神社です。", "", "", 0], ["寒川神社", "神奈川県高座郡寒川町", "初", "八方除の守護神として知られ、関八州の総鎮護の神社です。", "", "", 0], ["美保神社", "島根県松江市", "縁", "事代主神を祀り、公式の祈願に良縁成就があります。国譲りにちなむ祭礼も伝わります。", "確認済み", "事代主神・三穂津姫命", 1], ["八重垣神社", "島根県松江市", "縁", "素盞嗚尊と稲田姫命を、出雲の縁結びの大親神様とし、大己貴命も祀られています。", "一部確認", "素盞嗚尊・稲田姫命・大己貴命", 0], ["白兎神社", "鳥取県鳥取市", "縁", "大国主命と八上姫の縁を結んだ、因幡の白うさぎを祀る神社です。", "一部確認", "白兎神", 0], ["賣沼神社", "鳥取県鳥取市", "縁", "八上比売命を主祭神とし、大国主命と結ばれた話から、縁結びと伝えられています。", "一部確認", "八上比売命", 0], ["諏訪大社下社秋宮（境内の子安社）", "長野県諏訪郡下諏訪町", "縁", "境内の子安社の高志沼河姫命は、古来、縁結び・安産・子育ての守護神と説明されています。", "一部確認", "高志沼河姫命（子安社）", 1], ["出雲大社相模分祠", "神奈川県秦野市", "縁", "大国主大神を国譲りの神とし、特に縁結びの神として知られると案内されています。", "確認済み", "大国主大神・事代主大神", 1], ["出雲大社東京分祠", "東京都港区", "縁", "大国主大神を縁結びの神とし、東京の神前結婚式の端緒を開いたと伝わります。", "確認済み", "大国主大神", 0], ["大國魂神社（府中）", "東京都府中市", "縁", "出雲の大国主神と御同神と案内され、縁結びの神として著名とされています。", "確認済み", "大國魂大神", 0], ["神田神社", "東京都千代田区", "縁", "大己貴命を大国主命と同一の神とし、婚姻・関係構築の神と案内しています。", "確認済み", "大己貴命・少彦名命・平将門命", 0], ["常陸国出雲大社", "茨城県笠間市", "縁", "大国主大神を縁結びの神とし、国土を譲ったことも由緒に明記されています。", "確認済み", "大国主大神", 1], ["出雲大社埼玉分院", "埼玉県朝霞市", "縁", "大国主大神を縁むすびの神さまとし、白兎と八上比売の物語を伝えています。", "確認済み", "大国主大神", 0], ["砥鹿神社", "愛知県豊川市", "縁", "大己貴命を、福徳・国土開拓・縁結びの神として尊崇すると案内されています。", "一部確認", "大己貴命", 0], ["大國魂神社（いわき）", "福島県いわき市", "縁", "大己貴命をえんむすびの神様とし、事代主命・須世理比売命も祀られています。", "確認済み", "大己貴命・事代主命・須世理比売命", 1], ["奴奈川神社（天津神社境内）", "新潟県糸魚川市", "縁", "奴奈川媛命と八千矛命を、縁結びの神として信仰すると案内されています。", "確認済み", "奴奈川媛命・八千矛命", 0]];
+async function addShrineLists(d, home) {
+  var me = d.dayEl || d.gogyo;
+  var cand = SHRINE_LIST.map(function(x) { var pc = PREF_XY[prefOf(x[1])]; return { n: x[0], place: x[1], tag: x[2], t: x[3], conf: x[4], god: x[5], kuni: x[6], rough: pc ? distKm(home.lat, home.lon, pc[0], pc[1]) : 1e9 }; })
+    .filter(function(x) { return x.rough < 400; }).sort(function(a, b) { return a.rough - b.rough; }).slice(0, 16);
+  await Promise.all(cand.map(async function(x) {
+    var q = await siteXY(x.place);
+    var la = q ? q.lat : (PREF_XY[prefOf(x.place)] || [0, 0])[0], lo = q ? q.lon : (PREF_XY[prefOf(x.place)] || [0, 0])[1];
+    x.km = Math.round(distKm(home.lat, home.lon, la, lo));
+    x.dir = degToDir(bearingFrom(home.lat, home.lon, la, lo)); x.el = DIR_EL[x.dir]; x.sc = namiScore(me, x.el);
+  }));
+  var near = function(tag) { return cand.filter(function(x) { return x.tag.indexOf(tag) >= 0 && x.km <= 250; }).sort(function(a, b) { return (a.km + (a.conf === '確認済み' ? 0 : 20)) - (b.km + (b.conf === '確認済み' ? 0 : 20)); }).slice(0, 3); };
+  var pool = cand.filter(function(x) { return x.km <= 150; });
+  if (!pool.length) pool = cand.slice().sort(function(a, b) { return a.km - b.km; }).slice(0, 3);
+  pool.sort(function(a, b) { return (b.sc * 10 - b.km / 30 + (b.tag.indexOf('初') >= 0 ? 1 : 0)) - (a.sc * 10 - a.km / 30 + (a.tag.indexOf('初') >= 0 ? 1 : 0)); });
+  var pickBest = function(tag, bonus) {
+    var P = cand.filter(function(x) { return x.tag.indexOf(tag) >= 0 && x.km <= 250; });
+    if (!P.length) return null;
+    P.sort(function(a, b) { return (b.sc * 10 - b.km / 30 + bonus(b)) - (a.sc * 10 - a.km / 30 + bonus(a)); });
+    return P[0];
+  };
+  d.shrines = { en: near('縁'), hat: near('初'), first: pool[0] || null, approx: !!home.approx,
+    hatFirst: pickBest('初', function(x) { return x.tag.indexOf('縁') >= 0 ? 0 : 1; }),
+    enFirst: pickBest('縁', function(x) { return (x.conf === '確認済み' ? 5 : 0) + (x.kuni ? 2 : 0); }) };
+}
+function shrineRowHTML(x) {
+  return '<div class="first-site"><b>' + x.n + (x.conf === '一部確認' ? ' <em class="kenkyu">研究中</em>' : '') + '</b><span>' + x.place + '（お住まいから約' + x.km + 'km・' + (DIR_JA[x.dir] || x.dir) + 'の向き）</span>' + (x.god ? '<span>祀られている神様：' + x.god + '</span>' : '') + '<small>' + x.t + (x.kuni && x.t.indexOf('国譲り') < 0 && x.t.indexOf('国土を譲') < 0 ? ' 国譲りの話が、由緒に伝わります。' : '') + '</small></div>';
+}
+var WKJ = '日月火水木金土';
+function dayLine(cy, cm, dd, me) {
+  var q = dayPillar(cy, cm, dd), sc = namiScore(me, q.stEl) + namiScore(me, q.brEl);
+  return { cy: cy, cm: cm, dd: dd, sc: sc, label: cm + '月' + dd + '日（' + WKJ.charAt(new Date(cy, cm - 1, dd).getDay()) + '）',
+    word: sc >= 3 ? 'とても良い日' : (sc >= 2 ? '良い日' : (sc >= 1 ? 'おだやかな日' : 'ゆっくり過ごす日')) };
+}
+function bestOfDays(list, me) {
+  var L = list.map(function(t) { return dayLine(t[0], t[1], t[2], me); });
+  L.sort(function(a, b) { return b.sc - a.sc || (a.cm * 100 + a.dd) - (b.cm * 100 + b.dd); });
+  return L[0];
+}
+function hatsumodeDaysHTML(d) {
+  var me = d.dayEl || d.gogyo, r1 = [], r2 = [], i;
+  for (i = 1; i <= 3; i++) r1.push([2027, 1, i]);
+  for (i = 4; i <= 15; i++) r2.push([2027, 1, i]);
+  var a = bestOfDays(r1, me), b = bestOfDays(r2, me);
+  return '<p class="first-days"><b>行く日のおすすめ</b><br>三が日なら：<b>' + a.label + '</b>（' + a.word + '）<br>混雑をさけるなら：<b>' + b.label + '</b>（' + b.word + '）</p>';
+}
+function enmusubiDaysHTML(d) {
+  var me = d.dayEl || d.gogyo, nm = namiCompute(d), p = NAMI_PURPOSES[5], cand = [];
+  namiTopMonths(nm, p).forEach(function(m) {
+    var cm = m.i < 11 ? m.i + 2 : 1, cy = m.i < 11 ? 2027 : 2028;
+    for (var dd = 8; dd <= 28; dd++) { var q = dayLine(cy, cm, dd, me); cand.push(q); }
+  });
+  cand.sort(function(a, b) { return b.sc - a.sc || (a.cy * 10000 + a.cm * 100 + a.dd) - (b.cy * 10000 + b.cm * 100 + b.dd); });
+  var pick = cand.slice(0, 2).sort(function(a, b) { return (a.cy * 10000 + a.cm * 100 + a.dd) - (b.cy * 10000 + b.cm * 100 + b.dd); });
+  if (!pick.length) return '';
+  return '<p class="first-days"><b>行く日のおすすめ</b><br>' + pick.map(function(c) { return '<b>' + c.label + '</b>（' + c.word + '）'; }).join('　') + '</p>';
+}
+function shrineCardHTML(title, x, why) {
+  return '<p class="first-pick-n">' + x.n + '</p><p class="first-body">' + x.place + '。お住まいから約' + x.km + 'km（' + (DIR_JA[x.dir] || x.dir) + 'の向き）。' + why + '</p>' +
+    (x.god ? '<p class="first-body">祀られている神様：<b>' + x.god + '</b></p>' : '') + '<p class="first-body">' + x.t + (x.kuni && x.t.indexOf('国譲り') < 0 && x.t.indexOf('国土を譲') < 0 ? ' 国譲りの話が、由緒に伝わります。' : '') + '</p>';
+}
+function shrineFirstHTML(d) {
+  var S = d.shrines, f = S && S.hatFirst;
+  var h = '<div class="first-sec first-pick"><p class="first-title">あなたが、2027年にまず初詣で行く神社</p>';
+  if (f) {
+    var why = f.sc >= 2 ? 'あなたの気を育てる向きにあります。' : (f.sc === 1 ? 'あなたと相性の良い向きにあります。' : '無理なく行ける距離にあります。');
+    h += shrineCardHTML('', f, why);
+  } else h += '<p class="first-body">' + (S ? 'お住まいの近くに、登録している初詣の神社がありませんでした。' : '住まいを入れて占うと、お住まいの近くから、あなたに合う神社が出ます。') + '</p>';
+  h += hatsumodeDaysHTML(d) + '<p class="first-note">日の選び方は、日ごとの五行にもとづく独自の読み方です。三が日は、とても混み合います。</p></div>';
+  return h;
+}
+function enmusubiFirstHTML(d) {
+  var S = d.shrines, f = S && S.enFirst;
+  var h = '<div class="first-sec first-pick"><p class="first-title">縁結びの神様は、ここがおすすめ</p>';
+  if (f) {
+    var why = f.sc >= 2 ? 'あなたの気を育てる向きにあります。' : (f.sc === 1 ? 'あなたと相性の良い向きにあります。' : '無理なく行ける距離にあります。');
+    h += shrineCardHTML('', f, why) + (f.conf === '一部確認' ? '<p class="first-note">この神社の案内は、研究中です。</p>' : '');
+  } else h += '<p class="first-body">' + (S ? 'お住まいの近くに、登録している縁結びの神社がありませんでした。次の「近くの、縁結びの神社」も見てください。' : '住まいを入れて占うと、お住まいの近くの、縁結びの神社が出ます。') + '</p>';
+  h += enmusubiDaysHTML(d) + '<p class="first-note">縁結びの案内は、各神社の公式の説明にもとづきます。日の選び方は、独自の読み方です。</p></div>';
+  return h;
+}
+function whenHowHTML(d, nm) {
+  var byScore = function(a, b) { return (b.you + b.god) - (a.you + a.god) || a.i - b.i; };
+  var all = nm.months.map(function(m, i) { m.i = i; return m; });
+  var act = all.filter(function(m) { return m.el !== '水'; }).sort(byScore), rest = all.filter(function(m) { return m.el === '水'; }).sort(byScore);
+  var top3 = act.concat(rest).slice(0, 3).sort(function(a, b) { return a.i - b.i; });
+  var lab = function(p) { return namiTopMonths(nm, p).map(function(m) { return m.label; }).join('・'); };
+  var rows = [['動きやすい月', top3.map(function(m) { return m.label; }).join('・')], ['何かを始める', lab(NAMI_PURPOSES[0])], ['出会い・恋愛', lab(NAMI_PURPOSES[5])], ['仕事で動く', lab(NAMI_PURPOSES[6])], ['引っ越し', lab(NAMI_PURPOSES[7])], ['旅行', lab(NAMI_PURPOSES[8])], ['休む・準備する', lab(NAMI_PURPOSES[4])]];
+  return '<div class="first-sec"><p class="first-title">2027年、いつ・何をするか</p><div class="when-how">' + rows.map(function(r) { return '<div class="wh-row"><span>' + r[0] + '</span><b>' + (r[1] || '—') + '</b></div>'; }).join('') + '</div><p class="first-note">月は、立春から数える暦の月です。くわしい日は、「もっと詳しく見る」の中にあります。</p></div>';
+}
+function shrineListsHTML(d) {
+  var S = d.shrines; if (!S) return '';
+  var h = '';
+  if (S.en.length) h += '<div class="first-sec"><p class="first-title">近くの、縁結びの神社</p>' + S.en.map(shrineRowHTML).join('') + '<p class="first-note">縁結びの案内は、各神社の公式の説明にもとづきます。「研究中」は、確認が途中のものです。</p></div>';
+  if (S.hat.length) h += '<div class="first-sec"><p class="first-title">近くの、初詣の神社</p>' + S.hat.map(shrineRowHTML).join('') + '<p class="first-note">三が日は、とても混み合います。時間や行き方は、各神社の公式情報でご確認ください。</p></div>';
+  return h;
+}
 function firstScreenHTML(d) {
   var nm = namiCompute(d), yp = YEAR27_PLAIN[d.gogyo];
   var h = '<div class="first">';
   // 2027年
-  h += '<div class="first-sec"><p class="first-title">2027年は、どんな一年か</p>' +
+  h += '<div class="first-sec"><p class="first-title">2027年は、こういう年です</p>' +
     '<p class="first-body">2027年は、静かな灯をともす年です。派手に目立つより、足もとを照らして、少しずつ前へ進む一年になります。</p>' +
     '<p class="first-body">' + yp[0] + yp[1] + '</p>' +
     '<p class="first-body">' + GOD_PLAIN[namiScore(nm.gEl, '火')] + '</p>' +
     '<p class="first-key">今年の心がけ：<b>' + yp[2] + '</b></p></div>';
+  h += shrineFirstHTML(d);
+  h += enmusubiFirstHTML(d);
+  h += whenHowHTML(d, nm);
   h += luckHTML(nm);
-  // 動きやすい月
-  var byScore = function(a, b) { return (b.you + b.god) - (a.you + a.god) || a.i - b.i; };
-  var all = nm.months.map(function(m, i) { m.i = i; return m; });
-  var act = all.filter(function(m) { return m.el !== '水'; }).sort(byScore);
-  var rest = all.filter(function(m) { return m.el === '水'; }).sort(byScore);
-  var top3 = act.concat(rest).slice(0, 3).sort(function(a, b) { return a.i - b.i; });
-  h += '<div class="first-sec"><p class="first-title">動きやすい月</p>' + top3.map(function(m) {
-    return '<div class="first-row"><b>' + m.label + '</b><span>' + MONTH_PLAIN[m.el] + '、向いている月です。</span></div>';
-  }).join('') + '</div>';
+  h += shrineListsHTML(d);
   // 聖地
   if (d.sacredList.length) {
     h += '<div class="first-sec"><p class="first-title">おすすめの神社・聖地</p>' + d.sacredList.slice(0, 3).map(function(it) {
@@ -1647,6 +1739,7 @@ async function startReading() {
   var bm = parseInt(document.getElementById('bmonth').value, 10), bd = parseInt(document.getElementById('bday').value, 10);
   if (validDate(yearVal, bm, bd)) d.dayEl = dayPillar(yearVal, bm, bd).stEl;
   if (geo && d.sacredList.length) { try { await addSiteCompat(d, geo); } catch (e) {} }
+  if (geo) { try { await addShrineLists(d, geo); } catch (e) {} }
 
   document.getElementById('loading').classList.remove('on');
   var now = new Date();
